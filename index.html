@@ -1147,6 +1147,31 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
   .prose table,.tpart table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
   main{overflow-wrap:break-word}
 }
+
+/* kodas su eilučių numeriais */
+.lnc pre code,pre.lnp code,pre.lnp{counter-reset:ln}
+.lnc pre .ln,pre.lnp .ln{counter-increment:ln}
+.lnc pre,pre.lnp{white-space:pre-wrap;overflow-wrap:anywhere}
+.lnc pre .ln,pre.lnp .ln{display:block;padding-left:3.1em;text-indent:-3.1em;min-height:1.4em}
+.lnc pre .ln::before,pre.lnp .ln::before{content:counter(ln);display:inline-block;width:2.2em;margin-right:.9em;text-indent:0;text-align:right;color:var(--mut);opacity:.7;user-select:none;-webkit-user-select:none}
+@media (max-width:640px){.lnc pre{padding-top:38px}.lnc pre,pre.lnp{font-size:12px}.lnc pre .ln,pre.lnp .ln{padding-left:2.5em;text-indent:-2.5em}.lnc pre .ln::before,pre.lnp .ln::before{width:1.8em;margin-right:.7em}}
+/* eilučių paaiškinimų lentelė */
+.cxw{overflow-x:auto;border-radius:8px;border:1px solid var(--line);margin:8px 0 4px;background:var(--card,var(--bg))}
+table.cxt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;margin:0}
+table.cxt th,table.cxt td{border:0;border-bottom:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+table.cxt tr:last-child td{border-bottom:0}
+table.cxt thead th{background:var(--plane);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+table.cxt .cxn{width:3.2em;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+table.cxt .cxk{width:44%}
+table.cxt .cxk code{white-space:pre-wrap;overflow-wrap:anywhere;background:none;padding:0;font-size:13px;line-height:1.5}
+table.cxt .cxd{line-height:1.5;color:var(--ink)}
+table.cxt .cxd code{font-size:12.5px;white-space:nowrap}
+table.cxt .cxc{display:block;color:var(--mut);font-style:italic;font-size:13px}
+table.cxt tbody tr:hover{background:transparent;background:color-mix(in srgb,var(--pri) 6%,transparent)}
+.cxsub{margin-top:10px}.cxsub>summary{cursor:pointer;font-weight:600}
+@media (max-width:640px){table.cxt thead{display:none}table.cxt,table.cxt tbody{display:block}table.cxt tr{display:grid;grid-template-columns:2.2em 1fr;border-bottom:1px solid var(--line);padding:6px 4px}table.cxt td{border:0;padding:2px 6px}table.cxt .cxk{width:auto}table.cxt .cxd{grid-column:2;color:var(--mut)}table.cxt .cxn{width:auto}}
+/* trumpi kodo fragmentai tekste nelaužomi per pusę */
+.prose li>code,.prose p>code,.wsteps code,.tplan code{display:inline-block;max-width:100%;white-space:pre-wrap;vertical-align:baseline;line-height:1.35}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -12012,10 +12037,27 @@ function cxLine0(l, ctx) {
   if ((m = l.match(/^(\w+)\((.*)\);$/))) return `kviečiama procedūra <code>${m[1]}</code>`;
   return '';
 }
+// Kodo blokas su eilučių numeriais (numeriai nekopijuojami)
+const cxTidy = l => l.replace(/(\S)\s{3,}(\/\/)/, '$1  $2');
+const CN = code => { const L = code.replace(/^\n/, '').replace(/\n+$/, '').split('\n').map(cxTidy); return `<div class="code lnc"><button class="copy" type="button">Kopijuoti</button><pre><code>${L.map(l => `<span class="ln">${esc(l)}\n</span>`).join('')}</code></pre></div>`; };
+// Paaiškinimai: lentelė „eilutės nr. | kodas | ką daro“. Praleidžiamos tuščios eilutės, uždarantys skliaustai ir komentarai –
+// juose nėra ką aiškinti, o pasikartojantys paaiškinimai tik trukdo skaityti.
+function cxSplitComment(l) { let q = 0; for (let i = 0; i < l.length - 1; i++) { const c = l[i]; if (c === '"' && l[i - 1] !== '\\') q ^= 1; if (!q && c === '/' && l[i + 1] === '/') return [l.slice(0, i).replace(/\s+$/, ''), l.slice(i + 2).trim()]; } return [l, '']; }
 function codeExplainHTML(code) {
-  const L = code.replace(/^\n/, '').split('\n'); const ctx = { inMain: false }; let any = 0;
-  const rows = L.map(l => { if (/int main\s*\(/.test(l)) ctx.inMain = true; else if (/^\S.*\)\s*\{$/.test(l)) ctx.inMain = false; const c = cxLine(l, ctx); if (c) any++; if (!l.trim()) return '<div class="cxr cxe"></div>'; return `<div class="cxr"><code>${esc(l)}</code><span>${c}</span></div>`; });
-  return any ? `<div class="cx">${rows.join('')}</div>` : '';
+  const L = code.replace(/^\n/, '').replace(/\n+$/, '').split('\n'); const ctx = { inMain: false }; let any = 0;
+  const rows = [];
+  L.forEach((raw, i) => {
+    const [l, cm] = cxSplitComment(raw), t = l.trim();
+    if (/int main\s*\(/.test(t)) ctx.inMain = true; else if (/^\S.*\)\s*\{$/.test(l)) ctx.inMain = false;
+    if (!t || /^[{}]+;?$/.test(t)) return;
+    let c = cxLine(l, ctx);
+    if (/^\}\s*else/.test(t) && !c) c = 'kitu atveju';
+    if (cm) c = c ? `${c}<span class="cxc">${esc(cm)}</span>` : esc(cm);
+    if (!c) return;
+    any++;
+    rows.push(`<tr><td class="cxn">${i + 1}</td><td class="cxk"><code>${esc(t)}</code></td><td class="cxd">${c}</td></tr>`);
+  });
+  return any ? `<div class="cxw"><table class="cxt"><thead><tr><th class="cxn">Nr.</th><th class="cxk">Kodas</th><th class="cxd">Ką daro</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '';
 }
 function traceHTML(code) {
   const T = typeof TRACES !== 'undefined' && TRACES[cxHash(code)]; if (!T || !T.length) return '';
@@ -12024,7 +12066,7 @@ function traceHTML(code) {
 function codeHelpHTML(q, open) {
   if (!q.code) return '';
   const tr = q.notrace ? '' : traceHTML(q.code), cx = codeExplainHTML(q.code); if (!tr && !cx) return '';
-  return `<details class="codehelp"${open ? ' open' : ''}><summary>Kaip veikia šis kodas</summary>${tr}${cx ? `<h4>Kodas eilutė po eilutės</h4>${cx}` : ''}</details>`;
+  return `<details class="codehelp"${open ? ' open' : ''}><summary>Kaip veikia šis kodas</summary>${tr}${cx ? `<h4>Ką daro kiekviena eilutė</h4>${cx}` : ''}</details>`;
 }
 
 // Teorijos kodo pavyzdžiai: po kiekvienu C++ kodo bloku – paaiškinimas kiekvienai eilutei
@@ -12036,7 +12078,8 @@ function cxEnhance(root) {
     pr.dataset.cx = '1';
     const t = pr.textContent; if (!cxIsCpp(t)) return;
     const h = codeExplainHTML(t.replace(/\n+$/, '')); if (!h) return;
-    pr.insertAdjacentHTML('afterend', `<details class="codehelp cxth"><summary>Paaiškinimas kiekvienai eilutei</summary>${h}</details>`);
+    const cd = pr.querySelector('code') || pr; cd.innerHTML = t.replace(/\n+$/, '').split('\n').map(cxTidy).map(l => `<span class="ln">${esc(l)}\n</span>`).join(''); pr.parentElement.classList.contains('code') ? pr.parentElement.classList.add('lnc') : pr.classList.add('lnp');
+    pr.insertAdjacentHTML('afterend', `<details class="codehelp cxth"><summary>Ką daro kiekviena eilutė</summary>${h}</details>`);
   });
 }
 (() => { let pend = false; const run = () => { pend = false; const m = document.querySelector('main'); if (m) cxEnhance(m); };
@@ -15880,7 +15923,7 @@ function openAuto(q, text) {
 // opt.hideAns – suklydus nerodomas teisingas atsakymas (mokinys bando dar kartą); opt.tries – kiek kartų jau suklysta
 function renderQ(box, q, num, opt) {
   const id = 'q' + Math.random().toString(36).slice(2, 8);
-  const code = q.blocks ? blocksHTML(q.blocks) : q.code ? `<div class="qcode"><span class="lang">C++</span>${C(q.code)}</div>` : '';
+  const code = q.blocks ? blocksHTML(q.blocks) : q.code ? `<div class="qcode"><span class="lang">C++</span>${q.code.split('\n').length >= 3 && typeof CN === 'function' ? CN(q.code) : C(q.code)}</div>` : '';
   let st = opt.saved ? JSON.parse(JSON.stringify(opt.saved.v ?? null)) : null;
   const done = opt.mode === 'practice' && opt.saved && opt.saved.v !== undefined;
   let body = '', revealed = false;
@@ -16318,7 +16361,7 @@ const solTries = () => { const pr = typeof axProg === 'function' ? axProg() : ''
 function solHTML(t) {
   const n = (P.ta && P.ta[t.id]) || 0, SOL_TRIES = solTries();
   if (!P.tk[t.id] && n < SOL_TRIES) return `<p class="muted">🔒 Pavyzdinis sprendimas su paaiškinimais atsivers, kai užduotį išspręsi arba po ${SOL_TRIES} ${SOL_TRIES === 1 ? 'nesėkmingo patikrinimo' : 'nesėkmingų patikrinimų'} (liko ${SOL_TRIES - n}).</p>`;
-  return `<details class="codehelp"><summary>Pavyzdinis sprendimas su paaiškinimais</summary><p class="muted">Palygink su savo programa: ne tik ar rezultatas sutampa, bet ir kaip suskirstytas kodas, kokie kintamųjų vardai. Žemiau – kiekviena eilutė paaiškinta.</p>${(s => `${C(s)}<h4>Kodas eilutė po eilutės</h4>${codeExplainHTML(s)}`)(ioMode(t) === 'con' ? solCon(t.sol) : t.sol)}</details>`;
+  return `<details class="codehelp"><summary>Pavyzdinis sprendimas su paaiškinimais</summary><p class="muted">Palygink su savo programa: ne tik ar rezultatas sutampa, bet ir kaip suskirstytas kodas, kokie kintamųjų vardai.</p>${(s => `${CN(s)}${(h => h ? `<details class="cxsub"><summary>Ką daro kiekviena eilutė</summary><p class="muted">Eilučių numeriai atitinka numerius kode aukščiau.</p>${h}</details>` : '')(codeExplainHTML(s))}`)(ioMode(t) === 'con' ? solCon(t.sol) : t.sol)}</details>`;
 }
 function ioBoxHTML(t, mode) { return mode === 'con' ? `<div class="io"><div><h4>Įvestis (pavyzdys)</h4>${C(t.sample)}</div><div><h4>Išvestis ekrane</h4>${C(t.solve(t.sample))}</div></div>` : `<div class="io"><div><h4>${t.inFile} (pavyzdys)</h4>${C(t.sample)}</div><div><h4>${t.outFile}</h4>${C(t.solve(t.sample))}</div></div>`; }
 function checkerHTML(t, examMode, mode) {
