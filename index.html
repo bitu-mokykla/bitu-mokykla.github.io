@@ -1581,6 +1581,9 @@ a.kpi,button.kpi{cursor:pointer}a.kpi:hover,button.kpi:hover{transform:translate
 .qztimer.low{background:#e11d48;animation:pop .5s infinite}
 .qzq{background:#fff;color:#14171c;border-radius:18px;padding:16px 18px;margin:8px 0 14px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
 .qzq p{margin:0;font-size:19px;font-weight:700}.qzq.big p{font-size:clamp(20px,2.6vw,32px);text-align:center}
+.qzq .qzcode .code pre{background:#0f172a!important;color:#e2e8f0!important;border:1px solid #1e293b;border-radius:12px;font:clamp(14px,1.6vw,19px)/1.6 "JetBrains Mono",monospace;padding:26px 18px 14px}
+.qzq .qzcode .lang{color:#94a3b8;top:6px}.qzq.big .qzcode .code pre{font-size:clamp(16px,2vw,24px)}
+.qzhl span{display:inline;margin:0;padding:0}.qzhl .zqk{color:#c084fc}.qzhl .zqt{color:#38bdf8}.qzhl .zqf{color:#5eead4}.qzhl .zqn{color:#fbbf24}.qzhl .zqs{color:#86efac}.qzhl .zqc{color:#94a3b8;font-style:italic}.qzhl .zqp{color:#f472b6}
 .qzq .qcode{margin-top:10px}
 .qztiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .qztile{position:relative;display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 18px;border-radius:18px;border:0;background:var(--qc);color:#fff;font:700 clamp(16px,2vw,22px)/1.25 inherit;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.22);transition:transform .15s,opacity .2s}
@@ -21929,7 +21932,7 @@ function qzBoard(S, players, answers) {
 }
 const qzStop = () => { clearInterval(QZ.t); QZ.t = null; };
 const qzMissing = e => e && /quiz_|relation|does not exist|schema cache/i.test(e.message || '');
-function qzQHTML(q, big) { return `<div class="qzq${big ? ' big' : ''}"><p>${esc(q.q)}</p>${q.code ? `<div class="qcode"><span class="lang">C++</span>${C(q.code)}</div>` : ''}</div>`; }
+function qzQHTML(q, big) { return `<div class="qzq${big ? ' big' : ''}"><p>${esc(q.q)}</p>${q.code ? `<div class="qcode qzcode"><span class="lang">C++</span><div class="code"><pre class="qzhl"><code>${typeof cppHL === 'function' ? cppHL(String(q.code).replace(/^\n/, '')).replace(/class="h([a-z])"/g, 'class="zq$1"') : esc(q.code)}</code></pre></div></div>` : ''}</div>`; }
 function viktorinaPage() {
   qzStop(); document.getElementById('qzban')?.remove();
   if (typeof ME === 'undefined' || !ME || !SB) { main.innerHTML = `<section class="qzhero"><span class="qzlogo">🎮</span><h1>Klasės viktorina</h1><p class="lede">Viktorina vyksta pamokoje: mokytojas rodo klausimus ekrane, o mokiniai atsako telefonais. Prisijunk prie svetainės su klasės kodu.</p><a class="btn pri big" href="#prisijungti">Prisijungti</a></section>`; return; }
