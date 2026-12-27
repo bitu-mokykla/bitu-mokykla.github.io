@@ -1896,6 +1896,122 @@ body .cr.ide{container-type:inline-size}
 .rvbar .drop.inl b{font-weight:600}
 .rvbar #rvRunSt:empty{display:none}
 @media (max-width:560px){.rvbar>button,.rvbar .drop.inl{flex:1 1 100%}.rvbar>button.sm{flex:1 1 40%}}
+.mcud{margin:12px 0;border:1px solid var(--line,#d9dde5);border-radius:12px;padding:8px 14px;background:var(--card,#fff)}
+.mcud>summary{cursor:pointer;font-weight:600;padding:4px 0}
+.mcut{border-style:dashed}
+.mcuwrap{overflow-x:auto;margin:10px 0}
+.mcudg{width:100%;max-width:640px;height:auto;display:block;font:12px system-ui,sans-serif;color:var(--ink,#1c2030)}
+.mcudg .md-w line,.mcudg .md-w path,.mcudg .md-w circle{stroke:currentColor;stroke-width:1.6;fill:none}
+.mcudg .md-w path[fill]:not([fill=none]){stroke-width:1}
+.mcudg text{fill:currentColor;stroke:none}
+.mcudg .md-uno{fill:#2f8fd8;fill-opacity:.12;stroke:#2f8fd8;stroke-width:1.5}
+.mcudg .md-box{fill:var(--card,#fff)!important;stroke:currentColor}
+.mcudg .md-mod{fill:#2f8fd8!important;fill-opacity:.08!important}
+.mcudg .md-pin{fill:currentColor!important}
+.mcudg .md-pl{font-weight:700;font-size:12px}
+.mcudg .md-s{font-size:10.5px;opacity:.85}
+.mcudg .md-mt{font-weight:700;font-size:12.5px}
+.mcudg line.md-g{stroke:#555!important}
+.mcudg line.md-v{stroke:#e5484d!important}
+.mcunote{font-size:13px;margin:4px 0 10px}
+.tlbar{height:12px;border-radius:8px;background:var(--line,#e3e6ee);overflow:hidden;margin:10px 0 4px}.tlbar b{display:block;height:100%;background:linear-gradient(90deg,#30a46c,#2f8fd8)}
+.tltbl td.num,.tltbl th{text-align:left}.tltbl tr.done td{opacity:.6}
+.t2al{margin:18px 0}.t2all{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.t2all li{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line,#e3e6ee);border-left:4px solid #f5b800;border-radius:10px;background:var(--card,#fff)}
+.t2all li div{display:flex;flex-direction:column;gap:2px}.t2all li span{font-size:13.5px;opacity:.85}
+.tgr th{font-weight:600;font-size:12.5px;vertical-align:bottom}.tgr td.num{text-align:center}
+.t2prev{margin-top:18px}.t2prev .psheet{box-shadow:0 1px 8px rgba(0,0,0,.08)}
+.t2sc{margin:14px 0}.t2sc .excard{margin:10px 0}
+.t2path{margin:16px 0 20px}.t2path ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 0;padding:6px 0;margin:0}
+.t2path li{flex:0 0 auto;position:relative;width:104px;text-align:center}
+.t2path li:not(:last-child)::after{content:"";position:absolute;top:22px;left:66px;width:76px;height:3px;background:var(--line,#d9dde5);z-index:0}
+.t2path li.done:not(:last-child)::after{background:#30a46c}
+.t2path a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:inherit;position:relative;z-index:1}
+.t2path i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:conic-gradient(var(--c) var(--p),var(--line,#e3e6ee) 0);color:var(--ink,#1c2030);position:relative}
+.t2path i::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card,#fff);z-index:-1}
+.t2path i{isolation:isolate}
+.t2path li.done i{background:#30a46c;color:#fff}.t2path li.done i::before{display:none}
+.t2path li.next i{box-shadow:0 0 0 4px rgba(47,143,216,.35)}
+.t2path span{font-size:12.5px;line-height:1.2;max-width:100px}.t2path em{font-size:11px;font-style:normal;font-weight:700;color:#2f8fd8}
+.ltgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:16px 0}
+.ltbox{border:1px solid var(--line,#e3e6ee);border-radius:14px;padding:16px;background:var(--card,#fff)}.ltwide{grid-column:1/-1}
+.ltbox:fullscreen{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:1.4em;overflow:auto}
+.ltclock{font:700 clamp(56px,9vw,120px)/1.1 ui-monospace,monospace;text-align:center;margin:10px 0;letter-spacing:2px}
+.ltbox:fullscreen .ltclock{font-size:min(28vw,40vh)}.ltclock.warn{color:#e5484d}.ltclock.end{color:#e5484d;animation:ltbl 1s steps(2) infinite}
+@keyframes ltbl{50%{opacity:.2}}
+.ltname{font:700 clamp(30px,5vw,64px)/1.2 system-ui,sans-serif;text-align:center;margin:18px 0;min-height:1.3em}
+.ltbox:fullscreen .ltname{font-size:min(12vw,20vh)}.ltname.pop{animation:ltpop .5s}
+@keyframes ltpop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:none}}
+.ltcus input{width:70px}
+.ltgout{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:12px}
+.ltg{border:1px solid var(--line,#e3e6ee);border-radius:12px;padding:10px 14px}.ltg h3{margin:0 0 6px}.ltg ol{margin:0;padding-left:20px}
+.ltbox:fullscreen .ltgout{width:100%;font-size:1.2em}
+.gwd{border:1px solid var(--line,#e3e6ee);border-radius:12px;padding:8px 14px;margin:8px 0;background:var(--card,#fff)}.gwd summary{cursor:pointer;padding:4px 0}
+.pfkpi{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.pfkpi div{flex:1 1 120px;border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center}.pfkpi b{display:block;font-size:26px}.pfkpi small{opacity:.75}
+.pflist,.pfpick{list-style:none;padding:0}.pflist li,.pfpick li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid #eee;flex-wrap:wrap}.pflist small,.pfpick small{opacity:.7}
+.pfstar{background:none;border:none;font-size:22px;color:#c9ccd3;cursor:pointer;padding:0 4px}.pfstar.on{color:#f5b800}
+.pftasks{font-size:13px;line-height:1.6}
+.eptoday{border-left:5px solid #2f8fd8}.eptbl tr.today td{background:rgba(47,143,216,.1);font-weight:600}.eptbl tr.past td{opacity:.65}
+.eptbl button.on,.eptoday button.on{background:#30a46c;color:#fff;border-color:#30a46c}
+@media print{.t2prev .row,.t2prev .tdseg,.t2prev>p{display:none}}
+.idemt{display:none}
+@container (max-width:760px){.idemt{display:flex;gap:4px;padding:6px;border-bottom:1px solid var(--idel);background:var(--idebg2,rgba(127,127,127,.08));position:sticky;top:0;z-index:3}
+.idemt button{flex:1;min-height:44px;border-radius:10px;font-weight:600;position:relative;justify-content:center;background:transparent;color:inherit;border:1px solid var(--idel,#334)}
+.idemt button[aria-selected=true]{background:#2f8fd8;color:#fff;border-color:#2f8fd8}
+.mtdot{position:absolute;top:8px;right:12px;width:8px;height:8px;border-radius:50%;background:#e5484d}
+.mt-f .idee,.mt-f .idec,.mt-e .idex,.mt-e .idec,.mt-c .idex,.mt-c .idee{display:none!important}
+.mt-f .idex{border-bottom:0}.mt-f .idexh{display:flex}.mt-f .idefl{display:block;padding:6px}.mt-f .idefl li{margin:0 0 4px}.mt-f .idefl li button:first-child{min-height:44px;font-size:15px}
+.mt-e .idee{min-height:60vh}.mt-c .idec{min-height:60vh;border-top:0}
+.idec .cin{min-height:44px;font-size:16px}}
+/* ===== SUP spalvų deriniai (parenka mokytojas pagal poreikį) ===== */
+html.ax-pal-soft:not([data-theme=dark]){--bg:#fbfaf7!important;--page:#f3f1ec!important;--ink:#2b2f36!important;--mut:#5a606b!important;--plane:#efece6!important;--line:#d8d4cc!important;--off:#e6e2da!important;--pri:#4a6c96!important;--prih:#3c5a80!important;--prisoft:#e6edf5!important;--pribg:#4a6c96!important;--acc:#d9c27a!important;--grad:#4a6c96!important;--grad2:#7d8fa8!important;--glow:none!important}
+html.ax-pal-soft[data-theme=dark]{--bg:#1d2024!important;--page:#17191c!important;--ink:#d9dce1!important;--mut:#a2a8b2!important;--plane:#24282d!important;--line:#3a3f46!important;--off:#2c3036!important;--pri:#8eaed3!important;--prih:#a7c0de!important;--prisoft:#26303b!important;--pribg:#5d7da3!important;--acc:#c9b46e!important;--grad:#5d7da3!important;--grad2:#6b7c94!important;--glow:none!important}
+html.ax-pal-soft.ax-pal-soft .top,html.ax-pal-soft.ax-pal-soft .tdhero{background:#41556e!important;background-image:none!important}
+html.ax-pal-soft.ax-pal-soft[data-theme=dark] .top,html.ax-pal-soft.ax-pal-soft[data-theme=dark] .tdhero{background:#262d36!important}
+html.ax-pal-cream:not([data-theme=dark]){--bg:#fdf8ea!important;--page:#f6efdc!important;--ink:#2b2a27!important;--mut:#55524b!important;--plane:#f1e9d3!important;--line:#d9cfb5!important;--off:#e9dfc6!important;--glow:none!important}
+html.ax-pal-cream[data-theme=dark]{--bg:#221f1b!important;--page:#1a1815!important;--ink:#ebe4d4!important;--mut:#bdb4a2!important;--plane:#2a2620!important;--line:#4a443a!important;--off:#332e27!important;--glow:none!important}
+html.ax-pal-hc:not([data-theme=dark]){--bg:#fff!important;--page:#fff!important;--ink:#000!important;--mut:#111!important;--plane:#fff!important;--line:#000!important;--off:#e8e8e8!important;--bd:#000!important;--pri:#0033cc!important;--prih:#001f80!important;--prisoft:#e6ecff!important;--pribg:#0033cc!important;--acc:#ffd400!important;--ok:#006b1f!important;--bad:#b00000!important;--grad:#0033cc!important;--grad2:#0033cc!important;--glow:none!important}
+html.ax-pal-hc[data-theme=dark]{--bg:#000!important;--page:#000!important;--ink:#fff!important;--mut:#f2f2f2!important;--plane:#000!important;--line:#fff!important;--off:#222!important;--bd:#fff!important;--pri:#ffd400!important;--prih:#ffe866!important;--prisoft:#2a2400!important;--pribg:#ffd400!important;--acc:#ffd400!important;--ok:#5dff8a!important;--bad:#ff7070!important;--grad:#ffd400!important;--grad2:#ffd400!important;--glow:none!important}
+html.ax-pal-hc.ax-pal-hc .top,html.ax-pal-hc.ax-pal-hc .tdhero,html.ax-pal-hc.ax-pal-hc[data-theme] .top{background:#000!important;background-image:none!important;border-bottom:2px solid #fff;box-shadow:none!important}
+html.ax-pal-hc[data-theme=dark] .btn.pri,html.ax-pal-hc[data-theme=dark] button.pri{color:#000!important}
+html.ax-pal-hc a{text-decoration:underline}html.ax-pal-hc :focus-visible{outline:3px solid #ff8c00!important;outline-offset:2px}
+html.ax-pal-hc .qcard,html.ax-pal-hc .card,html.ax-pal-hc .mrow,html.ax-pal-hc .excard,html.ax-pal-hc button,html.ax-pal-hc .btn{border-width:2px!important;border-color:var(--ink)!important}
+html.ax-pal-soft body,html.ax-pal-cream body,html.ax-pal-hc body,html.ax-focus body{background-image:none!important}
+html.ax-pal-soft *,html.ax-pal-hc *{text-shadow:none!important}
+html.ax-focus .thead.mhead::after,html.ax-pal-hc .thead.mhead::after,html.ax-pal-soft .thead.mhead::after,html.ax-focus .tdhero::after,html.ax-pal-hc .tdhero::after,html.ax-focus #botfab,html.ax-focus .bdtoast,html.ax-focus .confetti{display:none!important}
+html.ax-focus .tdhero::before,html.ax-focus .tdhero::after,html.ax-focus .hero::before,html.ax-focus .hero::after{display:none!important}
+.t3svg{width:100%;max-width:660px;height:auto;display:block;color:var(--ink,#1c2030);font:12px system-ui,sans-serif}
+.t3svg .t3s{fill:#2f8fd8;fill-opacity:.13;stroke:currentColor;stroke-width:1.6}.t3svg .t3b{fill:#30a46c;fill-opacity:.2}.t3svg .t3bad{fill:#e5484d;fill-opacity:.2}
+.t3svg .t3hole{fill:var(--card,#fff);stroke:currentColor;stroke-width:1.4;stroke-dasharray:4 3}.t3svg .t3in{fill:var(--card,#fff);stroke:currentColor;stroke-width:1.2;stroke-dasharray:4 3}
+.t3svg .t3d{stroke:#c2410c;stroke-width:1.1}.t3svg .t3e{stroke:currentColor;stroke-width:.8;opacity:.6}.t3svg .t3m{fill:#c2410c}.t3svg .t3hl{stroke:currentColor;stroke-width:1;opacity:.35}
+.t3svg text{fill:currentColor}.t3svg .t3t{fill:#c2410c;font-weight:700;font-size:12px}.t3svg .t3l{font-size:12.5px;font-weight:600}.t3svg .t3txt{font-weight:800;font-size:22px;letter-spacing:2px}
+/* ===== Viktorina per visą ekraną ===== */
+body.qzfs .top,body.qzfs #nav,body.qzfs footer,body.qzfs #botfab,body.qzfs .calcfab{display:none!important}
+body.qzfs .layout,body.qzfs main{max-width:none!important;margin:0!important;padding:0!important;display:block!important}
+body.qzfs .qzhost{position:fixed;inset:0;z-index:50;border-radius:0;min-height:0;height:100vh;display:flex;flex-direction:column;padding:2.2vh 3vw;overflow:hidden}
+body.qzfs .qzhead{margin-bottom:1.2vh}body.qzfs .qzhead b{font-size:clamp(16px,1.4vw,24px)}
+body.qzfs .qzbody{flex:1;min-height:0;display:flex;flex-direction:column}
+body.qzfs .qzbar{font-size:clamp(18px,1.6vw,28px);margin-bottom:1.2vh}
+body.qzfs .qztimer{width:clamp(70px,7vw,120px);height:clamp(70px,7vw,120px);font-size:clamp(32px,3.4vw,60px)}
+body.qzfs .qzq{padding:2.4vh 2vw;margin:0 0 2vh;border-radius:24px}
+body.qzfs .qzq.big p{font-size:clamp(28px,3.4vw,64px);line-height:1.2}
+body.qzfs .qzq.big .qzcode .code pre{font-size:clamp(18px,1.9vw,32px)}
+body.qzfs .qztiles{flex:1;min-height:0;grid-auto-rows:1fr;gap:1.6vh 1.2vw}
+body.qzfs .qztile{min-height:0;font-size:clamp(22px,2.4vw,46px);padding:2vh 2vw;border-radius:22px}
+body.qzfs .qztile i{font-size:1.2em}
+body.qzfs .qzs-reveal .qzbody{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,24vw,420px);grid-template-rows:auto auto 1fr auto auto;column-gap:2vw;align-content:stretch}
+body.qzfs .qzs-reveal .qzbody>*{grid-column:1}
+body.qzfs .qzs-reveal .qzbody>h2,body.qzfs .qzs-reveal .qzbody>.qzlead{grid-column:2}
+body.qzfs .qzs-reveal .qzbody>h2{grid-row:1;margin:0 0 1vh;font-size:clamp(22px,2vw,36px)}
+body.qzfs .qzs-reveal .qzbody>.qzlead{grid-row:2/6;align-self:start;font-size:clamp(18px,1.6vw,30px)}
+body.qzfs .qzs-reveal .qzbody>.qzctl{justify-content:center;margin-top:1.4vh}
+body.qzfs .qzs-reveal .qztiles{min-height:30vh}
+body.qzfs .qzexp{font-size:clamp(18px,1.6vw,30px)!important;padding:1.4vh 1.4vw!important;margin:1.4vh 0 0!important}
+body.qzfs .qzctl .btn,body.qzfs .qzctl button{font-size:clamp(16px,1.3vw,24px);padding:1.2vh 2vw}
+body.qzfs .qzctl .big{font-size:clamp(18px,1.5vw,28px);padding:1.4vh 2.4vw}
+body.qzfs .qzlobby,body.qzfs .qzend{flex:1;overflow:auto}
+body.qzfs .qzlobby .qzbig,body.qzfs .qzend .qzbig{font-size:clamp(40px,6vw,110px)}
+body.qzfs .qzpl span{font-size:clamp(18px,1.6vw,28px)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -14988,6 +15104,418 @@ void loop() {
     ['unsigned long pradzia = millis(); ir tikrink: millis() - pradzia < 10000.', 'Simuliacijos metu jutiklio zonoje pajudink apskritimą – taip imituojamas judesys.'], 'Pridėk 5 s užlaikymą: įjungus signalizaciją, ji pradeda veikti tik po 5 s.', ['Kiti dažni jutikliai ir įrenginiai', 'Pagrindinės komandos']);
 })();
 
+// ===== Arduino užduočių sujungimo schemos (visiems) ir sprendimai su dažnomis klaidomis (tik mokytojui) =====
+const MCU_COL = { red: '#e5484d', yellow: '#f5b800', green: '#30a46c', blue: '#3e7bfa' };
+
+function mcuSvg(rows) {
+  const AX = 128, rowH = 64, out = [];
+  let y = 46, maxX = 0;
+  const T = (x, yy, s, o = '') => `<text x="${x}" y="${yy}" ${o}>${esc(s)}</text>`;
+  const pinLbl = (p, yy) => { out.push(`<circle cx="${AX}" cy="${yy}" r="3.5" class="md-pin"/>`, T(AX - 8, yy + 4, p, 'text-anchor="end" class="md-pl"')); };
+  const el = {
+    wire: (x, yy) => { out.push(`<line x1="${x}" y1="${yy}" x2="${x + 26}" y2="${yy}"/>`); return 26; },
+    led: (x, yy, e) => { const c = MCU_COL[e.c] || MCU_COL.red; out.push(`<line x1="${x}" y1="${yy}" x2="${x + 12}" y2="${yy}"/><path d="M${x + 12} ${yy - 10} L${x + 30} ${yy} L${x + 12} ${yy + 10} Z" style="fill:${c};stroke:${c}"/><line x1="${x + 30}" y1="${yy - 10}" x2="${x + 30}" y2="${yy + 10}" stroke-width="2.5"/><line x1="${x + 30}" y1="${yy}" x2="${x + 44}" y2="${yy}"/><path d="M${x + 22} ${yy - 13} l6 -7 m-4 0 h4 v4 M${x + 28} ${yy - 11} l6 -7 m-4 0 h4 v4" style="stroke:${c}"/>`, T(x + 10, yy + 22, '+', 'class="md-s"'), T(x + 32, yy + 22, '−', 'class="md-s"'), T(x + 22, yy - 22, e.n || 'LED', 'text-anchor="middle" class="md-s"')); return 44; },
+    res: (x, yy, e) => { out.push(`<line x1="${x}" y1="${yy}" x2="${x + 10}" y2="${yy}"/><rect x="${x + 10}" y="${yy - 7}" width="38" height="14" rx="2" class="md-box"/><line x1="${x + 48}" y1="${yy}" x2="${x + 58}" y2="${yy}"/>`, T(x + 29, yy - 12, e.v, 'text-anchor="middle" class="md-s"')); return 58; },
+    ldr: (x, yy) => { out.push(`<line x1="${x}" y1="${yy}" x2="${x + 10}" y2="${yy}"/><rect x="${x + 10}" y="${yy - 7}" width="38" height="14" rx="7" class="md-box"/><path d="M${x + 14} ${yy - 22} l8 9 m-4 0 h4 v-4 M${x + 26} ${yy - 22} l8 9 m-4 0 h4 v-4" fill="none"/><line x1="${x + 48}" y1="${yy}" x2="${x + 58}" y2="${yy}"/>`, T(x + 29, yy + 22, 'fotorezistorius', 'text-anchor="middle" class="md-s"')); return 58; },
+    btn: (x, yy) => { out.push(`<line x1="${x}" y1="${yy}" x2="${x + 12}" y2="${yy}"/><circle cx="${x + 14}" cy="${yy}" r="2.5"/><circle cx="${x + 40}" cy="${yy}" r="2.5"/><line x1="${x + 14}" y1="${yy - 3}" x2="${x + 38}" y2="${yy - 12}"/><line x1="${x + 26}" y1="${yy - 8}" x2="${x + 26}" y2="${yy - 16}"/><line x1="${x + 42}" y1="${yy}" x2="${x + 54}" y2="${yy}"/>`, T(x + 27, yy + 20, 'mygtukas', 'text-anchor="middle" class="md-s"')); return 54; },
+    buz: (x, yy) => { out.push(`<line x1="${x}" y1="${yy}" x2="${x + 10}" y2="${yy}"/><circle cx="${x + 24}" cy="${yy}" r="13" class="md-box"/><line x1="${x + 38}" y1="${yy}" x2="${x + 48}" y2="${yy}"/>`, T(x + 24, yy + 4, '♪', 'text-anchor="middle"'), T(x + 24, yy + 26, 'Piezo', 'text-anchor="middle" class="md-s"')); return 48; },
+    tap: (x, yy, e) => { out.push(`<circle cx="${x + 6}" cy="${yy}" r="3.5" class="md-pin"/><line x1="${x + 6}" y1="${yy}" x2="${x + 6}" y2="${yy + 14}" stroke-dasharray="3 2"/>`, T(x + 6, yy + 26, '→ ' + e.p, 'text-anchor="middle" class="md-pl"')); return 12; },
+    gnd: (x, yy) => { out.push(`<line x1="${x}" y1="${yy}" x2="${x + 8}" y2="${yy}"/><line x1="${x + 8}" y1="${yy - 9}" x2="${x + 8}" y2="${yy + 9}" stroke-width="2.5"/><line x1="${x + 12}" y1="${yy - 5}" x2="${x + 12}" y2="${yy + 5}" stroke-width="2"/><line x1="${x + 16}" y1="${yy - 2}" x2="${x + 16}" y2="${yy + 2}"/>`, T(x + 22, yy + 4, 'GND', 'class="md-pl"')); return 50; }
+  };
+  rows.forEach(r => {
+    if (r.mod) {
+      const h = r.pins.length * 30, top = y - 2, bx = 330;
+      out.push(`<rect x="${bx}" y="${top}" width="120" height="${h}" rx="6" class="md-box md-mod"/>`, T(bx + 60, top - 7, r.mod, 'text-anchor="middle" class="md-mt"'));
+      r.pins.forEach(([mp, ap], k) => {
+        const yy = top + 15 + k * 30;
+        pinLbl(ap, yy);
+        out.push(`<line x1="${AX}" y1="${yy}" x2="${bx}" y2="${yy}"${ap === 'GND' ? ' class="md-g"' : /5V|3\.3V/.test(ap) ? ' class="md-v"' : ''}/>`, T(bx + 6, yy + 4, mp, 'class="md-s"'));
+      });
+      y = top + h + 44; maxX = Math.max(maxX, bx + 130);
+    } else {
+      pinLbl(r.from, y);
+      let x = AX;
+      x += el.wire(x, y);
+      r.chain.forEach((e, k) => { x += el[e.k](x, y, e); if (e.k !== 'gnd' && k < r.chain.length - 1) x += el.wire(x, y); });
+      maxX = Math.max(maxX, x); y += rowH + (r.chain.some(e => e.k === 'tap' || e.k === 'ldr') ? 22 : 0);
+    }
+  });
+  const H = y - 10, W = Math.max(460, maxX + 10);
+  return `<svg class="mcudg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sujungimo schema">
+<rect x="8" y="10" width="${AX - 8}" height="${H - 20}" rx="10" class="md-uno"/>${T(16, 28, 'Arduino Uno', 'class="md-mt"')}
+<g class="md-w">${out.join('')}</g></svg>`;
+}
+
+const MCU = {
+  'M-01': {
+    d: [{ from: 'D8', chain: [{ k: 'led', c: 'red' }, { k: 'res', v: '220 Ω' }, { k: 'gnd' }] }],
+    bb: ['Šviesos diodą įstatyk į vidurinę plokštės dalį: ilgoji (lenkta) kojelė – 15 stulpelyje, trumpoji – 16.', 'Laidas: Arduino 8 → 15 stulpelis.', 'Rezistorius 220 Ω: 16 stulpelis → viršutinė „−“ juosta.', 'Laidas: Arduino GND → „−“ juosta.'],
+    code: `const int LED = 8;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(LED, HIGH);
+  Serial.println("Įjungta");
+  delay(500);
+  digitalWrite(LED, LOW);
+  delay(500);
+}`,
+    err: ['Šviesos diodas įstatytas atvirkščiai (trumpoji kojelė prie 8 kontakto) – nešviečia.', 'Kelios detalės įjungtos į tą pačią „+“ ar „−“ juostą – juosta sujungta per visą ilgį, todėl jos visos viename taške.', 'Šviesos diodas paliktas šalia plokštės ir neįstatytas į skylutes.', 'Programoje nurodytas kitas kontaktas nei sujungtas grandinėje.']
+  },
+  'M-02': {
+    d: [{ from: 'D12', chain: [{ k: 'led', c: 'red', n: 'raudonas' }, { k: 'res', v: '220 Ω' }, { k: 'gnd' }] },
+        { from: 'D11', chain: [{ k: 'led', c: 'yellow', n: 'geltonas' }, { k: 'res', v: '220 Ω' }, { k: 'gnd' }] },
+        { from: 'D10', chain: [{ k: 'led', c: 'green', n: 'žalias' }, { k: 'res', v: '220 Ω' }, { k: 'gnd' }] }],
+    bb: ['Tris šviesos diodus įstatyk vieną šalia kito, kiekvieną į skirtingus stulpelius.', 'Kiekvieno diodo ilgąją kojelę sujunk su savo kontaktu: raudoną – 12, geltoną – 11, žalią – 10.', 'Kiekvieno diodo trumpąją kojelę per atskirą 220 Ω rezistorių sujunk su „−“ juosta.', 'Arduino GND sujunk su „−“ juosta (užtenka vieno laido visiems trims).'],
+    code: `const int RAUDONA = 12;
+const int GELTONA = 11;
+const int ZALIA = 10;
+
+void rodyti(int r, int g, int z, int ms) {
+  digitalWrite(RAUDONA, r);
+  digitalWrite(GELTONA, g);
+  digitalWrite(ZALIA, z);
+  delay(ms);
+}
+
+void setup() {
+  pinMode(RAUDONA, OUTPUT);
+  pinMode(GELTONA, OUTPUT);
+  pinMode(ZALIA, OUTPUT);
+}
+
+void loop() {
+  rodyti(LOW, LOW, HIGH, 5000);   // žalia
+  rodyti(LOW, HIGH, LOW, 2000);   // geltona
+  rodyti(HIGH, LOW, LOW, 5000);   // raudona
+  rodyti(HIGH, HIGH, LOW, 1000);  // raudona ir geltona
+}`,
+    err: ['Visiems trims diodams naudojamas vienas rezistorius – jie šviečia nevienodai.', 'Įjungiama nauja spalva, bet neišjungiama ankstesnė.', 'Pamirštas pinMode vienam iš kontaktų – tas diodas šviečia blankiai.']
+  },
+  'M-03': {
+    d: [{ from: 'D2', chain: [{ k: 'btn' }, { k: 'gnd' }] }, { from: 'D8', chain: [{ k: 'led', c: 'green' }, { k: 'res', v: '220 Ω' }, { k: 'gnd' }] }],
+    bb: ['Mygtuką įstatyk per vidurinį griovelį, kad jo kojelės būtų abiejose pusėse.', 'Vieną mygtuko kojelę sujunk su Arduino 2, priešingą (įstrižai) – su „−“ juosta.', 'Šviesos diodą sujunk kaip pirmojoje užduotyje: 8 → anodas, katodas → 220 Ω → „−“ juosta.', 'Arduino GND → „−“ juosta. Papildomo rezistoriaus mygtukui nereikia – jį atstoja INPUT_PULLUP.'],
+    code: `const int MYGT = 2;
+const int LED = 8;
+int ankst = HIGH;
+bool dega = false;
+int kiek = 0;
+
+void setup() {
+  pinMode(MYGT, INPUT_PULLUP);
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int dabar = digitalRead(MYGT);
+  if (dabar == LOW && ankst == HIGH) {   // ką tik paspaustas
+    dega = !dega;
+    digitalWrite(LED, dega ? HIGH : LOW);
+    kiek++;
+    Serial.print("Paspaudimu: ");
+    Serial.println(kiek);
+    delay(50);                           // apsauga nuo „tratėjimo“
+  }
+  ankst = dabar;
+}`,
+    err: ['Tikrinama tik if (dabar == LOW) – laikant mygtuką, LED greitai mirksi.', 'Mygtuko abi kojelės įjungtos tame pačiame stulpelyje – mygtukas visada „paspaustas“.', 'Naudojamas INPUT vietoje INPUT_PULLUP – reikšmė atsitiktinai šokinėja.']
+  },
+  'M-04': {
+    d: [{ mod: 'Potenciometras', pins: [['kraštinė', '5V'], ['vidurinė', 'A0'], ['kraštinė', 'GND']] }, { from: 'D9 ~', chain: [{ k: 'led', c: 'yellow' }, { k: 'res', v: '220 Ω' }, { k: 'gnd' }] }],
+    bb: ['Potenciometro kraštines kojeles sujunk su 5V ir GND, vidurinę – su A0.', 'Šviesos diodo anodą sujunk su 9 kontaktu (jis pažymėtas ~, todėl palaiko PWM).', 'Katodą per 220 Ω rezistorių sujunk su GND.'],
+    code: `const int LED = 9;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int x = analogRead(A0);              // 0–1023
+  int r = map(x, 0, 1023, 0, 255);     // 0–255
+  analogWrite(LED, r);
+  Serial.print(x);
+  Serial.print(" -> ");
+  Serial.println(r);
+  delay(100);
+}`,
+    err: ['LED prijungtas prie kontakto be ~ (pvz., 8) – ryškumas nesikeičia, tik įsijungia ir išsijungia.', 'Prie A0 prijungta kraštinė, o ne vidurinė potenciometro kojelė – reikšmė visada 0 arba 1023.', 'analogWrite gauna analogRead reikšmę be map – virš 255 ryškumas „persisuka“.']
+  },
+  'M-05': {
+    d: [{ from: '5V', chain: [{ k: 'ldr' }, { k: 'tap', p: 'A0' }, { k: 'res', v: '10 kΩ' }, { k: 'gnd' }] }, { from: 'D9 ~', chain: [{ k: 'led', c: 'yellow' }, { k: 'res', v: '220 Ω' }, { k: 'gnd' }] }],
+    bb: ['Fotorezistorių ir 10 kΩ rezistorių sujunk nuosekliai: 5V → fotorezistorius → bendras stulpelis → 10 kΩ → GND.', 'Bendrą stulpelį (tarp jų) sujunk su A0 – tai įtampos daliklio vidurys.', 'Šviesos diodą sujunk su 9 kontaktu per 220 Ω rezistorių.', 'Simuliacijos metu spustelėk fotorezistorių – slankikliu keisk šviesą.'],
+    code: `const int LED = 9;
+bool dega = false;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int sviesa = analogRead(A0);
+  Serial.println(sviesa);
+  if (!dega && sviesa < 300) dega = true;    // sutemo
+  if (dega && sviesa > 400) dega = false;    // prašviesėjo
+  digitalWrite(LED, dega ? HIGH : LOW);
+  delay(200);
+}`,
+    err: ['Fotorezistorius sujungtas be 10 kΩ rezistoriaus – A0 visada rodo beveik 1023.', 'Riba parinkta neatsižvelgus į monitoriaus reikšmes – lemputė niekada neįsijungia.', 'Naudojama viena riba – ties ja lemputė mirga.']
+  },
+  'M-06': {
+    d: [{ mod: 'HC-SR04', pins: [['VCC', '5V'], ['TRIG', 'D7'], ['ECHO', 'D6'], ['GND', 'GND']] }, { from: 'D8', chain: [{ k: 'buz' }, { k: 'gnd' }] }],
+    bb: ['Detalių sąraše pasirink keturių kontaktų „Ultrasonic Distance Sensor“ (HC-SR04).', 'VCC → 5V, GND → GND, TRIG → 7, ECHO → 6.', 'Piezo garsiakalbio „+“ kojelę sujunk su 8, kitą – su GND.', 'Simuliacijos metu spustelėk jutiklį ir tempk apskritimą – keisis atstumas.'],
+    code: `const int TRIG = 7;
+const int ECHO = 6;
+const int GARS = 8;
+
+long atstumas() {
+  digitalWrite(TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  long t = pulseIn(ECHO, HIGH);
+  return t * 0.0343 / 2;               // cm
+}
+
+void setup() {
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  long d = atstumas();
+  Serial.print(d);
+  Serial.println(" cm");
+  if (d < 10) {
+    tone(GARS, 1000);                  // skamba nepertraukiamai
+    delay(100);
+  } else if (d <= 100) {
+    tone(GARS, 1000, 80);
+    delay(map(d, 10, 100, 50, 600));
+  } else {
+    noTone(GARS);
+    delay(200);
+  }
+}`,
+    err: ['TRIG ir ECHO sukeisti vietomis – atstumas visada 0.', 'Pamirštas dalijimas iš 2 – atstumas dvigubai per didelis.', 'Kai kliūties nėra, nepašalinamas garsas (noTone) – pyptelėjimas skamba toliau.']
+  },
+  'M-07': {
+    d: [{ mod: 'TMP36', pins: [['+Vs', '5V'], ['Vout', 'A0'], ['GND', 'GND']] }, { from: 'D12', chain: [{ k: 'led', c: 'red', n: 'karšta' }, { k: 'res', v: '220 Ω' }, { k: 'gnd' }] }, { from: 'D11', chain: [{ k: 'led', c: 'blue', n: 'šalta' }, { k: 'res', v: '220 Ω' }, { k: 'gnd' }] }],
+    bb: ['TMP36 plokščiąja puse į save: kairė kojelė → 5V, vidurinė → A0, dešinė → GND.', 'Raudoną šviesos diodą sujunk su 12, mėlyną – su 11, abu per 220 Ω rezistorius į GND.', 'Simuliacijos metu spustelėk jutiklį ir slankikliu keisk temperatūrą.'],
+    code: `const int RAUD = 12;
+const int MEL = 11;
+
+void setup() {
+  pinMode(RAUD, OUTPUT);
+  pinMode(MEL, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  float U = analogRead(A0) * 5.0 / 1024;
+  float t = (U - 0.5) * 100;
+  Serial.print("Temperatura: ");
+  Serial.print(t, 1);
+  Serial.println(" C");
+  digitalWrite(RAUD, t > 26 ? HIGH : LOW);
+  digitalWrite(MEL, t < 18 ? HIGH : LOW);
+  delay(1000);
+}`,
+    err: ['TMP36 įjungtas atvirkščiai (5V ir GND sukeisti) – rodo neįmanomą temperatūrą, tikrame gyvenime jutiklis įkaista.', 'Skaičiuojama sveikaisiais skaičiais (5 / 1024 = 0) – temperatūra visada −50.', 'Rašoma 5 / 1024 vietoje 5.0 / 1024.']
+  },
+  'M-08': {
+    d: [{ mod: 'Servovariklis', pins: [['signalas', 'D9'], ['+', '5V'], ['−', 'GND']] }, { from: 'D2', chain: [{ k: 'btn' }, { k: 'gnd' }] }, { from: 'D12', chain: [{ k: 'led', c: 'yellow' }, { k: 'res', v: '220 Ω' }, { k: 'gnd' }] }],
+    bb: ['Servovariklio laidus sujunk: signalo (Signal) → 9, maitinimo → 5V, žemės → GND.', 'Mygtuką įstatyk per griovelį: viena kojelė → 2, priešinga → GND.', 'Geltoną šviesos diodą sujunk su 12 per 220 Ω rezistorių.'],
+    code: `#include <Servo.h>
+
+const int MYGT = 2;
+const int LED = 12;
+Servo s;
+
+void setup() {
+  pinMode(MYGT, INPUT_PULLUP);
+  pinMode(LED, OUTPUT);
+  s.attach(9);
+  s.write(0);                          // užkarda nuleista
+}
+
+void loop() {
+  if (digitalRead(MYGT) == LOW) {
+    s.write(90);                       // pakelti
+    for (int i = 0; i < 6; i++) {      // 6 × 500 ms = 3 s
+      digitalWrite(LED, HIGH);
+      delay(250);
+      digitalWrite(LED, LOW);
+      delay(250);
+    }
+    s.write(0);                        // nuleisti
+  }
+}`,
+    err: ['Pamiršta eilutė s.attach(9) – servovariklis nejuda.', 'Servovariklio signalo laidas prijungtas prie kito kontakto nei nurodyta attach().', 'Po pakėlimo nėra pauzės – užkarda iškart nusileidžia ir atrodo, kad niekas nevyksta.']
+  },
+  'M-09': {
+    d: [{ mod: 'LCD 16 × 2', pins: [['RS', 'D12'], ['E', 'D11'], ['D4', 'D5'], ['D5', 'D4'], ['D6', 'D3'], ['D7', 'D2'], ['VDD, A', '5V'], ['VSS, RW, K', 'GND']] }, { mod: 'TMP36', pins: [['+Vs', '5V'], ['Vout', 'A0'], ['GND', 'GND']] }],
+    bb: ['Paprasčiausia: detalių sąraše pasirink Starters → Arduino → „LCD“ – ekranėlis jau bus sujungtas (patikrink, ar kontaktai sutampa su programos eilute LiquidCrystal lcd(…)).', 'Jei jungi pats: RS → 12, E → 11, D4–D7 → 5, 4, 3, 2; VDD → 5V, VSS ir RW → GND; apšvietimo A → 5V per 220 Ω, K → GND; kontrastą V0 sujunk su potenciometro viduriu (arba GND).', 'TMP36 sujunk kaip ankstesnėje užduotyje: 5V, A0, GND.'],
+    code: `#include <LiquidCrystal.h>
+
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+void setup() {
+  lcd.begin(16, 2);
+}
+
+void loop() {
+  float U = analogRead(A0) * 5.0 / 1024;
+  float t = (U - 0.5) * 100;
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Temp: ");
+  lcd.print(t, 1);
+  lcd.print(" C");
+  lcd.setCursor(0, 1);
+  if (t < 18) lcd.print("Salta");
+  else if (t <= 26) lcd.print("Gera");
+  else lcd.print("Karsta");
+  delay(1000);
+}`,
+    err: ['Kontaktų tvarka LiquidCrystal(…) nesutampa su sujungimu – ekranas tuščias arba rodo „šiukšles“.', 'Nenaudojamas lcd.clear() – lieka senų simbolių („Karstaa“).', 'Rašomos lietuviškos raidės – ekranėlis jų nerodo.']
+  },
+  'M-10': {
+    d: [{ mod: 'PIR jutiklis', pins: [['signalas', 'D2'], ['+', '5V'], ['−', 'GND']] }, { from: 'D4', chain: [{ k: 'btn' }, { k: 'gnd' }] }, { from: 'D8', chain: [{ k: 'buz' }, { k: 'gnd' }] }, { from: 'D13', chain: [{ k: 'led', c: 'red' }, { k: 'res', v: '220 Ω' }, { k: 'gnd' }] }],
+    bb: ['PIR jutiklio signalo kontaktą sujunk su 2, maitinimą – su 5V, žemę – su GND.', 'Mygtukas: viena kojelė → 4, priešinga → GND.', 'Piezo: „+“ → 8, kita kojelė → GND. Raudonas šviesos diodas → 13 per 220 Ω.', 'Simuliacijos metu spustelėk PIR jutiklį ir pajudink apskritimą jo zonoje.'],
+    code: `const int PIR = 2;
+const int MYGT = 4;
+const int GARS = 8;
+const int LED = 13;
+bool aliarmas = false;
+unsigned long pradzia = 0;
+
+void setup() {
+  pinMode(PIR, INPUT);
+  pinMode(MYGT, INPUT_PULLUP);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  if (!aliarmas && digitalRead(PIR) == HIGH) {
+    aliarmas = true;
+    pradzia = millis();
+  }
+  if (aliarmas) {
+    unsigned long t = millis() - pradzia;
+    tone(GARS, (t / 300) % 2 ? 1500 : 900);    // sirena keičia aukštį
+    digitalWrite(LED, (t / 250) % 2);          // LED mirksi
+    if (t > 10000 || digitalRead(MYGT) == LOW) {
+      aliarmas = false;
+      noTone(GARS);
+      digitalWrite(LED, LOW);
+      delay(300);
+    }
+  }
+}`,
+    err: ['Sirena valdoma ilgais delay() – mygtukas nereaguoja, kol signalas neskamba iki galo.', 'Po išjungimo PIR dar kelias sekundes rodo HIGH – signalas iškart vėl įsijungia (pridėk pauzę).', 'Pamirštas noTone() – išjungus garsas skamba toliau.']
+  }
+};
+
+function mcuDiag(t) {
+  const d = MCU[t.id]; if (!d) return '';
+  const teach = typeof PROF !== 'undefined' && PROF?.role === 'teacher';
+  return `<details class="mcud"><summary>🔌 Sujungimo schema</summary>
+    <div class="mcuwrap">${mcuSvg(d.d)}</div>
+    <p class="muted mcunote">Schemoje parodyta, kas su kuo sujungta. Linija nuo Arduino kontakto eina per detales iki GND. „+“ prie šviesos diodo – ilgoji kojelė (anodas).</p>
+    <b>Kaip sujungti Tinkercad maketinėje plokštėje</b>
+    <ol>${d.bb.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+  </details>${teach ? `<details class="mcud mcut"><summary>🧑‍🏫 Mokytojui: sprendimas ir dažnos klaidos</summary>
+    <div class="code"><button class="copy" type="button">Kopijuoti</button><pre><code>${esc(d.code)}</code></pre></div>
+    <b>Dažnos mokinių klaidos</b>
+    <ul>${d.err.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+    <p class="muted">Šią dalį mato tik mokytojas.</p>
+  </details>` : ''}`;
+}
+
+// ===== 3D modeliavimo (Tinkercad) užduočių brėžiniai su matmenimis ir pradžios žingsniais =====
+const T3S = {
+  // matmens linija: (x1,y1)-(x2,y2), tekstas; o – atitraukimas
+  dim(x1, y1, x2, y2, t, o = 0, vert = false) {
+    const a = 'marker-start="url(#t3a)" marker-end="url(#t3a)"';
+    if (vert) return `<line x1="${x1 + o}" y1="${y1}" x2="${x2 + o}" y2="${y2}" class="t3d" ${a}/><line x1="${x1}" y1="${y1}" x2="${x1 + o + (o > 0 ? 4 : -4)}" y2="${y1}" class="t3e"/><line x1="${x2}" y1="${y2}" x2="${x2 + o + (o > 0 ? 4 : -4)}" y2="${y2}" class="t3e"/><text x="${x1 + o + (o > 0 ? 6 : -6)}" y="${(y1 + y2) / 2 + 4}" text-anchor="${o > 0 ? 'start' : 'end'}" class="t3t">${t}</text>`;
+    return `<line x1="${x1}" y1="${y1 + o}" x2="${x2}" y2="${y2 + o}" class="t3d" ${a}/><line x1="${x1}" y1="${y1}" x2="${x1}" y2="${y1 + o + (o > 0 ? 4 : -4)}" class="t3e"/><line x1="${x2}" y1="${y2}" x2="${x2}" y2="${y2 + o + (o > 0 ? 4 : -4)}" class="t3e"/><text x="${(x1 + x2) / 2}" y="${y1 + o + (o > 0 ? 14 : -5)}" text-anchor="middle" class="t3t">${t}</text>`;
+  },
+  lbl: (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" class="t3l">${t}</text>`,
+  svg: (w, h, body) => `<svg class="t3svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Brėžinys su matmenimis"><defs><marker id="t3a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" class="t3m"/></marker><pattern id="t3h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="t3hl"/></pattern></defs>${body}</svg>`
+};
+const T3D = {
+  'T3D-01': {
+    svg: () => { const s = T3S, k = 5.6; return s.svg(640, 260, `${s.lbl(160, 22, 'Vaizdas iš viršaus')}
+      <rect x="20" y="50" width="${50 * k}" height="${20 * k}" rx="${3 * k}" class="t3s"/><circle cx="${20 + 6 * k}" cy="${50 + 10 * k}" r="${2.5 * k}" class="t3hole"/>
+      <text x="${20 + 29 * k}" y="${50 + 13 * k}" text-anchor="middle" class="t3txt">VARDAS</text>
+      ${s.dim(20, 50 + 20 * k, 20 + 50 * k, 50 + 20 * k, '50', 22)}${s.dim(20 + 50 * k, 50, 20 + 50 * k, 50 + 20 * k, '20', 18, true)}${s.lbl(20 + 6 * k, 42, 'Ø5 kiaurymė')}
+      ${s.lbl(500, 22, 'Vaizdas iš priekio')}<rect x="370" y="${150}" width="${50 * 5}" height="${3 * 5}" class="t3s"/><rect x="${370 + 14 * 5}" y="${150 - 10}" width="${30 * 5}" height="10" class="t3s t3b"/>
+      ${s.dim(370 + 50 * 5, 150, 370 + 50 * 5, 165, '3', 16, true)}${s.dim(370 + 44 * 5, 140, 370 + 44 * 5, 150, '2', -40, true)}${s.lbl(495, 200, 'Tekstas pakeltas iki 3 mm ir iškyla 2 mm')}`); },
+    start: ['Nutempk dėžę (Box) ir nustatyk 50 × 20 × 3 mm, kampų apvalinimą (Radius) – 3.', 'Nutempk tekstą (Text), įrašyk vardą, aukštį nustatyk 2 mm ir juodu kūgeliu pakelk iki 3 mm.', 'Cilindrą sumažink iki Ø5 mm, paversk kiauryme (Hole) ir padėk kairėje.', 'Pažymėk viską ir spausk Ctrl + G.']
+  },
+  'T3D-02': {
+    svg: () => { const s = T3S, k = 2.2, x0 = 90, y0 = 40; return s.svg(640, 300, `${s.lbl(x0 + 35 * k, 24, 'Pjūvis per vidurį')}
+      <rect x="${x0}" y="${y0}" width="${70 * k}" height="${90 * k}" class="t3s" style="fill:url(#t3h)"/><rect x="${x0 + 2 * k}" y="${y0}" width="${66 * k}" height="${87 * k}" class="t3in"/>
+      ${s.dim(x0, y0 + 90 * k, x0 + 70 * k, y0 + 90 * k, 'Ø70', 22)}${s.dim(x0 + 70 * k, y0, x0 + 70 * k, y0 + 90 * k, '90', 18, true)}${s.dim(x0 + 2 * k, y0 + 30, x0 + 68 * k, y0 + 30, 'Ø66 (kiaurymė)', 0)}
+      ${s.dim(x0, y0 + 87 * k, x0, y0 + 90 * k, 'dugnas 3', -14, true)}${s.lbl(x0 + 35 * k, y0 + 60 * k, 'sienelė 2 mm')}
+      ${s.lbl(470, 24, 'Vaizdas iš viršaus')}<circle cx="470" cy="150" r="${35 * k}" class="t3s"/><circle cx="470" cy="150" r="${33 * k}" class="t3hole"/><line x1="460" y1="150" x2="480" y2="150" class="t3e"/><line x1="470" y1="140" x2="470" y2="160" class="t3e"/>${s.lbl(470, 150 + 35 * k + 20, 'abu cilindrai sulygiuoti centre (L)')}`); },
+    start: ['Nutempk cilindrą, nustatyk Ø70 × 90 mm.', 'Antrą cilindrą nustatyk Ø66 × 90 mm, paversk kiauryme ir pakelk 3 mm.', 'Pažymėk abu, spausk L ir sulygiuok pagal centrą abiem kryptimis.', 'Sugrupuok (Ctrl + G) ir patikrink pjūvį pasukęs vaizdą.']
+  },
+  'T3D-03': {
+    svg: () => { const s = T3S, c = 46, x0 = 120, y0 = 30;
+      const dots = { 1: [[.5, .5]], 2: [[.25, .25], [.75, .75]], 3: [[.25, .25], [.5, .5], [.75, .75]], 4: [[.25, .25], [.75, .25], [.25, .75], [.75, .75]], 5: [[.25, .25], [.75, .25], [.5, .5], [.25, .75], [.75, .75]], 6: [[.25, .22], [.75, .22], [.25, .5], [.75, .5], [.25, .78], [.75, .78]] };
+      const face = (n, x, y) => `<rect x="${x}" y="${y}" width="${c}" height="${c}" rx="6" class="t3s"/>${dots[n].map(([a, b]) => `<circle cx="${x + a * c}" cy="${y + b * c}" r="4.5" class="t3hole"/>`).join('')}`;
+      const L = [[1, 1, 0], [2, 0, 1], [3, 1, 1], [5, 2, 1], [4, 3, 1], [6, 1, 2]];
+      return s.svg(640, 220, `${s.lbl(x0 + 2 * c, 18, 'Kauliuko išklotinė – priešingų sienų suma 7')}${L.map(([n, i, j]) => face(n, x0 + i * c, y0 + j * c)).join('')}
+      ${s.dim(x0 + c, y0 + 3 * c, x0 + 2 * c, y0 + 3 * c, '20', 18)}${s.lbl(400, 110, '1↔6, 2↔5, 3↔4', 'start')}${s.lbl(400, 132, 'taškai – sferos Ø4 (kiaurymės)', 'start')}`); },
+    start: ['Kubą nustatyk 20 × 20 × 20 mm, šiek tiek suapvalink kampus.', 'Sferą sumažink iki Ø4 mm, paversk kiauryme ir pusiau įleisk į viršutinę sieną.', 'Kitas sienas pasiek darbo plokštuma (W) – spustelėk kubo šoną.', 'Taškus kopijuok Ctrl + D, o pabaigoje sugrupuok viską.']
+  },
+  'T3D-04': {
+    svg: () => { const s = T3S, x0 = 60, y0 = 80, W = 300, H = 140; const win = i => `<rect x="${x0 + 30 + i * 62}" y="${y0 + 30}" width="36" height="36" class="t3hole"/>`;
+      return s.svg(640, 290, `${s.lbl(x0 + W / 2, 20, 'Vaizdas iš priekio')}<polygon points="${x0 - 10},${y0} ${x0 + W / 2},${y0 - 55} ${x0 + W + 10},${y0}" class="t3s t3b"/><rect x="${x0}" y="${y0}" width="${W}" height="${H}" class="t3s"/>
+      ${[0, 1, 3, 4].map(win).join('')}<rect x="${x0 + W / 2 - 20}" y="${y0 + H - 70}" width="40" height="70" class="t3hole"/>
+      ${s.dim(x0 + 66, y0 + 80, x0 + 92, y0 + 80, 'vienodi tarpai', 0)}${s.dim(x0, y0 + H, x0 + W, y0 + H, 'pvz., 80', 20)}${s.dim(x0 + W, y0, x0 + W, y0 + H, '40', 24, true)}
+      ${s.lbl(410, 100, 'Stogas (Roof) – tiksliai', 'start')}${s.lbl(410, 120, 'namo aukštyje, be tarpo', 'start')}${s.lbl(410, 160, 'Langai ir durys –', 'start')}${s.lbl(410, 180, 'kiaurymės (Hole)', 'start')}`); },
+    start: ['Dėžę padaryk namo pagrindu (pvz., 80 × 60 × 40 mm).', 'Stogą (Roof) pritaikyk prie namo pločio ir pakelk tiksliai iki 40 mm.', 'Padaryk vieną langą-kiaurymę, spausk Ctrl + D, pastumk ir kartok Ctrl + D.', 'Durys – kiaurymė apačioje; pabaigoje sugrupuok namą.']
+  },
+  'T3D-05': {
+    svg: () => { const s = T3S, x0 = 40, y0 = 230, k = 3.6, ang = 65 * Math.PI / 180, L = 50 * k; const bx = x0 + 55 * k, ex = bx - Math.cos(ang) * L, ey = y0 - 4 * k - Math.sin(ang) * L;
+      return s.svg(640, 270, `${s.lbl(260, 20, 'Vaizdas iš šono')}<rect x="${x0}" y="${y0 - 4 * k}" width="${80 * k}" height="${4 * k}" class="t3s"/>
+      <polygon points="${bx},${y0 - 4 * k} ${bx + 4 * k},${y0 - 4 * k} ${ex + 4 * k},${ey} ${ex},${ey}" class="t3s t3b"/><rect x="${x0 + 6 * k}" y="${y0 - 10 * k}" width="${3 * k}" height="${6 * k}" class="t3s"/>
+      <path d="M${bx - 40} ${y0 - 4 * k} A40 40 0 0 1 ${bx - 40 * Math.cos(ang)} ${y0 - 4 * k - 40 * Math.sin(ang)}" class="t3d" fill="none"/>${s.lbl(bx - 52, y0 - 4 * k - 18, '65°')}
+      ${s.dim(x0, y0, x0 + 80 * k, y0, '80', 18)}${s.lbl(x0 + 7 * k, y0 - 12 * k, 'bortelis')}${s.lbl(410, 80, 'Tarpas telefonui =', 'start')}${s.lbl(410, 100, 'telefono storis + 2 mm', 'start')}${s.lbl(410, 140, 'Plokščias pagrindas –', 'start')}${s.lbl(410, 160, 'spausdinama be atramų', 'start')}`); },
+    start: ['Pagrindą padaryk iš dėžės 80 × 70 × 4 mm.', 'Atramos plokštę pasuk 65° kampu (lenktos rodyklės, laikant Shift – kas 45°, tada įvesk tikslų kampą).', 'Priekyje pridėk žemą bortelį telefonui sulaikyti.', 'Patikrink iš šono, ar atrama remiasi į pagrindą, ir sugrupuok.']
+  },
+  'T3D-06': {
+    svg: () => { const s = T3S, x0 = 60, y0 = 150, k = 4; return s.svg(640, 290, `${s.lbl(x0 + 30 * k, 18, 'Pjūvis: dangtelis virš dėžutės')}
+      <path d="M${x0} ${y0} v${30 * k} h${60 * k} v${-30 * k} h${-2 * k} v${28 * k} h${-56 * k} v${-28 * k} z" class="t3s" style="fill:url(#t3h)"/>
+      <rect x="${x0}" y="${y0 - 60}" width="${60 * k}" height="${2 * k}" class="t3s t3b"/><rect x="${x0 + 2.3 * k}" y="${y0 - 60 + 2 * k}" width="${55.4 * k}" height="${3 * k}" class="t3s t3b"/>
+      ${s.dim(x0, y0 + 30 * k, x0 + 60 * k, y0 + 30 * k, '60', 18)}${s.dim(x0 + 2.3 * k, y0 - 60 - 2, x0 + 57.7 * k, y0 - 60 - 2, '55,4 (iškyša)', -12)}${s.dim(x0 + 60 * k, y0, x0 + 60 * k, y0 + 30 * k, '30', 16, true)}
+      ${s.lbl(x0 + 30 * k, y0 + 18 * k, 'vidus 56 × 36')}${s.lbl(380, 90, 'Tarpelis 0,3 mm kiekvienoje pusėje', 'start')}${s.lbl(380, 110, '(tolerancija), kad detalės susikištų', 'start')}`); },
+    start: ['Dėžutė: dėžė 60 × 40 × 30 mm ir viduje kiaurymė 56 × 36 × 28 mm, pakelta 2 mm.', 'Dangtelis: plokštė 60 × 40 × 2 mm.', 'Iškyša: dėžė 55,4 × 35,4 × 3 mm, sulygiuota dangtelio centre po plokšte.', 'Spausdinimui dangtelį apversk ir padėk šalia dėžutės.']
+  },
+  'T3D-07': {
+    svg: () => { const s = T3S; const blk = (x, a, ok) => { const r = a * Math.PI / 180, top = 150 - 90, dx = Math.tan(r) * 90; return `<polygon points="${x},150 ${x + 50},150 ${x + 50 + dx},${top} ${x + dx},${top}" class="t3s ${ok ? '' : 't3bad'}"/>${s.lbl(x + 25 + dx / 2, 175, a + '°')}${s.lbl(x + 25 + dx / 2, 195, ok ? '✓ be atramų' : '✗ reikia atramų')}`; };
+      return s.svg(640, 250, `${s.lbl(320, 20, 'Iškyšos kampas nuo vertikalės')}${blk(20, 0, true)}${blk(130, 30, true)}${blk(250, 45, true)}${blk(390, 60, false)}<line x1="20" y1="150" x2="620" y2="150" class="t3e"/>${s.lbl(320, 232, 'Kuo didesnis kampas, tuo labiau plastikas „kabo ore“')}`); },
+    start: ['Pažiūrėk į modelį iš šono vaizdo kubu ir surask iškyšas.', 'Jei kampas didesnis nei apie 45°, pasuk modelį arba numatyk atramas.', 'Patikrink, ar plokščiausia pusė guli ant plokštumos ir ar sienelės ≥ 1,5 mm.', 'Export → .STL ir, jei yra spausdintuvas, atidaryk pjaustymo programa.']
+  }
+};
+function t3Diag(t) {
+  const d = T3D[t.id]; if (!d) return '';
+  return `<details class="mcud"><summary>📐 Brėžinys ir kaip pradėti</summary><div class="mcuwrap">${d.svg()}</div>
+    <p class="muted mcunote">Matmenys milimetrais. Brėžinys rodo, kokio modelio siekiama – detales gali papildyti savo idėjomis.</p>
+    <b>Kaip pradėti Tinkercad aplinkoje</b><ol>${d.start.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>`;
+}
+
 // ===== Papildomos temos: Bezjė kreivės, belaidžio ryšio technologijos, Cezario šifras =====
 
 // ---------- Bezjė kreivės (9 kl. grafika ir VBE I dalis) ----------
@@ -20593,6 +21121,7 @@ function btPanel(m, pn) {
             <li>${(BTOOL[t.tool] || tool).save}</li></ol></section>
           <section class="tpart tout"><h4>Kaip turi veikti (pažymėk, kai veikia)</h4><ul class="btreq">${t.req.map((r, j) => `<li><label><input type="checkbox" data-r="${t.id}:${j}"${P.btr?.[t.id + ':' + j] ? ' checked' : ''}> ${esc(r)}</label></li>`).join('')}</ul></section></div>
           ${thLinksHTML(t, m)}
+          ${typeof mcuDiag === 'function' ? mcuDiag(t) : ''}${typeof t3Diag === 'function' ? t3Diag(t) : ''}
           ${t.extra ? `<p class="btx"><b>Papildomas iššūkis:</b> ${esc(t.extra)}</p>` : ''}
           <p class="row"><button type="button" class="${P.tk[t.id] ? '' : 'pri'}" data-done="${t.id}">${P.tk[t.id] ? 'Pažymėti kaip neatliktą' : '✓ Atlikau'}</button>${typeof ME !== 'undefined' && ME ? `<button type="button" data-up="${t.id}">📤 Įkelti projektą mokytojui</button>` : ''}</p>
         </div></details>`).join('')}`;
@@ -20788,6 +21317,8 @@ const AXF = [
   { k: 'contrast', g: 'vaiz', t: 'Didelis kontrastas', d: 'Tamsesnis tekstas ir ryškesni rėmeliai.' },
   { k: 'calm', g: 'vaiz', t: 'Mažiau judesio', d: 'Be animacijų ir slinkimo efektų.' },
   { k: 'big', g: 'vaiz', t: 'Dideli mygtukai', d: 'Lengviau paspausti pele ar pirštu.' },
+  { k: 'pal', g: 'vaiz', t: 'Spalvų derinys', d: 'Svetainės spalvos šviesiai ir tamsiai temai, parinktos pagal poreikį. Mokinys šio nustatymo pakeisti negali.', opts: [['', 'Įprastas (mokinio pasirinktas)'], ['soft', 'Ramus – prislopintos spalvos, be ryškių perėjimų'], ['cream', 'Šiltas – kreminis fonas, ne grynai balta ir juoda'], ['hc', 'Didelio kontrasto – juoda ir balta, ryškūs rėmeliai']] },
+  { k: 'focus', g: 'vaiz', t: 'Mažiau trikdžių', d: 'Paslepiami dekoratyvūs fonai, plaukiojantis pagalbininko mygtukas ir iššokantys pranešimai apie ženkliukus.' },
   { k: 'tts', g: 'vaiz', t: 'Skaitymas balsu', d: 'Prie teorijos ir klausimų atsiranda mygtukas 🔊 – tekstą perskaito kompiuteris.' },
   { k: 'theorykey', g: 'mok', t: 'Pirmiausia – svarbiausia teorija', d: 'Teorijoje pirmiausia rodoma santrauka, visą tekstą galima išskleisti.' },
   { k: 'core', g: 'mok', t: 'Trumpesni klausimynai', d: 'Klausimyne – tik pagrindiniai (apie 60 %) temos klausimai.' },
@@ -20801,41 +21332,41 @@ const AXG = { vaiz: 'Išvaizda ir skaitymas', mok: 'Mokymasis' };
 // ---------- Specialiųjų poreikių profiliai (diagnozės pavadinimą mato tik mokytojas) ----------
 const SENG = [['spec', 'Specifiniai mokymosi (pažinimo) sutrikimai'], ['elg', 'Elgesio ir emocijų sutrikimai'], ['raid', 'Įvairiapusiai raidos sutrikimai'], ['kalb', 'Kalbos ir komunikacijos sutrikimai'], ['neg', 'Negalės ir sveikata'], ['sunk', 'Mokymosi sunkumai'], ['gab', 'Kita']];
 const SEN = [
-  { k: 'dysl', g: 'spec', s: 'Disleksija', i: '📖', t: 'Disleksija (skaitymo sutrikimas)', f: { read: 1, font: 'l', tts: 1, opts3: 1, time: 1, theorykey: 1 },
+  { k: 'dysl', g: 'spec', s: 'Disleksija', i: '📖', t: 'Disleksija (skaitymo sutrikimas)', f: { read: 1, font: 'l', tts: 1, opts3: 1, time: 1, theorykey: 1, pal: 'cream' },
     tips: ['Teoriją pateikite trumpomis dalimis, leiskite jos klausytis (🔊) arba skaitykite kartu.', 'Vertinkite turinį, ne rašybą; ilgas sąlygas paaiškinkite žodžiu.', 'Skirkite daugiau laiko, skaidrėse palikite mažiau teksto.'] },
-  { k: 'dysg', g: 'spec', s: 'Disgrafija', i: '✍️', t: 'Disgrafija (rašymo sutrikimas)', f: { big: 1, time: 1, opts3: 1 },
+  { k: 'dysg', g: 'spec', s: 'Disgrafija', i: '✍️', t: 'Disgrafija (rašymo sutrikimas)', f: { big: 1, time: 1, opts3: 1, pal: 'cream' },
     tips: ['Leiskite atsakyti žodžiu arba pasirenkant atsakymą, o ne rašant ilgą tekstą.', 'Programuojant leiskite naudoti kodo šablonus (pvz., for + Tab).', 'Nevertinkite rašto tvarkingumo.'] },
-  { k: 'dysc', g: 'spec', s: 'Diskalkulija', i: '🔢', t: 'Diskalkulija (matematinių gebėjimų sutrikimas)', f: { hints: 1, time: 1, theorykey: 1 },
+  { k: 'dysc', g: 'spec', s: 'Diskalkulija', i: '🔢', t: 'Diskalkulija (matematinių gebėjimų sutrikimas)', f: { hints: 1, time: 1, theorykey: 1, pal: 'cream' },
     tips: ['Leiskite naudotis skaičiuotuvu ir formulių atmintine.', 'Prie skaičiavimo uždavinių rodykite išspręstą pavyzdį.', 'Dvejetainius skaičius aiškinkite naudodami bitų tikrintuvą, o ne mintinai.'] },
-  { k: 'dyspr', g: 'spec', s: 'Dispraksija', i: '🧭', t: 'Dispraksija (judesių koordinacijos ir planavimo sutrikimas)', f: { big: 1, time: 1, hints: 1 },
+  { k: 'dyspr', g: 'spec', s: 'Dispraksija', i: '🧭', t: 'Dispraksija (judesių koordinacijos ir planavimo sutrikimas)', f: { big: 1, time: 1, hints: 1, pal: 'soft' },
     tips: ['Leiskite naudotis klaviatūra ir didesniais mygtukais; nevertinkite rinkimo greičio.', 'Užduotį suskaidykite į aiškius žingsnius su eilės tvarka.', 'Skirkite daugiau laiko praktiniams darbams.'] },
-  { k: 'adhd', g: 'elg', s: 'ADHD', i: '🎯', t: 'Aktyvumo ir dėmesio sutrikimas (ADHD)', f: { core: 1, breaks: 1, hints: 1, calm: 1, theorykey: 1 },
+  { k: 'adhd', g: 'elg', s: 'ADHD', i: '🎯', t: 'Aktyvumo ir dėmesio sutrikimas (ADHD)', f: { core: 1, breaks: 1, hints: 1, calm: 1, theorykey: 1, pal: 'soft', focus: 1 },
     tips: ['Darbą skaidykite į trumpas (5–10 min.) dalis su aiškiu tikslu.', 'Klausimus pateikite po vieną, darykite trumpas pertraukas.', 'Pasodinkite arčiau mokytojo ir dažniau trumpai pakomentuokite, kaip mokiniui sekasi.'] },
-  { k: 'emo', g: 'elg', s: 'Emocijos', i: '💛', t: 'Emocijų ir elgesio sutrikimai', f: { calm: 1, breaks: 1 },
+  { k: 'emo', g: 'elg', s: 'Emocijos', i: '💛', t: 'Emocijų ir elgesio sutrikimai', f: { calm: 1, breaks: 1, pal: 'soft', focus: 1 },
     tips: ['Aiškiai susitarkite dėl taisyklių ir nuosekliai jų laikykitės.', 'Pastebėkite ir pagirkite gerą elgesį bei pastangas.', 'Leiskite trumpai pailsėti, jei mokinys susijaudina.'] },
-  { k: 'asd', g: 'raid', s: 'Autizmas', i: '🧩', t: 'Autizmo spektro sutrikimas', f: { calm: 1, time: 1, breaks: 1 },
+  { k: 'asd', g: 'raid', s: 'Autizmas', i: '🧩', t: 'Autizmo spektro sutrikimas', f: { calm: 1, time: 1, breaks: 1, pal: 'soft', focus: 1 },
     tips: ['Pamokos pradžioje parodykite pamokos eigą ir jos laikykitės.', 'Iš anksto įspėkite apie pokyčius; nurodymus pateikite raštu ir aiškiai.', 'Leiskite dirbti ramioje vietoje, venkite netikėtų garsų.'] },
-  { k: 'speech', g: 'kalb', s: 'Kalba', i: '💬', t: 'Kalbos ir komunikacijos sutrikimai', f: { tts: 1, opts3: 1 },
+  { k: 'speech', g: 'kalb', s: 'Kalba', i: '💬', t: 'Kalbos ir komunikacijos sutrikimai', f: { tts: 1, opts3: 1, pal: 'cream' },
     tips: ['Leiskite atsakyti raštu arba pasirenkant atsakymą vietoje žodinio atsakymo.', 'Neskubinkite – duokite laiko suformuluoti mintį.', 'Naujas sąvokas pateikite su paveikslėliu ar pavyzdžiu.'] },
-  { k: 'intel', g: 'neg', s: 'Intelektas', i: '🌱', t: 'Nežymus intelekto sutrikimas', f: { core: 1, opts3: 1, hints: 1, tts: 1, time: 1, breaks: 1, theorykey: 1, font: 'l' }, prog: 'i',
+  { k: 'intel', g: 'neg', s: 'Intelektas', i: '🌱', t: 'Nežymus intelekto sutrikimas', f: { core: 1, opts3: 1, hints: 1, tts: 1, time: 1, breaks: 1, theorykey: 1, font: 'l', pal: 'cream', focus: 1 }, prog: 'i',
     tips: ['Dažniausiai mokomasi pagal individualizuotą programą – siekite pagrindinių temos tikslų.', 'Kiekvieną naują dalyką rodykite su konkrečiu pavyzdžiu ir dažnai kartokite.', 'Vertinkite individualią pažangą, girkite už pastangas.'] },
-  { k: 'vis', g: 'neg', s: 'Silpnaregystė', i: '👁️', t: 'Regos sutrikimas (silpnaregystė)', f: { font: 'xl', contrast: 1, tts: 1, big: 1, time: 1 },
+  { k: 'vis', g: 'neg', s: 'Silpnaregystė', i: '👁️', t: 'Regos sutrikimas (silpnaregystė)', f: { font: 'xl', contrast: 1, tts: 1, big: 1, time: 1, pal: 'hc' },
     tips: ['Pasodinkite arti ekrano, tekstą skaitykite garsiai.', 'Dalijamąją medžiagą padidinkite, diagramas apibūdinkite žodžiais.', 'Leiskite naudotis ekrano didinimu ir skaitymu balsu.'] },
-  { k: 'blind', g: 'neg', s: 'Aklumas', i: '🦯', t: 'Aklumas (dirbama su ekrano skaitymo programa)', f: { font: 'xl', contrast: 1, tts: 1, big: 1, time: 1, calm: 1 },
+  { k: 'blind', g: 'neg', s: 'Aklumas', i: '🦯', t: 'Aklumas (dirbama su ekrano skaitymo programa)', f: { font: 'xl', contrast: 1, tts: 1, big: 1, time: 1, calm: 1, pal: 'hc' },
     tips: ['Mokinys naudojasi ekrano skaitymo programa (pvz., NVDA) – svetainę galima valdyti klaviatūra.', 'Paveikslėlius ir schemas apibūdinkite žodžiais, kodą skaitykite eilutėmis.', 'Egzaminuose galimas Brailio raštas, skaitovas ir kompiuteris – suderinkite iš anksto.'] },
-  { k: 'hear', g: 'neg', s: 'Klausa', i: '👂', t: 'Klausos sutrikimas (taip pat kochlearinis implantas)', f: { theorykey: 1 },
+  { k: 'hear', g: 'neg', s: 'Klausa', i: '👂', t: 'Klausos sutrikimas (taip pat kochlearinis implantas)', f: { theorykey: 1, pal: 'cream', focus: 1 },
     tips: ['Svarbiausius nurodymus pateikite raštu – ekrane ar lentoje.', 'Kalbėkite atsisukę į mokinį, nestovėkite prieš šviesą.', 'Vaizdo įrašams naudokite subtitrus, jei reikia – FM sistemą.'] },
-  { k: 'motor', g: 'neg', s: 'Judesys', i: '🖐️', t: 'Judesio ir padėties bei neurologiniai sutrikimai', f: { big: 1, time: 1 },
+  { k: 'motor', g: 'neg', s: 'Judesys', i: '🖐️', t: 'Judesio ir padėties bei neurologiniai sutrikimai', f: { big: 1, time: 1, pal: 'soft' },
     tips: ['Leiskite atsakinėti klaviatūra (1–9, Enter), ne pele.', 'Skirkite daugiau laiko užduotims, kuriose daug rašoma.', 'Užtikrinkite patogią ir pasiekiamą darbo vietą.'] },
-  { k: 'chronic', g: 'neg', s: 'Lėtinė liga', i: '🩺', t: 'Lėtinė liga (pvz., epilepsija, diabetas)', f: { breaks: 1, time: 1, calm: 1 },
+  { k: 'chronic', g: 'neg', s: 'Lėtinė liga', i: '🩺', t: 'Lėtinė liga (pvz., epilepsija, diabetas)', f: { breaks: 1, time: 1, calm: 1, pal: 'soft', focus: 1 },
     tips: ['Leiskite daryti pertraukas ir pasitraukti iš pamokos, kai reikia.', 'Epilepsijos atveju venkite mirgančių vaizdų – svetainėje animacijos išjungiamos.', 'Praleistą medžiagą leiskite pasivyti savo tempu.'] },
-  { k: 'learn', g: 'sunk', s: 'Mokymosi sunkumai', i: '🪜', t: 'Mokymosi sunkumai', f: { core: 1, hints: 1, time: 1, theorykey: 1, tts: 1 }, prog: 'p',
+  { k: 'learn', g: 'sunk', s: 'Mokymosi sunkumai', i: '🪜', t: 'Mokymosi sunkumai', f: { core: 1, hints: 1, time: 1, theorykey: 1, tts: 1, pal: 'cream', focus: 1 }, prog: 'p',
     tips: ['Dažniausiai taikoma pritaikyta programa – tas pats turinys, bet paprastesnės užduotys.', 'Prieš savarankišką darbą parodykite išspręstą pavyzdį.', 'Dažniau tikrinkite supratimą trumpais klausimais.'] },
-  { k: 'gifted', g: 'gab', s: 'Gabumai', i: '🚀', t: 'Išskirtiniai gabumai', f: {},
+  { k: 'gifted', g: 'gab', s: 'Gabumai', i: '🚀', t: 'Išskirtiniai gabumai', f: {}, note: 'Išvaizdos ir spalvų pritaikymų nereikia – svetainė rodoma įprastai, o mokiniui siūlomi sunkesni uždaviniai.',
     tips: ['Siūlykite olimpiadų skilties uždavinius ir sunkesnes (★★★) užduotis.', 'Leiskite greičiau pereiti prie naujos temos, kai pagrindai įvaldyti.', 'Duokite projektinių užduočių, pvz., savo programą ar Tinkercad projektą.'] },
 ];
 const SEN_LEVELS = [['', '– nenurodyta –'], ['1', 'Nedideli'], ['2', 'Vidutiniai'], ['3', 'Dideli'], ['4', 'Labai dideli']];
-const senFlags = keys => keys.reduce((f, k) => { const s = SEN.find(x => x.k === k); if (s) for (const [a, v] of Object.entries(s.f)) { if (a === 'font') { if (!f.font || v === 'xl') f.font = v; } else f[a] = 1; } return f; }, {});
+const senFlags = keys => keys.reduce((f, k) => { const s = SEN.find(x => x.k === k); if (s) for (const [a, v] of Object.entries(s.f)) { if (a === 'font') { if (!f.font || v === 'xl') f.font = v; } else if (a === 'pal') { const R = { hc: 3, soft: 2, cream: 1 }; if (!f.pal || R[v] > R[f.pal]) f.pal = v; } else f[a] = 1; } return f; }, {});
 
 let SUPPORT = {};   // mokytojo paskirti pritaikymai prisijungusiam mokiniui
 
@@ -20862,7 +21393,7 @@ function axPreviewBanner() {
   b.querySelector('#pvother').onclick = () => { settingsPage.toPv = true; };
   b.querySelector('#pvstop').onclick = axPreviewStop;
 }
-const AXFL = { read: 'lengvesnis skaitymas', tts: 'skaitymas balsu', opts3: 'ne daugiau 3 atsakymų', time: 'daugiau laiko', theorykey: 'santrauka pirmiausia', big: 'didesni mygtukai', hints: 'užuominos', core: 'pagrindiniai klausimai', breaks: 'pertraukų priminimai', calm: 'rami išvaizda', contrast: 'didelis kontrastas' };
+const AXFL = { read: 'lengvesnis skaitymas', tts: 'skaitymas balsu', opts3: 'ne daugiau 3 atsakymų', time: 'daugiau laiko', theorykey: 'santrauka pirmiausia', big: 'didesni mygtukai', hints: 'užuominos', core: 'pagrindiniai klausimai', breaks: 'pertraukų priminimai', calm: 'rami išvaizda', contrast: 'didelis kontrastas', pal: 'pritaikytos spalvos', focus: 'mažiau trikdžių' };
 function axProg() { const pv = axPreview(); if (pv) return pv.prog || ''; return (SUPPORT && SUPPORT.prog) || ''; }
 // sunkumo įvertis: kodas, atviri, rikiavimo ir sąsajos klausimai, ilga sąlyga – sunkiau
 const axQW = q => (q.code || q.blocks ? 3 : 0) + (q.t === 'open' ? 3 : q.t === 'ord' || q.t === 'match' ? 2 : q.t === 'in' ? 1 : 0) + (q.q || '').length / 120;
@@ -20881,13 +21412,14 @@ function axTaskFilter(ts) {
 }
 function axAll() {
   const o = {}, pv = axPreview(), t = pv ? pv.flags || {} : SUPPORT || {};   // pritaikymus valdo tik mokytojas
-  for (const [k, v] of Object.entries(t)) { if (k === 'font') { if (!o.font || v === 'xl') o.font = v; } else if (v) o[k] = v; }
+  for (const [k, v] of Object.entries(t)) { if (k === 'font') { if (!o.font || v === 'xl') o.font = v; } else if (k === 'pal') { if (v) o.pal = v; } else if (v) o[k] = v; }
   return o;
 }
 function applyA11y() {
   const a = axAll(), h = document.documentElement;
   ['l', 'xl'].forEach(s => h.classList.toggle('ax-font-' + s, a.font === s));
-  ['read', 'contrast', 'calm', 'big', 'tts'].forEach(k => h.classList.toggle('ax-' + k, !!a[k]));
+  ['read', 'contrast', 'calm', 'big', 'tts', 'focus'].forEach(k => h.classList.toggle('ax-' + k, !!a[k]));
+  ['soft', 'cream', 'hc'].forEach(v => h.classList.toggle('ax-pal-' + v, a.pal === v));
 }
 // klausimų komponentui: kiek variantų palikti
 function axQ() { const a = axAll(); return { opts3: !!a.opts3, hints: !!a.hints }; }
@@ -22298,7 +22830,7 @@ function cppMount(host, opts) {
   const I = n => (typeof icon === 'function' ? icon(n) : '');
   const page = !!opts.page;
   let fs = 14; try { fs = +localStorage.getItem('crfs') || 14; } catch (e) {}
-  host.innerHTML = `<div class="cr ide${page ? ' idepg' : ''}" style="--crfs:${fs}px">
+  host.innerHTML = `<div class="cr ide mt-e${page ? ' idepg' : ''}" style="--crfs:${fs}px">
     <div class="crbar">
       <span class="crdots" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="idettl">${I('code')} ${esc(opts.title || 'C++ projektas')}</span>
@@ -22330,6 +22862,7 @@ function cppMount(host, opts) {
       <dt><kbd>Ctrl</kbd> + <kbd>/</kbd></dt><dd>užkomentuoti eilutes</dd>
       <dt><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></dt><dd>sutvarkyti atitraukimus</dd>
       <dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>atšaukti</dd></dl></div>
+    <div class="idemt" role="tablist" aria-label="Kompiliatoriaus langai"><button type="button" role="tab" data-mt="f" aria-selected="false">📁 Failai</button><button type="button" role="tab" data-mt="e" aria-selected="true">✏️ Kodas</button><button type="button" role="tab" data-mt="c" aria-selected="false">▶ Konsolė<i class="mtdot" hidden></i></button></div>
     <div class="idegrid">
       <aside class="idex" aria-label="Projekto failai"><div class="idexh"><b>Failai</b><span><button type="button" class="crib" data-crfadd title="Naujas failas" aria-label="Naujas failas">${I('plus')}</button><button type="button" class="crib" data-crx="open" title="Įkelti failą iš kompiuterio" aria-label="Įkelti failą">${I('upload')}</button></span></div><ul class="idefl"></ul></aside>
       <section class="idee"><div class="crftabs"></div>
@@ -22412,6 +22945,14 @@ function cppMount(host, opts) {
   host.querySelectorAll('[data-crtpl]').forEach(b => b.onclick = () => { const x = CPP_TPL[+b.dataset.crtpl]; if (files[0].t.trim() && files[0].t.trim() !== x[3].trim() && !confirm('Pakeisti main.cpp kodą pavyzdžiu? (Grįžti galėsi su Ctrl + Z)')) return; pop(null); setMode(x[2]); setCode(x[3], x[4]); });
   host.querySelectorAll('[data-crsym]').forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => ed.ins(b.dataset.crsym === 'Tab' ? '    ' : b.dataset.crsym); });
   root.addEventListener('click', e => { if (!e.target.closest('.crpop')) pop(null); });
+  const setMt = k => { root.classList.remove('mt-f', 'mt-e', 'mt-c'); root.classList.add('mt-' + k); root.querySelectorAll('[data-mt]').forEach(b => b.setAttribute('aria-selected', b.dataset.mt === k)); if (k === 'c') root.querySelector('.mtdot').hidden = true; };
+  const narrow = () => root.getBoundingClientRect().width <= 760;
+  root.querySelectorAll('[data-mt]').forEach(b => b.onclick = () => setMt(b.dataset.mt));
+  root.addEventListener('click', e => {
+    if (e.target.closest('[data-crrun],[data-crtest],[data-cineof],.csample button,.csample .btn')) { if (narrow()) setMt('c'); else root.querySelector('.mtdot').hidden = true; }
+    else if (e.target.closest('[data-crfi],[data-cfo]') && narrow()) setTimeout(() => setMt('e'), 0);
+    else if (e.target.closest('[data-crfnew],[data-crfadd]') && narrow()) setMt('f');
+  }, true);
   root.addEventListener('keydown', e => { if (e.key === 'Escape') { if (Object.values(pops).some(p => !p.hidden)) pop(null); else if (root.classList.contains('crfull')) full(false); } });
   const gotoErr = li => { const fi = files.findIndex(f => f.n === (li.dataset.fn || 'main.cpp')); if (fi >= 0 && fi !== curF) openF(fi); ed.goto(+li.dataset.ln); };
   st.addEventListener('click', e => { const li = e.target.closest('[data-ln]'); if (li) gotoErr(li); });
@@ -22605,6 +23146,56 @@ function qzBoard(S, players, answers) {
   return Object.values(by).sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name));
 }
 const qzStop = () => { clearInterval(QZ.t); QZ.t = null; };
+// ---------- Viktorinos muzika: originalios melodijos, kuriamos naršyklėje (be failų) ----------
+const QZM = {
+  ctx: null, on: (() => { try { return localStorage.getItem('vbe-qzm') !== '0'; } catch (e) { return true; } })(), mood: null, step: 0, next: 0, timer: null, fast: false,
+  f: m => 440 * Math.pow(2, (m - 69) / 12),
+  init() { if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; this.ctx = new AC(); this.out = this.ctx.createGain(); this.out.gain.value = 0.16; this.out.connect(this.ctx.destination); } if (this.ctx.state === 'suspended') this.ctx.resume(); return true; },
+  toggle() { this.on = !this.on; try { localStorage.setItem('vbe-qzm', this.on ? '1' : '0'); } catch (e) {} if (!this.on) this.stop(); },
+  tone(m, t, d, type = 'triangle', v = 0.5) { const c = this.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = this.f(m); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(this.out); o.start(t); o.stop(t + d + 0.05); },
+  noise(t, d, v, hp = 7000) { const c = this.ctx; if (!this.nb) { this.nb = c.createBuffer(1, c.sampleRate * 0.3, c.sampleRate); const a = this.nb.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; } const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.nb; f.type = 'highpass'; f.frequency.value = hp; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); s.connect(f); f.connect(g); g.connect(this.out); s.start(t); s.stop(t + d + 0.02); },
+  kick(t, v = 0.8) { const c = this.ctx, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o.connect(g); g.connect(this.out); o.start(t); o.stop(t + 0.2); },
+  // nuotaikos: lobby – linksma ir rami, q – įtempta „mąstymo“, reveal – trumpa fanfara ir rami tąsa, end – šventinė
+  M: {
+    lobby: { bpm: 104, ch: [[48, 52, 55, 60], [45, 48, 52, 57], [41, 45, 48, 53], [43, 47, 50, 55]], mel: [72, 0, 76, 0, 79, 0, 76, 74, 72, 0, 74, 0, 76, 0, 0, 0] },
+    q: { bpm: 118, ch: [[45, 48, 52], [41, 45, 48], [38, 41, 45], [40, 44, 47]] },
+    reveal: { bpm: 92, ch: [[48, 52, 55, 60], [41, 45, 48, 53], [45, 48, 52, 57], [43, 47, 50, 55]], mel: [79, 0, 0, 0, 76, 0, 0, 0, 77, 0, 0, 0, 74, 0, 0, 0] },
+    end: { bpm: 124, ch: [[48, 52, 55, 60], [43, 47, 50, 55], [45, 48, 52, 57], [41, 45, 48, 53]], mel: [72, 76, 79, 84, 79, 76, 79, 0, 77, 81, 84, 0, 83, 79, 74, 0] }
+  },
+  set(mood, force) {
+    if (!this.on || (mood === this.mood && !force)) return;
+    if (!this.init()) return;
+    this.mood = mood; this.step = 0; this.next = this.ctx.currentTime + 0.06;
+    if (mood === 'reveal' || mood === 'end') this.fanfare(mood === 'end');
+    if (mood === 'reveal' || mood === 'end') this.next += mood === 'end' ? 1.6 : 1.0;
+    if (!this.timer) this.timer = setInterval(() => this.sched(), 40);
+  },
+  stop() { clearInterval(this.timer); this.timer = null; this.mood = null; },
+  fanfare(big) { const t = this.ctx.currentTime + 0.05, n = big ? [60, 64, 67, 72, 76, 79, 84] : [60, 64, 67, 72]; n.forEach((m, i) => this.tone(m, t + i * 0.09, 0.35, 'square', 0.18)); [60, 64, 67, 72].forEach(m => this.tone(m, t + n.length * 0.09, big ? 1.4 : 0.8, 'triangle', 0.35)); if (big) [0, .18, .36].forEach(d => this.noise(t + n.length * 0.09 + d, 0.25, 0.25, 3000)); },
+  sched() {
+    if (!document.querySelector('.qzhost') || !this.on) return this.stop();
+    const c = this.ctx; if (!c) return;
+    while (this.next < c.currentTime + 0.15) { this.play(this.step, this.next); const M = this.M[this.mood]; this.next += 60 / (M.bpm * (this.mood === 'q' && this.fast ? 1.25 : 1)) / 4; this.step++; }
+  },
+  play(s, t) {
+    const M = this.M[this.mood]; if (!M) return; const bar = Math.floor(s / 16) % M.ch.length, st = s % 16, ch = M.ch[bar];
+    if (this.mood === 'q') {
+      if (st % 4 === 0) this.tone(ch[0] - 12, t, 0.22, 'sawtooth', 0.22);
+      if (st % 2 === 0) this.noise(t, 0.03, this.fast ? 0.18 : 0.1);
+      if (st === 0 || st === 8) this.kick(t, 0.5);
+      if (st % 2 === 1) this.tone(ch[(st >> 1) % ch.length] + 12, t, 0.12, 'square', this.fast ? 0.07 : 0.045);
+      if (this.fast && st % 4 === 2) this.tone(ch[2] + 24, t, 0.08, 'square', 0.05);
+      return;
+    }
+    if (st === 0 || st === 8) { this.kick(t, this.mood === 'end' ? 0.7 : 0.45); this.tone(ch[0] - 12, t, 0.45, 'triangle', 0.4); }
+    if (st % 4 === 2) this.noise(t, 0.04, 0.07);
+    if (st % 2 === 0) this.tone(ch[(st >> 1) % ch.length] + 12, t, 0.25, 'triangle', 0.16);
+    if (M.mel && M.mel[st] && (bar % 2 === 0 || this.mood === 'end')) this.tone(M.mel[st], t, 0.3, 'sine', 0.2);
+  }
+};
+document.addEventListener('fullscreenchange', () => { document.body.classList.toggle('qzfs', !!document.fullscreenElement && !!document.querySelector('.qzhost')); const b = document.querySelector('[data-qzfs]'); if (b) b.textContent = document.fullscreenElement ? '✕ Išeiti iš viso ekrano' : '⛶ Visas ekranas'; });
+addEventListener('hashchange', () => { if (!document.querySelector('.qzhost')) { QZM.stop(); if (document.fullscreenElement && document.body.classList.contains('qzfs')) document.exitFullscreen(); document.body.classList.remove('qzfs'); } });
+
 const qzMissing = e => e && /quiz_|relation|does not exist|schema cache/i.test(e.message || '');
 function qzQHTML(q, big) { return `<div class="qzq${big ? ' big' : ''}"><p>${esc(q.q)}</p>${q.code ? `<div class="qcode qzcode"><span class="lang">C++</span><div class="code"><pre class="qzhl"><code>${typeof cppHL === 'function' ? cppHL(String(q.code).replace(/^\n/, '')).replace(/class="h([a-z])"/g, 'class="zq$1"') : esc(q.code)}</code></pre></div></div>` : ''}</div>`; }
 function viktorinaPage() {
@@ -22674,8 +23265,10 @@ async function qzHost(S) {
     else if (S.state === 'end') body = `<div class="qzend"><p class="qzbig">🏆 Rezultatai</p><div class="qzpod">${[1, 0, 2].map(i => board[i] ? `<div class="qzpd p${i + 1}"><span>${['🥇', '🥈', '🥉'][i]}</span><b>${esc(board[i].name)}</b><small>${board[i].pts} tšk.</small><i></i></div>` : '').join('')}</div>
       <table class="hist"><thead><tr><th>Vieta</th><th>Mokinys</th><th>Teisingai</th><th>Taškai</th></tr></thead><tbody>${board.map((x, i) => `<tr><td class="num">${i + 1}</td><td>${esc(x.name)}</td><td class="num">${x.ok} / ${S.qids.length}</td><td class="num"><b>${x.pts}</b></td></tr>`).join('')}</tbody></table>
       <div class="row qzctl"><a class="btn pri" href="#viktorina" data-qznew>Nauja viktorina</a><a class="btn" href="#mokytojas">Į skydelį</a></div></div>`;
-    main.innerHTML = `<div class="qzhost"><div class="qzhead"><span class="qzlogo sm">🎮</span><b>${esc(S.title)}</b><button type="button" class="btn sm" data-qzfs>⛶ Visas ekranas</button></div>${body}</div>`;
-    main.querySelector('[data-qzfs]').onclick = () => { const el = main.querySelector('.qzhost'); if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen?.(); };
+    main.innerHTML = `<div class="qzhost qzs-${S.state}"><div class="qzhead"><span class="qzlogo sm">🎮</span><b>${esc(S.title)}</b><button type="button" class="btn sm" data-qzmus aria-pressed="${QZM.on}">${QZM.on ? '🔊 Muzika' : '🔇 Muzika'}</button><button type="button" class="btn sm" data-qzfs>${document.fullscreenElement ? '✕ Išeiti iš viso ekrano' : '⛶ Visas ekranas'}</button></div><div class="qzbody">${body}</div></div>`;
+    main.querySelector('[data-qzfs]').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); };
+    main.querySelector('[data-qzmus]').onclick = e => { QZM.toggle(); e.currentTarget.textContent = QZM.on ? '🔊 Muzika' : '🔇 Muzika'; e.currentTarget.setAttribute('aria-pressed', QZM.on); if (QZM.on) QZM.set(S.state, true); };
+    QZM.set(S.state);
     const b = s => main.querySelector(s);
     if (b('[data-qzstart]')) b('[data-qzstart]').onclick = () => set({ state: 'q', cur: 0, q_started: new Date().toISOString() });
     if (b('[data-qzend]')) b('[data-qzend]').onclick = async () => { await set({ state: 'end' }); qzStop(); location.hash = 'mokytojas'; };
@@ -22684,7 +23277,7 @@ async function qzHost(S) {
     if (b('[data-qznew]')) b('[data-qznew]').onclick = e => { e.preventDefault(); qzTeacher(); };
     if (S.state === 'end') { qzStop(); if (force && typeof celebrate === 'function') setTimeout(() => celebrate(main.querySelector('.qzpd.p1') || main), 300); }
   };
-  const tick = () => { const t = main.querySelector('[data-qzt]'); if (t && S.state === 'q') { const left = Math.max(0, Math.ceil((S.secs * 1000 - (Date.now() - new Date(S.q_started).getTime())) / 1000)); t.textContent = left; t.classList.toggle('low', left <= 5); } };
+  const tick = () => { const t = main.querySelector('[data-qzt]'); if (t && S.state === 'q') { const left = Math.max(0, Math.ceil((S.secs * 1000 - (Date.now() - new Date(S.q_started).getTime())) / 1000)); t.textContent = left; t.classList.toggle('low', left <= 5); QZM.fast = left <= 5; } };
   QZ.sig = ''; render(true); await load();
   QZ.t = setInterval(() => { if (document.hidden) return; tick(); if (!QZ.tk || Date.now() - QZ.tk > 1400) { QZ.tk = Date.now(); load(); } }, 250);
 }
@@ -23203,6 +23796,501 @@ function palBind(root) {
     (root || document).querySelectorAll(`[data-pal="${k}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
   });
 }
+
+// ===== Nauji įrankiai: mokytojo mokymosi planas, savaitės įspėjimai, pažymių suvestinė (Excel), darbalapiai, kontrolinio peržiūra,
+// savitikra prieš kontrolinį, temų kelias, pamokos įrankiai ir grupiniai darbai, darbų aplankas, asmeninis pasiruošimo egzaminui planas =====
+COL.g8t = COL.g8t && COL.g8t !== '#555' ? COL.g8t : '#0e9aa7';
+COL.g9m = COL.g9m && COL.g9m !== '#555' ? COL.g9m : '#c78a00';
+const T2 = { isT: () => typeof PROF !== 'undefined' && PROF?.role === 'teacher', dkey: d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` };
+
+// ---------------------------------------------------------------- Excel (.xlsx) be bibliotekų
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const u16 = v => [v & 255, (v >>> 8) & 255], u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  files.forEach(([name, text]) => {
+    const nb = enc.encode(name), db = enc.encode(text), c = crc32(db);
+    const head = [0x50, 0x4b, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(db.length), ...u32(db.length), ...u16(nb.length), ...u16(0)];
+    parts.push(new Uint8Array(head), nb, db);
+    cen.push(new Uint8Array([0x50, 0x4b, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(db.length), ...u32(db.length), ...u16(nb.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nb);
+    off += head.length + nb.length + db.length;
+  });
+  const csz = cen.reduce((s, x) => s + x.length, 0);
+  return new Blob([...parts, ...cen, new Uint8Array([0x50, 0x4b, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(csz), ...u32(off), 0, 0])], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function xlsxDownload(name, sheetName, rows) {
+  const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const col = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const data = rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => { const ref = col(ci) + (ri + 1), st = ri === 0 ? ' s="1"' : ''; if (v === '' || v == null) return ''; return typeof v === 'number' && isFinite(v) ? `<c r="${ref}"${st}><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${x(v)}</t></is></c>`; }).join('')}</row>`).join('');
+  const widths = (rows[0] || []).map((_, ci) => Math.min(40, Math.max(8, ...rows.map(r => String(r[ci] ?? '').length + 2))));
+  const files = [
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${x(sheetName.slice(0, 31))}" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0"/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>'],
+    ['xl/worksheets/sheet1.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" xSplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${data}</sheetData></worksheet>`]
+  ];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(zipStore(files)); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+// ---------------------------------------------------------------- 1. Mokytojo mokymosi planas (Mano pasiruošimas)
+function tLearnHTML() {
+  const parts = PLAN_PARTS.filter(p => planMods(partKey(p)).length);
+  let tot = 0, ok = 0, next = null;
+  const rows = parts.map(p => {
+    const ms = planMods(partKey(p)); let n = 0, d = 0;
+    ms.forEach(m => planLessons(m).forEach((_, i) => { const id = `${m.id}-${i + 1}`; n++; if (prepState(id).k === 'ok') d++; else if (!next) next = { id, m, i }; }));
+    tot += n; ok += d;
+    return { p, n, d, left: Math.round((n - d) * 15 / 60 * 10) / 10 };
+  });
+  const pr = tot ? ok / tot : 0;
+  return `<section class="psec tlearn"><h2>Mano mokymosi planas</h2>
+    <p>Visas svetainės turinys rekomenduojama tvarka – nuo 5 klasės iki egzamino. Kiekviena pamoka užtrunka apie 15 minučių: atmintinė, dažnos mokinių klaidos ir savitikra. Pamoka pažymima kaip išmokta, kai savitikroje teisingai atsakote bent 80 %.</p>
+    <div class="tlbar" role="progressbar" aria-valuenow="${Math.round(pr * 100)}" aria-valuemin="0" aria-valuemax="100"><b style="width:${pr * 100}%"></b></div>
+    <p class="muted">Išmokta ${ok} iš ${tot} pamokų (${Math.round(pr * 100)} %). Liko apie ${Math.round((tot - ok) * 15 / 60)} val.</p>
+    ${next ? `<div class="excard"><div><h3>Kitas žingsnis</h3><p>${esc(PART[next.m.part].name)} · ${esc(next.m.title)} · ${next.i + 1} pamoka</p></div><a class="btn pri" href="#pasiruosk-${next.id}">Mokytis →</a></div>` : '<p class="okt">Visos pamokos išmoktos – puiku!</p>'}
+    <div class="scroll"><table class="tltbl"><thead><tr><th>Eilė</th><th>Dalis</th><th>Pamokų</th><th>Išmokta</th><th>Liko laiko</th></tr></thead><tbody>
+    ${rows.map((r, k) => `<tr class="${r.d === r.n ? 'done' : ''}"><td>${k + 1}</td><td><a href="#pasiruosk-${planMods(partKey(r.p))[0].id}">${esc(PART[partKey(r.p)].name)}</a></td><td class="num">${r.n}</td><td class="num">${r.d}</td><td class="num">${r.d === r.n ? '✓' : `~${r.left} val.`}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="muted">Patarimas: jei šią savaitę dėstote kitą klasę, pirmiausia ruoškitės jos artimiausioms pamokoms (sąrašas žemiau), o laisvu laiku eikite plano tvarka. Olimpiadų temos – papildomos, jas verta peržiūrėti pabaigoje.</p></section>`;
+}
+if (typeof prepIndex === 'function') { const _pi = prepIndex; prepIndex = function () { _pi(); const h = main.querySelector('.thead'); if (h && !main.querySelector('.tlearn')) h.insertAdjacentHTML('afterend', tLearnHTML()); }; }
+
+// ---------------------------------------------------------------- bendra: kartojimo užduotis vienam mokiniui
+async function t2Review(cur, r, m, btn) {
+  const g = typeof trGens === 'function' ? trGens(m.id)[0] : null;
+  const items = [{ t: 'r', m: m.id, n: 8 }].concat(g ? [{ t: 'gq', g: g.id, n: 2 }] : []);
+  btn.disabled = true; btn.textContent = 'Kuriama…';
+  const s = new Date(), d = new Date(Date.now() + 7 * 864e5); d.setHours(23, 59, 0, 0);
+  const { data, error } = await SB.from('assignments').insert({ class_id: cur.id, teacher_id: ME.id, kind: 'namu', title: `Kartojimas: ${m.short || m.title} – ${r.display_name}`.slice(0, 120), items,
+    opts: { shuffle: true, hide: false, scale: DEF_SCALE, variants: 0, only: [r.id] }, starts_at: s.toISOString(), due_at: d.toISOString(), time_limit: null, single_attempt: false }).select('id').single();
+  if (error) { btn.disabled = false; btn.textContent = 'Nepavyko: ' + ERRLT(error.message); return; }
+  btn.textContent = 'Paskirta ✓';
+}
+
+// ---------------------------------------------------------------- 2. Savaitės įspėjimai apie atsiliekančius mokinius
+function t2Alerts(cur, rows) {
+  const cp = clsPart(cur), gcls = cp && /^g/.test(cp), ms = cp ? MODS.filter(m => String(m.part) === String(cp)) : MODS.filter(m => m.part === 1 || m.part === 2);
+  const rp = r => gcls ? ms.reduce((s, m) => s + masteryP(m, r.X), 0) / (ms.length || 1) : readyP(1, r.X);
+  const avg = rows.length ? rows.reduce((s, r) => s + rp(r), 0) / rows.length : 0;
+  const now = Date.now(), A = [];
+  rows.forEach(r => {
+    const why = [], days = r.upd ? Math.floor((now - new Date(r.upd).getTime()) / 864e5) : null;
+    if (days == null) why.push('dar nė karto nesijungė');
+    else if (days >= 7) why.push(`nesijungė ${days} d.`);
+    const p = rp(r);
+    if (rows.length >= 3 && avg > 0.1 && p < avg - 0.2) why.push(`pažanga ${Math.round(p * 100)} %, kai klasės vidurkis ${Math.round(avg * 100)} %`);
+    const H = r.X.hist ? Object.keys(r.X.hist).sort() : [];
+    if (H.length >= 2) { const last = r.X.hist[H[H.length - 1]], wk = H.filter(k => new Date(k).getTime() <= now - 7 * 864e5).pop(); if (wk && last[0] < r.X.hist[wk][0] - 5) why.push(`pasirengimas krito nuo ${r.X.hist[wk][0]} iki ${last[0]} %`); }
+    const bad = ms.map(m => ({ m, w: Object.values(r.X.q?.[m.id] || {}).filter(x => x && x.ok === false).length })).filter(x => x.w >= 3).sort((a, b) => b.w - a.w)[0];
+    if (bad) why.push(`${bad.w} klaidingi atsakymai temoje „${bad.m.short || bad.m.title}“`);
+    if (!why.length) return;
+    const weak = bad ? bad.m : ms.slice().sort((a, b) => masteryP(a, r.X) - masteryP(b, r.X))[0];
+    const ep = r.X.eplan && typeof eplanStat === 'function' ? eplanStat(r.X.eplan) : null;
+    if (ep && ep.past >= 3 && ep.done / ep.past < 0.5) why.push(`pasiruošimo plane atliko ${ep.done} iš ${ep.past} dienų`);
+    A.push({ r, why, weak, score: why.length + (days == null || days >= 14 ? 1 : 0) });
+  });
+  A.sort((a, b) => b.score - a.score);
+  const wd = new Date().getDay();
+  return `<section class="t2al"><h2 class="tdh2">⚠️ Kam reikia dėmesio${wd === 1 ? ' šią savaitę' : ''}</h2>
+   ${A.length ? `<p class="muted">Sąrašas atnaujinamas kaskart atidarius skydelį. Mygtukas paskiria mokiniui kartojimo užduotį (8 klausimai iš silpniausios temos, terminas – po savaitės).</p>
+   <ul class="t2all">${A.slice(0, 12).map((a, i) => `<li><div><b>${esc(a.r.display_name)}</b><span>${a.why.map(esc).join(' · ')}</span></div>${a.weak ? `<button type="button" class="sm" data-t2rv="${i}">Skirti kartojimą: ${esc(a.weak.short || a.weak.title)}</button>` : ''}</li>`).join('')}</ul>
+   ${A.length > 12 ? `<p class="muted">Ir dar ${A.length - 12} ${plur(A.length - 12, 'mokinys', 'mokiniai', 'mokinių')}.</p>` : ''}` : '<p class="okt">Šiuo metu visi mokiniai dirba įprastai – įspėjimų nėra.</p>'}</section>`;
+  // (A paliekamas bind funkcijai per T2.al)
+}
+function t2AlertsBind(cur, rows) {
+  const box = main.querySelector('.t2al'); if (!box) return;
+  const cp = clsPart(cur), ms = cp ? MODS.filter(m => String(m.part) === String(cp)) : MODS.filter(m => m.part === 1 || m.part === 2);
+  box.querySelectorAll('[data-t2rv]').forEach(b => b.onclick = () => {
+    const li = b.closest('li'), name = li.querySelector('b').textContent, r = rows.find(x => x.display_name === name);
+    const lbl = b.textContent.replace(/^Skirti kartojimą: /, ''), m = ms.find(x => (x.short || x.title) === lbl);
+    if (r && m) t2Review(cur, r, m, b);
+  });
+}
+
+// ---------------------------------------------------------------- 3. Pažymių suvestinė
+async function t2Grades(cur, rows, box) {
+  box.innerHTML = '<p class="muted">Kraunama…</p>';
+  const ids = rows.map(r => r.id);
+  const [{ data: as }, { data: W }] = await Promise.all([
+    SB.from('assignments').select('id, title, kind, opts, starts_at').eq('class_id', cur.id).order('starts_at'),
+    ids.length ? SB.from('works').select('student_id, title, grade, created_at').in('student_id', ids) : Promise.resolve({ data: [] })]);
+  const aids = (as || []).map(a => a.id);
+  const { data: S } = aids.length ? await SB.from('submissions').select('assignment_id, student_id, got, max, tgrades, submitted_at').in('assignment_id', aids) : { data: [] };
+  const used = (as || []).filter(a => (S || []).some(s => s.assignment_id === a.id && s.submitted_at));
+  const KN = { kontrolinis: 'Kontr.', namu: 'ND', klases: 'Kl. d.' };
+  const cell = (a, r) => { const s = (S || []).find(x => x.assignment_id === a.id && x.student_id === r.id && x.submitted_at); return s && +s.max ? gradeOf(+s.got + tgSum(s), +s.max, (a.opts || {}).scale) : null; };
+  const wg = r => (W || []).filter(w => w.student_id === r.id && w.grade != null).sort((a, b) => a.created_at < b.created_at ? -1 : 1).map(w => +w.grade);
+  const exg = r => { const E = (r.X.ex || []).filter(e => +e.max); if (!E.length) return null; return Math.max(...E.map(e => gradeOf(+e.got, +e.max))); };
+  const data = rows.map(r => { const g = used.map(a => cell(a, r)), w = wg(r), e = exg(r); const all = [...g.filter(v => v != null), ...w, ...(e != null ? [e] : [])]; return { r, g, w, e, avg: all.length ? Math.round(all.reduce((s, v) => s + v, 0) / all.length * 100) / 100 : null }; });
+  const fmt = v => v == null ? '' : String(v).replace('.', ',');
+  box.innerHTML = `<div class="tdph row" style="justify-content:space-between;align-items:center"><h2>Pažymių suvestinė</h2><div class="row"><button type="button" class="sm pri" id="t2xl">Atsisiųsti Excel</button></div></div>
+   <p class="muted">Vienoje lentelėje – visų pateiktų kontrolinių, namų ir klasės darbų pažymiai, mokytojo įvertinti įkelti darbai ir geriausias bandomasis egzaminas. Vidurkis skaičiuojamas iš visų pažymių. Excel failą patogu perkelti į el. dienyną.</p>
+   ${rows.length ? `<div class="scroll"><table class="stack tgr"><thead><tr><th>Mokinys</th>${used.map(a => `<th title="${esc(a.title)}"><small>${KN[a.kind] || ''} ${esc(new Date(a.starts_at).toLocaleDateString('lt-LT', { month: '2-digit', day: '2-digit' }))}</small><br>${esc(a.title.slice(0, 22))}</th>`).join('')}<th>Įvertinti darbai</th><th>Bandomasis</th><th>Vidurkis</th></tr></thead><tbody>
+   ${data.map(d => `<tr><td><b>${esc(d.r.display_name)}</b></td>${d.g.map(v => `<td class="num ${v != null && v < 4 ? 'badt' : ''}">${v ?? '–'}</td>`).join('')}<td>${d.w.join(', ') || '–'}</td><td class="num">${d.e ?? '–'}</td><td class="num"><b>${fmt(d.avg) || '–'}</b></td></tr>`).join('')}
+   </tbody></table></div>` : '<p class="muted">Klasėje dar nėra mokinių.</p>'}
+   ${!used.length ? '<p class="muted">Pateiktų užduočių su pažymiais dar nėra.</p>' : ''}`;
+  const xb = document.getElementById('t2xl'); if (xb) xb.onclick = () => {
+    const head = ['Mokinys', ...used.map(a => `${KN[a.kind] || ''} ${new Date(a.starts_at).toLocaleDateString('lt-LT')} ${a.title}`.trim()), 'Įvertinti darbai', 'Geriausias bandomasis', 'Vidurkis'];
+    xlsxDownload(`${cur.name}_pazymiai.xlsx`, 'Pažymiai', [head, ...data.map(d => [d.r.display_name, ...d.g.map(v => v ?? ''), d.w.join(', '), d.e ?? '', d.avg ?? ''])]);
+  };
+}
+
+// ---------------------------------------------------------------- mokytojo skydelio papildymai
+function t2Dash(cur, rows) {
+  if (!cur || !main.querySelector('.tdnav')) return;
+  const home = main.querySelector('[data-tp="home"]');
+  if (home && !home.querySelector('.t2al')) { const t = home.querySelector('#tact'); (t || home.firstElementChild).insertAdjacentHTML('afterend', t2Alerts(cur, rows)); t2AlertsBind(cur, rows); }
+  const qa = home && home.querySelector('.qact');
+  if (qa && !qa.querySelector('[href="#darbalapis"]')) qa.insertAdjacentHTML('beforeend', `<a href="#darbalapis"><span>🖨</span><b>Darbalapis<small>Spausdinamas lapas su atsakymais</small></b></a><a href="#irankiai"><span>⏱</span><b>Pamokos įrankiai<small>Laikmatis, mokinio parinkimas, grupės</small></b></a><a href="#pasiruosk"><span>🎓</span><b>Mano mokymosi planas<small>Visas turinys rekomenduojama tvarka</small></b></a>`);
+  const nav = main.querySelector('.tdnav'), body = main.querySelector('.tdbody');
+  if (!nav.querySelector('[data-tt="paz"]')) {
+    const st = nav.querySelector('[data-tt="stat"]');
+    st.insertAdjacentHTML('afterend', `<button type="button" data-tt="paz" aria-current="${TV.tab === 'paz'}"><span>🧮</span><em>Pažymiai</em></button>`);
+    body.insertAdjacentHTML('beforeend', `<div class="tpane" data-tp="paz" ${TV.tab === 'paz' ? '' : 'hidden'}><div id="t2gr"></div></div>`);
+    const b = nav.querySelector('[data-tt="paz"]'); let loaded = false;
+    const open = () => { TV.tab = 'paz'; main.querySelectorAll('[data-tt]').forEach(x => x.setAttribute('aria-current', x.dataset.tt === 'paz')); main.querySelectorAll('[data-tp]').forEach(x => x.hidden = x.dataset.tp !== 'paz'); if (!loaded) { loaded = true; t2Grades(cur, rows, document.getElementById('t2gr')); } };
+    b.onclick = open; if (TV.tab === 'paz') open();
+  }
+  // seniems pritaikymams automatiškai pridedamos pagal poreikį parinktos spalvos ir „mažiau trikdžių“
+  if (typeof SUPMAP !== 'undefined' && typeof senFlags === 'function' && !T2.migr) {
+    T2.migr = 1;
+    Object.entries(P.sen || {}).filter(([sid, v]) => v.c === cur.id && v.p?.length && SUPMAP[sid]).forEach(([sid, v]) => {
+      const sf = senFlags(v.p), f = SUPMAP[sid], nf = Object.assign({}, f); let ch = false;
+      if (sf.pal && !f.pal) { nf.pal = sf.pal; ch = true; } if (sf.focus && !f.focus) { nf.focus = 1; ch = true; }
+      if (ch) SB.rpc('set_support', { student: sid, f: nf }).then(({ error }) => { if (!error) SUPMAP[sid] = nf; });
+    });
+  }
+  // mokinio kortelėje – pasiruošimo plano vykdymas ir savitikros
+  const sd = main.querySelector('.sdview'), r = TV.open && rows.find(x => x.id === TV.open);
+  if (sd && r && !sd.querySelector('.t2sd')) {
+    const ep = r.X.eplan ? eplanStat(r.X.eplan) : null, sc = Object.entries(r.X.sc || {});
+    sd.querySelector('h2')?.insertAdjacentHTML('afterend', `<p class="t2sd muted">${ep ? `Pasiruošimo egzaminui planas: atlikta ${ep.done} iš ${ep.past} praėjusių dienų${ep.date ? `, egzaminas ${esc(ep.date)}` : ''}.` : 'Pasiruošimo egzaminui plano nesusidarė.'}${sc.length ? ` Savitikrų prieš kontrolinius: ${sc.length} (paskutinė – ${Math.round(sc.sort((a, b) => b[1].t - a[1].t)[0][1].ok / Math.max(1, sc[0][1].n) * 100)} %).` : ''}</p>`);
+  }
+}
+if (typeof teacherPage === 'function') { const _tp = teacherPage; teacherPage = async function () { await _tp.apply(this, arguments); try { if (T2.isT() && TV.cur) t2Dash(TV.cur, TV.rows || []); } catch (e) { console.error(e); } }; }
+
+// ---------------------------------------------------------------- 4–5. Darbalapiai ir kontrolinio peržiūra
+function t2Plan(T, N, Gwant, B) {
+  const gens = QGEN.filter(g => g.mods.some(id => T.includes(id)));
+  const G = gens.length ? Math.max(0, Math.min(N - B, Gwant)) : 0;
+  let rest = Math.max(0, N - B - G); const cnt = {}; const cap = id => MODS.find(m => m.id === id).qs.filter(gradable).length;
+  for (let guard = 0; rest > 0 && guard < 500; guard++) { let moved = false; for (const id of T) { if (rest > 0 && (cnt[id] || 0) < cap(id)) { cnt[id] = (cnt[id] || 0) + 1; rest--; moved = true; } } if (!moved) break; }
+  const gc = {}; for (let k = 0; k < G; k++) { const g = gens[k % gens.length]; gc[g.id] = (gc[g.id] || 0) + 1; }
+  const items = [...Object.entries(cnt).map(([m, n]) => ({ t: 'r', m, n })), ...Object.entries(gc).map(([g, n]) => ({ t: 'gq', g, n }))]; if (B) items.push({ t: 'br', n: B, topic: '' });
+  return { items, total: items.reduce((s, x) => s + x.n, 0) };
+}
+function t2Sheets(items, nv, seed, BL) {
+  const asg = { id: seed, items, opts: { shuffle: true } }, BQ = BL && BL.length ? bankMap(BL) : {};
+  return Array.from({ length: nv }, (_, v) => {
+    const sd = seed + ':V' + v, L = buildLayout(asg, null, sd), r = prng(sd + ':b'), brI = items.find(x => x.t === 'br');
+    if (brI && BL) L.q = L.q.concat(shufR(BL.slice(), r).slice(0, brI.n).map(b => ({ b: b.id })));
+    return { qs: matL(L, BQ).qs.filter(x => x && !x.missing), title: nv > 1 ? `Variantas ${VLET[v]}` : '' };
+  });
+}
+function t2SheetHTML(s, title, sub, key) {
+  return `<section class="psheet"><header class="phead"><div><b>${esc(title)}</b>${s.title ? ` · ${s.title}` : ''}<br><span>${esc(sub)} · iš viso ${s.qs.reduce((t, x) => t + (x.q.t === 'open' ? OPEN_PTS : 1), 0)} tšk.</span></div><div class="pname">Vardas, pavardė: ____________________<br>Data: ____________</div></header>
+   ${s.qs.map((x, n) => printQ(x, n + 1)).join('')}</section>
+   ${key ? `<section class="psheet pkey"><header class="phead"><div><b>Atsakymai – ${esc(title)}</b>${s.title ? ` · ${s.title}` : ''}</div></header><ol>${s.qs.map((x, n) => printKey(x, n + 1)).join('')}</ol></section>` : ''}`;
+}
+const WS = { p: null };
+function worksheetPage() {
+  if (!T2.isT()) { main.innerHTML = '<section class="thead"><h1>Darbalapis</h1><p class="lede">Darbalapius su atsakymais gali sudaryti tik prisijungęs mokytojas.</p><p><a class="btn" href="#prisijungti">Prisijungti</a></p></section>'; return; }
+  const parts = [...GRADES, 1, 2], cp = TV.cur ? clsPart(TV.cur) : null;
+  WS.p = WS.p || (cp != null ? String(cp) : String(parts[0]));
+  main.innerHTML = `<section class="thead noprint"><p class="kicker"><a href="#mokytojas">Mokytojo skydelis</a></p><h1>Spausdinamas darbalapis</h1>
+   <p class="lede">Pasirinkite temas ir klausimų skaičių – bus sudarytas lapas mokiniams ir atskiras atsakymų lapas jums. Tinka pamokai be kompiuterių ar kai dingsta internetas. Niekas neišsaugoma ir mokiniams nesiunčiama.</p></section>
+   <form id="wsf" class="anf noprint" novalidate><div class="steps2">
+    <div class="st"><h3>1. Temos</h3><div class="row"><label>Klasė<select id="wsp">${parts.map(p => `<option value="${p}" ${String(p) === WS.p ? 'selected' : ''}>${PART[p].name}</option>`).join('')}</select></label></div><div id="wstops" class="qpick"></div></div>
+    <div class="st"><h3>2. Lapas</h3>
+     <div class="row"><label>Pavadinimas<input id="wst" maxlength="80" value="Darbalapis"></label></div>
+     <div class="row"><label>Klausimų<input type="number" id="wsn" min="3" max="40" value="10"></label><label>Iš jų su unikaliais skaičiais<input type="number" id="wsg" min="0" max="20" value="2"></label><label>Variantai<select id="wsv"><option value="1">Vienas</option><option value="2">Du (A ir B)</option></select></label></div>
+     <label class="ck"><input type="checkbox" id="wsk" checked> Pridėti atsakymų lapą</label></div></div>
+   <div class="excard"><div><b id="wssum"></b></div><div class="row"><button type="submit" class="pri">Sudaryti lapą</button><button type="button" id="wspr" disabled>🖨 Spausdinti</button></div></div><p id="wsmsg" class="badt" aria-live="polite"></p></form>
+   <div id="wsout"></div>`;
+  const $ = id => document.getElementById(id);
+  const draw = () => { WS.p = $('wsp').value; const P2 = isNaN(+WS.p) ? WS.p : +WS.p; $('wstops').innerHTML = mods(P2).filter(m => m.qs.some(gradable)).map(m => `<label class="ck"><input type="checkbox" data-wm="${m.id}"><span>${esc(m.title)} <small class="muted">${m.qs.filter(gradable).length} klaus.</small></span></label>`).join(''); sum(); };
+  const plan = () => { const T = [...document.querySelectorAll('[data-wm]:checked')].map(c => c.dataset.wm); return { T, ...t2Plan(T, Math.max(1, Math.floor(+$('wsn').value || 0)), Math.max(0, Math.floor(+$('wsg').value || 0)), 0) }; };
+  const sum = () => { const p = plan(); $('wssum').textContent = p.T.length ? `Lape bus ${p.total} ${plur(p.total, 'klausimas', 'klausimai', 'klausimų')}.` : 'Pažymėkite bent vieną temą.'; };
+  $('wsp').onchange = draw; $('wsf').addEventListener('change', sum); $('wsf').addEventListener('input', sum); draw();
+  $('wsf').onsubmit = e => {
+    e.preventDefault(); const p = plan(); $('wsmsg').textContent = '';
+    if (!p.T.length) return $('wsmsg').textContent = 'Pažymėkite bent vieną temą.';
+    const P2 = isNaN(+WS.p) ? WS.p : +WS.p, sheets = t2Sheets(p.items, +$('wsv').value, 'ws:' + Date.now(), null), title = $('wst').value.trim() || 'Darbalapis';
+    $('wsout').innerHTML = sheets.map(s => t2SheetHTML(s, title, PART[P2].name, $('wsk').checked)).join('');
+    $('wspr').disabled = false; $('wsout').scrollIntoView({ behavior: 'smooth' });
+  };
+  $('wspr').onclick = () => window.print();
+}
+if (typeof assignGenPage === 'function') {
+  const _ag = assignGenPage;
+  assignGenPage = async function () {
+    await _ag.apply(this, arguments);
+    const f = document.getElementById('gf'); if (!f || document.getElementById('gprevb')) return;
+    document.getElementById('gsave').insertAdjacentHTML('beforebegin', '<button type="button" id="gprevb">👁 Peržiūrėti</button>');
+    f.insertAdjacentHTML('afterend', '<div id="gprev" aria-live="polite"></div>');
+    let BL = null;
+    document.getElementById('gprevb').onclick = async () => {
+      const $ = id => document.getElementById(id), T = [...document.querySelectorAll('[data-gm]:checked')].map(c => c.dataset.gm);
+      const box = $('gprev'); if (!T.length) { box.innerHTML = '<p class="badt">Pažymėkite bent vieną temą.</p>'; return; }
+      const B = $('gb') ? Math.max(0, Math.min(+$('gb').max, Math.floor(+$('gb').value || 0))) : 0;
+      if (B && !BL) { const br = await bankLoad(); BL = br.list || []; }
+      const p = t2Plan(T, Math.max(1, Math.floor(+$('gn').value || 0)), Math.max(0, Math.floor(+$('gg').value || 0)), B);
+      const nv = Math.max(1, +$('gv').value || 1), sheets = t2Sheets(p.items, Math.min(nv, 3), 'pv:' + Date.now(), BL), title = $('gt').value.trim() || 'Kontrolinis';
+      box.innerHTML = `<section class="t2prev"><div class="row" style="justify-content:space-between;align-items:center"><h2>Kontrolinio peržiūra</h2><button type="button" class="sm" id="gprevx">Uždaryti</button></div>
+        <p class="muted">Taip atrodys kontrolinis su dabartiniais nustatymais. Kiekvienas paspaudimas sudaro naują pavyzdį – tikrame kontroliniame klausimai bus parinkti panašiai, bet ne tie patys${+$('gv').value === 0 ? ' (kiekvienam mokiniui – savas rinkinys)' : ''}. Jei kas netinka, pakeiskite temas ar skaičius ir peržiūrėkite dar kartą.</p>
+        <div class="tdseg" role="tablist">${sheets.map((s, i) => `<button type="button" role="tab" data-pvv="${i}" aria-selected="${i === 0}">${s.title || 'Pavyzdys'}</button>`).join('')}</div>
+        ${sheets.map((s, i) => `<div data-pvs="${i}" ${i ? 'hidden' : ''}>${t2SheetHTML(s, title, `${p.total} klaus. · ${+$('gl').value || ''} min.`, true)}</div>`).join('')}</section>`;
+      box.querySelectorAll('[data-pvv]').forEach(b => b.onclick = () => { box.querySelectorAll('[data-pvv]').forEach(x => x.setAttribute('aria-selected', x === b)); box.querySelectorAll('[data-pvs]').forEach(x => x.hidden = x.dataset.pvs !== b.dataset.pvv); });
+      $('gprevx').onclick = () => box.innerHTML = '';
+      box.scrollIntoView({ behavior: 'smooth' });
+    };
+  };
+}
+
+// ---------------------------------------------------------------- 6. Savitikra prieš kontrolinį (mokiniui)
+function t2Quiz(box, qs, onEnd) {
+  const N = qs.length; let ok = 0, ans = 0;
+  box.innerHTML = `<div class="ptop"><span class="t2qs">Atsakyta 0 iš ${N}</span><span class="muted">Teisingas atsakymas ir paaiškinimas rodomi iškart. Į pažymį nesiskaičiuoja.</span></div><div class="plist"></div><div class="pres" aria-live="polite"></div>`;
+  const list = box.querySelector('.plist');
+  qs.forEach((q, k) => { const d = document.createElement('div'); d.className = 'qcard'; list.appendChild(d);
+    renderQ(d, q, k + 1, { mode: 'practice', shuffle: true, onResult(g) { if (d.dataset.counted) return; d.dataset.counted = 1; ans++; if (g) ok++; box.querySelector('.t2qs').textContent = `Atsakyta ${ans} iš ${N} · teisingai ${ok}`; if (ans === N) onEnd(ok, N, box.querySelector('.pres')); } }); });
+}
+function t2SelfQs(items) {
+  const out = [], r = Math.random;
+  items.forEach(it => {
+    if (it.t === 'r') { const m = MODS.find(x => x.id === it.m); if (m) m.qs.filter(gradable).sort(() => r() - .5).slice(0, Math.min(it.n, 4)).forEach(q => out.push(q)); }
+    else if (it.t === 'gq' && QGEN_BY[it.g]) out.push(QGEN_BY[it.g].make(prng('sc:' + Date.now() + ':' + out.length)));
+    else if (it.t === 'q' && QBYID.has(it.id)) out.push(QBYID.get(it.id).q);
+  });
+  return out.sort(() => r() - .5).slice(0, 12);
+}
+async function t2SelfCards() {
+  const host = main.querySelector('.thead'); if (!host || main.querySelector('.t2sc')) return;
+  const { data: as } = await SB.from('assignments').select('id, title, kind, starts_at, items, opts').eq('kind', 'kontrolinis');
+  const now = Date.now(), up = (as || []).filter(a => !(a.opts && a.opts.only && !a.opts.only.includes(ME.id)) && new Date(a.starts_at).getTime() > now && new Date(a.starts_at).getTime() < now + 21 * 864e5 && (a.items || []).some(x => x.t === 'r' || x.t === 'gq' || x.t === 'q'));
+  if (!up.length || main.querySelector('.t2sc')) return;
+  host.insertAdjacentHTML('afterend', `<section class="t2sc"><h2>🧪 Pasitikrink prieš kontrolinį</h2>${up.map(a => { const r = (P.sc || {})[a.id]; return `<div class="excard"><div><b>${esc(a.title)}</b><p class="muted">Kontrolinis ${fmtDT(a.starts_at)}. Bandomasis variantas iš tų pačių temų – nesiskaičiuoja į pažymį, bet parodo, ką dar verta pakartoti.${r ? ` Paskutinį kartą: ${r.ok} iš ${r.n}.` : ''}</p></div><button type="button" class="pri" data-sc="${a.id}">${r ? 'Bandyti dar kartą' : 'Pradėti savitikrą'}</button></div><div data-scb="${a.id}"></div>`; }).join('')}</section>`);
+  main.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => {
+    const a = up.find(x => x.id === b.dataset.sc), box = main.querySelector(`[data-scb="${a.id}"]`), qs = t2SelfQs(a.items || []);
+    if (!qs.length) { box.innerHTML = '<p class="muted">Šiam kontroliniam savitikros klausimų nėra.</p>'; return; }
+    b.disabled = true;
+    t2Quiz(box, qs, (ok, n, res) => {
+      P.sc ||= {}; P.sc[a.id] = { ok, n, t: Date.now() }; save(); b.disabled = false; b.textContent = 'Bandyti dar kartą';
+      const weak = [...new Set(qs.map((q, i) => i).filter(i => !box.querySelectorAll('.qcard')[i]?.querySelector('.fbx.good')).map(i => { const e = QBYID.get(qs[i].qid); return e ? e.m : null; }).filter(Boolean))].slice(0, 3);
+      res.innerHTML = `<div class="fbx ${ok / n >= .7 ? 'good' : 'bad'}"><p class="fh">${ok / n >= .7 ? '✓ Atrodo, esi pasiruošęs' : 'Verta dar pasikartoti'}</p><p>Teisingai <b>${ok} iš ${n}</b> (${Math.round(ok / n * 100)} %).</p>${weak.length ? `<p>Pakartok: ${weak.map(m => `<a href="#${m.id}">${esc(m.short || m.title)}</a>`).join(', ')}.</p>` : ''}<p class="muted">Rezultatą mato mokytojas – taip jis žino, kas ruošėsi.</p></div>`;
+    });
+  });
+}
+if (typeof assignListPage === 'function') { const _al = assignListPage; assignListPage = async function () { await _al.apply(this, arguments); try { if (ME && !T2.isT() && location.hash === '#uzduotys') await t2SelfCards(); } catch (e) { console.error(e); } }; }
+if (typeof assignTeacherPage === 'function') {
+  const _at = assignTeacherPage;
+  assignTeacherPage = async function (id) {
+    await _at.apply(this, arguments);
+    try {
+      const { data: asg } = await SB.from('assignments').select('id, kind, class_id, starts_at').eq('id', id).maybeSingle();
+      if (!asg || asg.kind !== 'kontrolinis' || main.querySelector('.t2scr')) return;
+      const { data: st } = await SB.from('profiles').select('id, display_name').eq('class_id', asg.class_id).order('display_name');
+      const sids = (st || []).map(s => s.id); const { data: pr } = sids.length ? await SB.from('progress').select('user_id, data').in('user_id', sids) : { data: [] };
+      const L = (st || []).map(s => ({ s, r: ((pr || []).find(p => p.user_id === s.id)?.data?.sc || {})[id] }));
+      const done = L.filter(x => x.r);
+      main.insertAdjacentHTML('beforeend', `<section class="t2scr psec"><h2>🧪 Savitikra prieš kontrolinį</h2><p>Bandomąjį variantą atliko <b>${done.length} iš ${L.length}</b> mokinių.</p>${L.length ? `<div class="scroll"><table class="tsimple"><thead><tr><th>Mokinys</th><th>Savitikra</th></tr></thead><tbody>${L.map(x => `<tr><td>${esc(x.s.display_name)}</td><td>${x.r ? `${x.r.ok} iš ${x.r.n} (${Math.round(x.r.ok / Math.max(1, x.r.n) * 100)} %) · ${fmtDT(new Date(x.r.t).toISOString())}` : '<span class="muted">neatliko</span>'}</td></tr>`).join('')}</tbody></table></div>` : ''}</section>`);
+    } catch (e) { console.error(e); }
+  };
+}
+
+// ---------------------------------------------------------------- 7. Temų kelias klasės puslapyje
+function t2PathHTML(p) {
+  const ms = mods(p); if (ms.length < 2) return '';
+  const st = ms.map(m => mastery(m)), next = st.findIndex(v => v < 0.7);
+  return `<section class="t2path" aria-label="Mano temų kelias"><h2>Mano kelias</h2><ol>${ms.map((m, i) => { const v = st[i], c = v >= 0.7 ? 'done' : i === next ? 'next' : v > 0 ? 'part' : ''; return `<li class="${c}"><a href="#${m.id}" title="${esc(m.title)} – ${Math.round(v * 100)} %"><i style="--c:${COL[m.id]};--p:${Math.round(v * 100)}%">${v >= 0.7 ? '✓' : i + 1}</i><span>${esc(m.short || m.title)}</span>${i === next ? '<em>Toliau</em>' : ''}</a></li>`; }).join('')}</ol>
+   <p class="muted">${next < 0 ? 'Visos temos įveiktos – puiku!' : `Įveikta ${st.filter(v => v >= 0.7).length} iš ${ms.length} temų. Tema laikoma įveikta, kai jos pažanga – bent 70 %.`}</p></section>`;
+}
+if (typeof partPage === 'function') {
+  const _pp = partPage;
+  partPage = function (p) {
+    _pp(p);
+    try {
+      const ml = main.querySelector('.mlist'); if (!ml || main.querySelector('.t2path')) return;
+      ml.insertAdjacentHTML('beforebegin', t2PathHTML(p));
+      if ((p === 1 || p === 2) && !T2.isT()) ml.insertAdjacentHTML('beforebegin', `<div class="excard"><div><h2>📅 Mano pasiruošimo egzaminui planas</h2><p>Įrašyk egzamino datą – svetainė pagal tavo silpniausias temas sudarys kasdienį planą.</p></div><a class="btn pri" href="#mano-planas">Atidaryti planą</a></div>`);
+    } catch (e) { console.error(e); }
+  };
+}
+
+// ---------------------------------------------------------------- 8. Pamokos įrankiai ir grupiniai darbai
+const GW = [
+  { id: 'gw1', g: ['g5'], t: 'Algoritmų detektyvai', min: 25, size: '3–4', goal: 'Užrašyti tikslų kelio algoritmą ir patikrinti jį vykdant.', roles: ['Rašytojas – užrašo komandas', 'Vykdytojas – užrištomis akimis vykdo komandas klasėje', 'Tikrintojas – žymi klaidas', 'Laiko sekėjas'], steps: ['Mokytojas klasėje sudėlioja kliūtis ir pažymi tikslą.', 'Grupė užrašo algoritmą tik komandomis „žingsnis pirmyn“, „pasisuk kairėn / dešinėn“.', 'Kita grupė vykdo algoritmą tiksliai taip, kaip parašyta.', 'Jei vykdytojas nepasiekia tikslo, grupė randa ir ištaiso klaidą (derinimas).'], res: 'Veikiantis algoritmas ir vienos rastos klaidos aprašymas.', ev: 'Ar algoritmas veikia iš pirmo karto; ar komandos vienareikšmės; kaip grupė taisė klaidas.' },
+  { id: 'gw2', g: ['g5', 'g6'], t: 'Saugaus interneto taisyklės jaunesniems', min: 40, size: '3–4', goal: 'Sukurti trumpą plakatą ar skaidres apie saugų elgesį internete.', roles: ['Tyrėjas – randa faktus', 'Dizaineris – kuria maketą', 'Redaktorius – tikrina tekstą', 'Pristatytojas'], steps: ['Grupė gauna temą: slaptažodžiai, sukčiavimas, asmens duomenys arba patyčios.', 'Surašo 3–5 aiškias taisykles su pavyzdžiais.', 'Sukuria plakatą (kompiuteriu ar ant popieriaus).', 'Pristato klasei per 2 minutes.'], res: 'Plakatas ar 3 skaidrės.', ev: 'Taisyklių teisingumas, aiškumas jaunesniam mokiniui, šaltinių nurodymas.' },
+  { id: 'gw3', g: ['g6'], t: 'Dvejetainių kortelių šifras', min: 30, size: '4', goal: 'Užkoduoti ir iškoduoti žodį dvejetainiais skaičiais.', roles: ['Koduotojas', 'Tikrintojas', 'Pasiuntinys – nuneša žinutę kitai grupei', 'Iškoduotojas'], steps: ['Raidės sunumeruojamos (A = 1, B = 2 …).', 'Grupė pasirenka 5 raidžių žodį ir kiekvieną numerį užrašo 5 bitais.', 'Žinutė perduodama kitai grupei, ji iškoduoja.', 'Aptariama, kiek bitų reikia visoms abėcėlės raidėms.'], res: 'Užkoduota žinutė ir iškoduotas kitos grupės žodis.', ev: 'Kodavimo teisingumas, paaiškinimas, kodėl užtenka 5 bitų.' },
+  { id: 'gw4', g: ['g6', 'g7'], t: 'Bendra Scratch animacija', min: 45, size: '3', goal: 'Sukurti vieną animaciją, kurioje kiekvienas narys programuoja savo veikėją.', roles: ['Kiekvienas narys – vieno veikėjo programuotojas', 'Vienas iš jų – režisierius, derinantis pranešimus (transliuoti)'], steps: ['Grupė sutaria siužetą iš 3 scenų.', 'Kiekvienas programuoja savo veikėją atskirai.', 'Veikėjai sujungiami viename projekte ir sinchronizuojami pranešimais.', 'Animacija parodoma klasei.'], res: 'Veikianti animacija su bent 3 veikėjais.', ev: 'Ar naudojami ciklai ir pranešimai; ar veiksmas sinchronizuotas; kiekvieno indėlis.' },
+  { id: 'gw5', g: ['g7', 'g8'], t: 'Klasės duomenų tyrimas', min: 45, size: '3–4', goal: 'Surinkti duomenis, apdoroti juos skaičiuokle ir padaryti išvadą.', roles: ['Klausimyno autorius', 'Duomenų tvarkytojas', 'Diagramų kūrėjas', 'Išvadų rašytojas'], steps: ['Grupė sugalvoja tyrimo klausimą (pvz., kiek laiko praleidžiama prie ekrano).', 'Apklausia klasę ir surašo duomenis į skaičiuoklę.', 'Apskaičiuoja vidurkį, didžiausią ir mažiausią reikšmes, sudaro diagramą.', 'Užrašo 2–3 išvadas ir pristato.'], res: 'Skaičiuoklės failas su formulėmis, diagrama ir išvados.', ev: 'Tinkamos formulės ir diagramos rūšis; išvados pagrįstos duomenimis.' },
+  { id: 'gw6', g: ['g8'], t: 'Mokyklos kiemo 3D modelis', min: 90, size: '3–4', goal: 'Tinkercad aplinkoje sukurti bendrą mokyklos kiemo modelį masteliu.', roles: ['Matuotojas – nustato mastelį ir matmenis', 'Pastatų modeliuotojas', 'Aplinkos modeliuotojas (medžiai, suolai)', 'Surinkėjas – sujungia dalis'], steps: ['Grupė sutaria mastelį (pvz., 1 m = 2 mm) ir nupiešia planą.', 'Kiekvienas modeliuoja savo dalį atskirame dizaine.', 'Dalys nukopijuojamos į bendrą dizainą ir sulygiuojamos.', 'Patikrinama, ar visos dalys stovi ant plokštumos, ir pristatoma.'], res: 'Bendras 3D modelis ir ekrano nuotraukos iš trijų pusių.', ev: 'Mastelio laikymasis, grupavimas ir lygiavimas, darbo pasidalijimas.' },
+  { id: 'gw7', g: ['g8', 'g9'], t: 'Atpažink sukčiavimą', min: 30, size: '3–4', goal: 'Išanalizuoti laiškų ir žinučių pavyzdžius ir atpažinti sukčiavimo požymius.', roles: ['Skaitytojas', 'Požymių ieškotojas', 'Užrašinėtojas', 'Pristatytojas'], steps: ['Grupė gauna 6 laiškų ar žinučių pavyzdžius (dalis tikri, dalis sukčių).', 'Kiekvienam nusprendžia: tikras ar sukčiavimas, ir užrašo požymius.', 'Sudaro savo „5 požymių“ atmintinę.', 'Grupės palygina atsakymus.'], res: 'Sprendimai su pagrindimais ir atmintinė.', ev: 'Teisingų sprendimų dalis, požymių tikslumas.' },
+  { id: 'gw8', g: ['g9'], t: 'Šviesoforas su pėsčiųjų mygtuku', min: 45, size: '3', goal: 'Tinkercad Circuits aplinkoje sukurti šviesoforą, kuris reaguoja į pėsčiųjų mygtuką.', roles: ['Grandinės inžinierius – jungia detales pagal schemą', 'Programuotojas – rašo kodą', 'Testuotojas – tikrina visus atvejus ir pildo bandymų lentelę'], steps: ['Grupė pradeda nuo užduoties „Šviesoforas“ schemos.', 'Prideda mygtuką (INPUT_PULLUP) – paspaudus žalia šviesa automobiliams baigiasi greičiau.', 'Testuotojas patikrina: paspaudimas žalios, geltonos ir raudonos metu.', 'Grupė parodo veikimą ir paaiškina kodą.'], res: 'Veikianti grandinė, kodas ir bandymų lentelė.', ev: 'Teisingas sujungimas, kodo aiškumas, ar išbandyti visi atvejai.' },
+  { id: 'gw9', g: ['g9', 'g10'], t: 'Žmogus-kompiuteris', min: 25, size: '4', goal: 'Rankiniu būdu sekti C++ programos vykdymą ir rasti klaidą.', roles: ['Skaitytojas – skaito eilutes', 'Atmintis – rašo kintamųjų reikšmes lentelėje', 'Ekranas – užrašo, kas išvedama', 'Tikrintojas'], steps: ['Grupė gauna programą su ciklu ir sąlyga (be kompiuterio).', 'Vykdo ją eilutė po eilutės, pildydama kintamųjų lentelę.', 'Užrašo, ką programa išves, ir palygina su kompiliatoriumi.', 'Antroje programoje suranda klaidą ir ją pataiso.'], res: 'Užpildyta sekimo lentelė ir pataisyta programa.', ev: 'Sekimo tikslumas, klaidos radimas ir paaiškinimas.' },
+  { id: 'gw10', g: ['g10'], t: 'Rikiavimo varžybos su kortelėmis', min: 30, size: '4', goal: 'Palyginti burbulo ir išrinkimo rikiavimą skaičiuojant palyginimus.', roles: ['Rikiuotojas', 'Palyginimų skaičiuotojas', 'Sukeitimų skaičiuotojas', 'Užrašinėtojas'], steps: ['Grupė gauna 8 kortelių su skaičiais rinkinį.', 'Surikiuoja juos burbulo būdu, skaičiuodama palyginimus ir sukeitimus.', 'Tą patį rinkinį surikiuoja išrinkimo būdu.', 'Palygina rezultatus su kitomis grupėmis ir padaro išvadą.'], res: 'Lentelė su abiejų algoritmų palyginimais ir sukeitimais.', ev: 'Ar algoritmai atlikti teisingai; išvados pagrįstumas.' },
+  { id: 'gw11', g: ['g10', 1], t: 'Pažymių analizės programa komandoje', min: 90, size: '3–4', goal: 'Kartu parašyti programą, kuri iš failo nuskaito pažymius ir pateikia statistiką.', roles: ['Duomenų skaitymo funkcija', 'Skaičiavimo funkcijos (vidurkis, max, min)', 'Rikiavimas ir išvedimas į failą', 'Integratorius ir testuotojas'], steps: ['Grupė sutaria duomenų struktūrą ir funkcijų antraštes.', 'Kiekvienas rašo savo funkciją ir ją išbando atskirai.', 'Integratorius sujungia funkcijas į vieną programą.', 'Programa išbandoma su keliais testiniais failais.'], res: 'Veikianti programa ir testinių duomenų failai.', ev: 'Ar funkcijos dera tarpusavyje; kodo stilius; testų kokybė.' },
+  { id: 'gw12', g: [1, 2], t: 'VBE užduotis keturiems', min: 90, size: '4', goal: 'Išspręsti VBE tipo programavimo užduotį, pasidalijus ją dalimis.', roles: ['Struktūrų ir skaitymo autorius', 'Skaičiavimų autorius', 'Rikiavimo autorius', 'Išvedimo ir patikrinimo autorius'], steps: ['Grupė perskaito užduotį ir kartu suprojektuoja struktūras.', 'Kiekvienas parašo savo dalį kompiliatoriuje.', 'Dalys sujungiamos ir patikrinamos su pavyzdžio duomenimis.', 'Grupė pristato sprendimą ir aptaria, kur buvo sunkiausia.'], res: 'Veikianti programa, patikrinta svetainės testais.', ev: 'Testų rezultatas, kodo aiškumas, ar laikytasi egzamino formato.' },
+  { id: 'gw13', g: [1, 2], t: 'Testų kūrėjai', min: 45, size: '3', goal: 'Sukurti testus, kurie atskleidžia klaidas kitos grupės programoje.', roles: ['Ribinių atvejų ieškotojas', 'Testų rašytojas', 'Rezultatų tikrintojas'], steps: ['Grupės apsikeičia savo programomis (iš ankstesnės užduoties).', 'Kiekviena grupė sukuria bent 5 testus: įprastą, tuščią, ribinį, didelį ir su lygiomis reikšmėmis.', 'Paleidžia testus ir užrašo, kurie nepavyko.', 'Grąžina rezultatus autoriams, šie pataiso klaidas.'], res: 'Testų rinkinys ir rastų klaidų sąrašas.', ev: 'Testų įvairovė, kiek rasta tikrų klaidų.' }
+];
+const LT = { left: 0, run: false, end: 0, tick: null, groups: null };
+async function t2Students() {
+  if (TV.rows && TV.cur) return { cur: TV.cur, rows: TV.rows };
+  if (!SB || !ME || !T2.isT()) return { cur: null, rows: [] };
+  const { data: cls } = await SB.from('classes').select('*').eq('teacher_id', ME.id).order('created_at');
+  TV.classes = cls || []; const cur = (cls || []).find(c => c.id === TV.cls) || (cls || [])[0]; if (!cur) return { cur: null, rows: [] };
+  TV.cls = cur.id;
+  const { data: st } = await SB.from('profiles').select('id, display_name').eq('class_id', cur.id).order('display_name');
+  const ids = (st || []).map(s => s.id); const { data: pr } = ids.length ? await SB.from('progress').select('user_id, data, updated_at').in('user_id', ids) : { data: [] };
+  const rows = (st || []).map(s => { const p = (pr || []).find(x => x.user_id === s.id); return { ...s, X: p?.data || {}, upd: p?.updated_at }; });
+  TV.cur = cur; TV.rows = rows; return { cur, rows };
+}
+async function toolsPage() {
+  if (!T2.isT()) { main.innerHTML = '<section class="thead"><h1>Pamokos įrankiai</h1><p class="lede">Šie įrankiai skirti prisijungusiam mokytojui.</p><p><a class="btn" href="#prisijungti">Prisijungti</a></p></section>'; return; }
+  main.innerHTML = '<section class="thead"><h1>Pamokos įrankiai</h1><p class="lede">Kraunama…</p></section>';
+  const { cur, rows } = await t2Students();
+  const cp = cur ? String(clsPart(cur)) : '';
+  main.innerHTML = `<section class="thead"><p class="kicker"><a href="#mokytojas">Mokytojo skydelis</a></p><h1>Pamokos įrankiai</h1><p class="lede">Rodykite per projektorių: mygtukas „Visas ekranas“ padidina vaizdą.${cur ? ` Klasė: <b>${esc(cur.name)}</b> (${rows.length} mokin.).` : ''}</p>
+   ${(TV.classes || []).length > 1 ? `<div class="cls clsbar">${TV.classes.map(c => `<button type="button" class="${c.id === TV.cls ? 'on' : ''}" data-tcls="${c.id}">${esc(c.name)}</button>`).join('')}</div>` : ''}</section>
+   <div class="ltgrid">
+    <section class="ltbox" id="ltT"><h2>⏱ Laikmatis</h2><div class="ltclock" id="ltclk" aria-live="off">05:00</div>
+     <div class="row ltpre">${[1, 3, 5, 10, 15, 20].map(m => `<button type="button" class="sm" data-ltm="${m}">${m} min.</button>`).join('')}<label class="ltcus">Kita<input type="number" id="ltmin" min="1" max="180" value="5"> min.</label></div>
+     <div class="row"><button type="button" class="pri" id="ltgo">▶ Pradėti</button><button type="button" id="ltrs">↺ Iš naujo</button><button type="button" data-fs="ltT">⛶ Visas ekranas</button></div></section>
+    <section class="ltbox" id="ltR"><h2>🎲 Atsitiktinis mokinys</h2><div class="ltname" id="ltnm">${rows.length ? 'Paspauskite „Parinkti“' : 'Klasėje dar nėra mokinių'}</div>
+     <div class="row"><button type="button" class="pri" id="ltpick" ${rows.length ? '' : 'disabled'}>Parinkti</button><label class="ck"><input type="checkbox" id="ltnore" checked> Nekartoti, kol visi bus pakviesti</label><button type="button" data-fs="ltR">⛶ Visas ekranas</button></div><p class="muted" id="ltleft"></p></section>
+    <section class="ltbox ltwide" id="ltG"><h2>👥 Grupės</h2>
+     <div class="row"><label>Grupių skaičius<input type="number" id="ltgn" min="2" max="12" value="${Math.max(2, Math.min(6, Math.round(rows.length / 4) || 2))}"></label><label>Skirstymas<select id="ltgm"><option value="r">Atsitiktinai</option><option value="b">Subalansuotai pagal pažangą</option></select></label><button type="button" class="pri" id="ltgg" ${rows.length >= 2 ? '' : 'disabled'}>Sudaryti grupes</button><button type="button" data-fs="ltG">⛶ Visas ekranas</button></div>
+     <p class="muted">Subalansuotai – kiekvienoje grupėje bus ir stipresnių, ir silpnesnių mokinių (pagal temų pažangą svetainėje). Mokiniai to nemato.</p><div id="ltgout" class="ltgout"></div></section>
+   </div>
+   <section class="psec"><h2>Grupinių darbų užduotys</h2><p>Paruoštos užduotys darbui grupėmis su vaidmenimis, eiga ir vertinimo kriterijais. Sudarykite grupes aukščiau ir paskirstykite vaidmenis.</p>
+    <div class="row"><label>Klasė<select id="gwf"><option value="">Visos</option>${[...GRADES, 1, 2].map(p => `<option value="${p}" ${String(p) === cp ? 'selected' : ''}>${PART[p].name}</option>`).join('')}</select></label></div><div id="gwl"></div></section>`;
+  const $ = id => document.getElementById(id);
+  main.querySelectorAll('[data-tcls]').forEach(b => b.onclick = () => { TV.cls = b.dataset.tcls; TV.rows = null; TV.cur = null; LT.groups = null; LT.pool = null; toolsPage(); });
+  // laikmatis
+  const show = () => { const s = Math.max(0, Math.ceil(LT.left / 1000)); $('ltclk').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; $('ltclk').classList.toggle('end', LT.left <= 0 && LT.done); $('ltclk').classList.toggle('warn', LT.left > 0 && LT.left <= 30000); };
+  const beep = () => { try { const c = new (window.AudioContext || window.webkitAudioContext)(); [0, .35, .7].forEach(t => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(.25, c.currentTime + t); o.start(c.currentTime + t); o.stop(c.currentTime + t + .22); }); } catch (e) {} };
+  const set = m => { clearInterval(LT.tick); LT.run = false; LT.done = false; LT.left = m * 60000; $('ltgo').textContent = '▶ Pradėti'; show(); };
+  if (!LT.left) set(5); else show();
+  if (LT.run) { clearInterval(LT.tick); LT.run = false; LT.left = Math.max(0, LT.end - Date.now()); }
+  main.querySelectorAll('[data-ltm]').forEach(b => b.onclick = () => { $('ltmin').value = b.dataset.ltm; set(+b.dataset.ltm); });
+  $('ltmin').onchange = () => set(Math.max(1, Math.min(180, +$('ltmin').value || 5)));
+  $('ltgo').onclick = () => {
+    if (LT.run) { clearInterval(LT.tick); LT.run = false; LT.left = Math.max(0, LT.end - Date.now()); $('ltgo').textContent = '▶ Tęsti'; return; }
+    if (LT.left <= 0) set(+$('ltmin').value || 5);
+    LT.run = true; LT.end = Date.now() + LT.left; $('ltgo').textContent = '⏸ Pauzė';
+    LT.tick = setInterval(() => { if (!document.getElementById('ltclk')) { clearInterval(LT.tick); return; } LT.left = LT.end - Date.now(); if (LT.left <= 0) { LT.left = 0; LT.done = true; clearInterval(LT.tick); LT.run = false; $('ltgo').textContent = '▶ Pradėti'; beep(); } show(); }, 250);
+  };
+  $('ltrs').onclick = () => set(+$('ltmin').value || 5);
+  // atsitiktinis mokinys
+  const leftTxt2 = () => { $('ltleft').textContent = $('ltnore').checked && LT.pool ? `Dar nepakviesta: ${LT.pool.length} iš ${rows.length}.` : ''; };
+  $('ltpick').onclick = () => {
+    if (!rows.length) return;
+    if (!$('ltnore').checked) LT.pool = null;
+    if ($('ltnore').checked && (!LT.pool || !LT.pool.length)) LT.pool = rows.map(r => r.display_name);
+    const src = $('ltnore').checked ? LT.pool : rows.map(r => r.display_name);
+    const k = Math.floor(Math.random() * src.length), name = src[k]; let n = 0;
+    $('ltpick').disabled = true;
+    const spin = setInterval(() => { $('ltnm').textContent = rows[Math.floor(Math.random() * rows.length)].display_name; if (++n > 12) { clearInterval(spin); $('ltnm').textContent = name; $('ltnm').classList.add('pop'); setTimeout(() => $('ltnm')?.classList.remove('pop'), 600); if ($('ltnore').checked) LT.pool.splice(k, 1); $('ltpick').disabled = false; leftTxt2(); } }, 70);
+  };
+  $('ltnore').onchange = () => { LT.pool = null; leftTxt2(); };
+  // grupės
+  const cpm = cur ? clsPart(cur) : null, ms = cpm ? MODS.filter(m => String(m.part) === String(cpm)) : [];
+  const prog = r => ms.length ? ms.reduce((s, m) => s + masteryP(m, r.X), 0) / ms.length : readyP(1, r.X);
+  const drawG = () => { if (!LT.groups) return; $('ltgout').innerHTML = LT.groups.map((g, i) => `<div class="ltg"><h3>${i + 1} grupė</h3><ol>${g.map(n => `<li>${esc(n)}</li>`).join('')}</ol></div>`).join(''); };
+  $('ltgg').onclick = () => {
+    const k = Math.max(2, Math.min(rows.length, +$('ltgn').value || 2)), G = Array.from({ length: k }, () => []);
+    let order = rows.slice().sort(() => Math.random() - .5);
+    if ($('ltgm').value === 'b') { order = rows.slice().sort((a, b) => prog(b) - prog(a) || Math.random() - .5); order.forEach((r, i) => { const row = Math.floor(i / k), pos = i % k; G[row % 2 ? k - 1 - pos : pos].push(r.display_name); }); G.forEach(g => g.sort(() => Math.random() - .5)); }
+    else order.forEach((r, i) => G[i % k].push(r.display_name));
+    LT.groups = G; drawG();
+  };
+  drawG();
+  main.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => { const el = $(b.dataset.fs); if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen?.(); });
+  // grupiniai darbai
+  const drawW = () => { const f = $('gwf').value, L = GW.filter(w => !f || w.g.map(String).includes(f));
+    $('gwl').innerHTML = L.length ? L.map(w => `<details class="gwd"><summary><b>${esc(w.t)}</b> <span class="muted">${w.g.map(p => PART[p].short || PART[p].name).join(', ')} · ${w.min} min. · grupėje ${w.size}</span></summary>
+      <p><b>Tikslas:</b> ${esc(w.goal)}</p><p><b>Vaidmenys:</b></p><ul>${w.roles.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p><b>Eiga:</b></p><ol>${w.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      <p><b>Rezultatas:</b> ${esc(w.res)}</p><p><b>Vertinimas:</b> ${esc(w.ev)}</p><p class="muted">Patarimas: vaidmenis kitą kartą sukeiskite, kad kiekvienas išbandytų skirtingus darbus.</p></details>`).join('') : '<p class="muted">Šiai klasei grupinių darbų dar nėra – pasirinkite „Visos“.</p>'; };
+  $('gwf').onchange = drawW; drawW();
+}
+
+// ---------------------------------------------------------------- 9. Mokinio darbų aplankas
+async function portfolioPage() {
+  if (typeof needCloud === 'function' && needCloud()) return;
+  if (!ME) { location.hash = 'prisijungti'; return; }
+  main.innerHTML = '<section class="thead"><h1>Mano darbų aplankas</h1><p class="lede">Kraunama…</p></section>';
+  const { data: W } = await SB.from('works').select('id, kind, title, grade, status, created_at, reviewed_at').eq('student_id', ME.id).order('created_at');
+  P.pf ||= [];
+  const graded = (W || []).filter(w => w.reviewed_at), star = id => P.pf.includes(id);
+  const solved = TASKS.filter(t => P.tk?.[t.id]), bsolved = (typeof BTASKS !== 'undefined' ? BTASKS : []).filter(t => P.tk?.[t.id]);
+  const mastered = MODS.filter(m => mastery(m) >= 0.7), bestEx = (P.ex || []).filter(e => +e.max).sort((a, b) => b.got / b.max - a.got / a.max)[0];
+  const sel = graded.filter(w => star(w.id)), show = sel.length ? sel : graded.filter(w => w.grade != null).sort((a, b) => b.grade - a.grade).slice(0, 8);
+  main.innerHTML = `<section class="thead noprint"><p class="kicker"><a href="#ikelti-mano">Mano darbai</a></p><h1>Mano darbų aplankas</h1><p class="lede">Geriausi metų darbai vienoje vietoje. Pažymėk žvaigždute darbus, kuriuos nori įtraukti, ir atsispausdink aplanką arba parodyk jį tėvams.</p>
+    <div class="row"><button type="button" class="pri" id="pfpr">🖨 Spausdinti aplanką</button></div></section>
+   <section class="psheet pfsheet"><header class="phead"><div><b>Darbų aplankas</b><br><span>${esc(PROF?.display_name || '')}${MYCLASS ? ' · ' + esc(MYCLASS) : ''} · ${new Date().getFullYear()} m.</span></div></header>
+    <div class="pfkpi"><div><b>${mastered.length}</b><small>įveiktos temos</small></div><div><b>${solved.length + bsolved.length}</b><small>išspręstos užduotys</small></div><div><b>${graded.length}</b><small>įvertinti darbai</small></div>${bestEx ? `<div><b>${Math.round(bestEx.got / bestEx.max * 100)} %</b><small>geriausias bandomasis</small></div>` : ''}</div>
+    <h2>Atrinkti darbai</h2>${show.length ? `<ul class="pflist">${show.map(w => `<li><span>${w.kind === 'code' ? '💻' : '📄'}</span><b>${esc(w.title)}</b><small>${new Date(w.created_at).toLocaleDateString('lt-LT')}${w.grade != null ? ` · pažymys ${w.grade}` : ''}</small></li>`).join('')}</ul>` : '<p class="muted">Įvertintų darbų dar nėra.</p>'}
+    ${mastered.length ? `<h2>Įveiktos temos</h2><p>${mastered.map(m => esc(m.short || m.title)).join(' · ')}</p>` : ''}
+    ${solved.length + bsolved.length ? `<h2>Išspręstos užduotys</h2><p class="pftasks">${[...solved, ...bsolved].map(t => esc(t.title)).join(' · ')}</p>` : ''}</section>
+   ${graded.length ? `<section class="psec noprint"><h2>Visi įvertinti darbai</h2><p class="muted">Žvaigždute pažymėti darbai rodomi aplanke. Jei nepažymėsi nė vieno, rodomi geriausiai įvertinti.</p><ul class="pfpick">${graded.map(w => `<li><button type="button" class="pfstar${star(w.id) ? ' on' : ''}" data-pf="${w.id}" aria-pressed="${star(w.id)}" aria-label="Įtraukti į aplanką">★</button><b>${esc(w.title)}</b><small>${w.grade != null ? 'pažymys ' + w.grade : 'be pažymio'}</small></li>`).join('')}</ul></section>` : ''}`;
+  document.getElementById('pfpr').onclick = () => window.print();
+  main.querySelectorAll('[data-pf]').forEach(b => b.onclick = () => { const id = b.dataset.pf; P.pf = star(id) ? P.pf.filter(x => x !== id) : [...P.pf, id]; save(); portfolioPage(); });
+}
+
+// ---------------------------------------------------------------- 10. Asmeninis pasiruošimo egzaminui planas
+function eplanBuild(part, dateStr) {
+  const ms = mods(part).filter(m => m.qs.length >= 5 && m.w !== 0), today = new Date(); today.setHours(0, 0, 0, 0);
+  const end = new Date(dateStr + 'T00:00:00'); const days = Math.round((end - today) / 864e5);
+  if (!(days >= 1)) return [];
+  const weak = ms.slice().sort((a, b) => mastery(a) - mastery(b)), out = []; let k = 0;
+  for (let i = 0; i < Math.min(days, 180); i++) {
+    const d = new Date(today.getTime() + i * 864e5), left = days - i;
+    if (left === 1) out.push({ d: T2.dkey(d), t: 'rest' });
+    else if (left === 2 || (i + 1) % 7 === 0) out.push({ d: T2.dkey(d), t: 'ex' });
+    else { out.push({ d: T2.dkey(d), t: 'm', m: weak[k % weak.length].id }); k++; }
+  }
+  return out;
+}
+function eplanStat(E) { if (!E || !E.days) return null; const t = T2.dkey(new Date()), past = E.days.filter(x => x.d < t && x.t !== 'rest'); return { past: past.length, done: past.filter(x => (E.done || {})[x.d]).length, date: E.date }; }
+function eplanPage() {
+  if (!ME) { main.innerHTML = '<section class="thead"><h1>Pasiruošimo egzaminui planas</h1><p class="lede">Prisijunk, kad planas būtų išsaugotas ir jį matytų mokytojas.</p><p><a class="btn pri" href="#prisijungti">Prisijungti</a></p></section>'; return; }
+  const E = P.eplan || null, mp = typeof myPart === 'function' ? myPart() : null, defP = E?.part || (mp === 2 || mp === '2' ? 2 : 1);
+  const defD = E?.date || (typeof MYEXAM !== 'undefined' && MYEXAM ? String(MYEXAM).slice(0, 10) : '');
+  const t = T2.dkey(new Date()), st = eplanStat(E);
+  const day = E?.days?.find(x => x.d === t);
+  const lbl = x => x.t === 'ex' ? `Bandomasis ${E.part === 2 ? 'II' : 'I'} dalies egzaminas` : x.t === 'rest' ? 'Poilsis – tik peržiūrėk atmintines' : (m => m ? `Kartoti: ${m.title}` : 'Kartojimas')(MODS.find(m => m.id === x.m));
+  const href = x => x.t === 'ex' ? `#egz${E.part}` : x.t === 'm' ? `#${x.m}` : `#k1${E.part}`;
+  main.innerHTML = `<section class="thead"><p class="kicker"><a href="#k1${defP}">${esc(PART[defP].name)}</a></p><h1>Mano pasiruošimo egzaminui planas</h1>
+   <p class="lede">Planas sudaromas pagal tavo silpniausias temas: kas dieną – viena tema (teorija, klausimai, užduotys), kas savaitę – bandomasis egzaminas. Atlikęs dienos darbą, pažymėk jį – mokytojas matys, kaip sekasi.</p></section>
+   <form id="epf" class="anf" novalidate><div class="row"><label>Egzaminas<select id="epp"><option value="1" ${defP === 1 ? 'selected' : ''}>I dalis (11 kl.)</option><option value="2" ${defP === 2 ? 'selected' : ''}>II dalis (12 kl.)</option></select></label><label>Egzamino data<input type="date" id="epd" value="${esc(defD)}" min="${t}"></label><button type="submit" class="pri">${E ? 'Sudaryti iš naujo' : 'Sudaryti planą'}</button></div><p id="epm" class="badt" aria-live="polite"></p>
+   ${E ? '<p class="muted">Sudarius iš naujo, temos bus perrikiuotos pagal dabartinę tavo pažangą, o jau pažymėtos dienos liks pažymėtos.</p>' : ''}</form>
+   ${E && E.days?.length ? `${day ? `<div class="excard eptoday"><div><p class="kicker">Šiandien</p><h2>${esc(lbl(day))}</h2><p class="muted">${day.t === 'm' ? 'Perskaityk teoriją, atsakyk į klausimus ir išspręsk bent vieną užduotį.' : day.t === 'ex' ? 'Spręsk su laikmačiu, tarsi tikrame egzamine, o tada peržiūrėk klaidas.' : 'Gerai išsimiegok – rytoj egzaminas. Sėkmės!'}</p></div><div class="row">${day.t !== 'rest' ? `<a class="btn pri" href="${href(day)}">Pradėti →</a>` : ''}<button type="button" data-epd="${day.d}" class="${(E.done || {})[day.d] ? 'on' : ''}">${(E.done || {})[day.d] ? 'Atlikta ✓' : 'Pažymėti kaip atliktą'}</button></div></div>` : ''}
+   <p>${st ? `Atlikta ${st.done} iš ${st.past} praėjusių dienų. ` : ''}Iki egzamino liko <b>${Math.max(0, Math.round((new Date(E.date + 'T00:00:00') - new Date(t + 'T00:00:00')) / 864e5))}</b> d.</p>
+   <div class="scroll"><table class="eptbl"><thead><tr><th>Data</th><th>Darbas</th><th></th></tr></thead><tbody>${E.days.map(x => `<tr class="${x.d === t ? 'today' : x.d < t ? 'past' : ''}"><td>${esc(new Date(x.d + 'T00:00:00').toLocaleDateString('lt-LT', { weekday: 'short', month: 'short', day: 'numeric' }))}</td><td>${x.t === 'rest' ? esc(lbl(x)) : `<a href="${href(x)}">${esc(lbl(x))}</a>`}</td><td>${x.t === 'rest' ? '' : `<button type="button" class="sm${(E.done || {})[x.d] ? ' on' : ''}" data-epd="${x.d}" aria-pressed="${!!(E.done || {})[x.d]}">${(E.done || {})[x.d] ? '✓' : '○'}</button>`}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+  const $ = id => document.getElementById(id);
+  $('epf').onsubmit = e => { e.preventDefault(); const p = +$('epp').value, d = $('epd').value; if (!d) return $('epm').textContent = 'Įrašyk egzamino datą.'; const days = eplanBuild(p, d); if (!days.length) return $('epm').textContent = 'Data turi būti ateityje.'; P.eplan = { part: p, date: d, days, done: (E && E.done) || {}, made: Date.now() }; save(); eplanPage(); };
+  main.querySelectorAll('[data-epd]').forEach(b => b.onclick = () => { const k = b.dataset.epd; P.eplan.done ||= {}; if (P.eplan.done[k]) delete P.eplan.done[k]; else P.eplan.done[k] = 1; save(); eplanPage(); });
+}
+
+// ---------------------------------------------------------------- maršrutai
+const T2R = { darbalapis: worksheetPage, irankiai: toolsPage, aplankas: portfolioPage, 'mano-planas': eplanPage };
+{ const _r = route; route = function () {
+    const h = location.hash.slice(1);
+    if (T2R[h]) {
+      main.classList.remove('tdwide', 'idemain'); document.body.classList.remove('idepage'); delete document.body.dataset.g;
+      if (typeof assignLeave === 'function') assignLeave(h);
+      renderNav(h);
+      if (typeof testLockBlocks === 'function' && testLockBlocks(h)) { testLockPage(); return; }
+      document.title = ({ darbalapis: 'Darbalapis', irankiai: 'Pamokos įrankiai', aplankas: 'Mano darbų aplankas', 'mano-planas': 'Pasiruošimo planas' })[h] + ' – Informatika';
+      return T2R[h]();
+    }
+    return _r.apply(this, arguments);
+  }; }
+// nuorodos mokiniui į aplanką ir planą
+if (typeof worksMinePage === 'function') { const _wm = worksMinePage; worksMinePage = async function () { await _wm.apply(this, arguments); const h = main.querySelector('.thead'); if (h && !h.querySelector('[href="#aplankas"]')) h.insertAdjacentHTML('beforeend', '<p><a class="btn" href="#aplankas">📁 Mano darbų aplankas</a></p>'); }; }
 
 function route() {
   main.classList.remove('tdwide', 'idemain'); document.body.classList.remove('idepage');
