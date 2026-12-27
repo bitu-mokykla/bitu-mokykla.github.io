@@ -4754,7 +4754,7 @@ int main() {
 {
   id: 'P26', mod: 'g9b', title: 'Sekundės į valandas', inFile: 'Duomenys.txt', outFile: 'Rezultatai.txt',
   text: `<p>Sporto laikrodis rodo, kiek sekundžių truko treniruotė. Faile <code>Duomenys.txt</code> – vienas sveikasis skaičius s (sekundės).</p>
-<p>Į failą <code>Rezultatai.txt</code> įrašykite dvi eilutes: trukmę formatu <code>h:mm:ss</code> (minutės ir sekundės visada dviem skaitmenimis, valandos – be priekinio nulio) ir <code>Minuciu: </code> su visų pilnų minučių skaičiumi.</p>
+<p>Į failą <code>Rezultatai.txt</code> įrašykite dvi eilutes: trukmę formatu <code>h:mm:ss</code> (minutės ir sekundės visada dviem skaitmenimis, valandos – be priekinio nulio) ir <code>Minuciu: </code> su užbaigtų minučių skaičiumi (sekundžių likutis atmetamas).</p>
 <p><b>Ribojimai.</b> 0 ≤ s ≤ 360000.</p>`,
   sample: `3725`,
   explain: '3725 / 3600 = 1 valanda, liekana 125 s. 125 / 60 = 2 minutės, liekana 5 s. Rašome 1:02:05. Pilnų minučių 3725 / 60 = 62.',
@@ -13615,7 +13615,7 @@ const TPARTS = {
 ],
 "r": [],
 "o": [
-"Į failą <code>Rezultatai.txt</code> įrašykite dvi eilutes: trukmę formatu <code>h:mm:ss</code> (minutės ir sekundės visada dviem skaitmenimis, valandos – be priekinio nulio) ir <code>Minuciu: </code> su visų pilnų minučių skaičiumi."
+"Į failą <code>Rezultatai.txt</code> įrašykite dvi eilutes: trukmę formatu <code>h:mm:ss</code> (minutės ir sekundės visada dviem skaitmenimis, valandos – be priekinio nulio) ir <code>Minuciu: </code> su užbaigtų minučių skaičiumi (sekundžių likutis atmetamas)."
 ],
 "l": [
 "0 ≤ s ≤ 360000."
@@ -14688,6 +14688,320 @@ for (int i = 0; i &lt; n; i++) {
       { t: 'ord', q: 'Surikiuok masyvą 5 1 4 burbuliuku: kokia bus tvarka po kiekvieno sukeitimo? Surikiuok būsenas nuo pradžios.', items: ['5 1 4', '1 5 4', '1 4 5'], e: 'Pirmiausia sukeičiami 5 ir 1, tada 5 ir 4.' }
     ]
   });
+})();
+
+// ===== Naujos temos: 3D modeliavimas su Tinkercad (8 kl.) ir mikrovaldiklių simuliavimas – Arduino Tinkercad Circuits ir ESP32 Wokwi (9 kl.) =====
+(() => {
+  const W = (...a) => a; // paaiškinimų masyvas (null – teisingas variantas)
+
+  // ---------------------------------------------------------------- 8 klasė: 3D modeliavimas
+  MODS.push({
+    id: 'g8t', part: 'g8', w: 15, short: '3D modeliavimas', title: '3D modeliavimas su Tinkercad',
+    lead: 'Erdvinių objektų kūrimas naršyklėje: pagrindinės figūros, kiaurymės, grupavimas, lygiavimas, tikslūs matmenys milimetrais ir modelio paruošimas 3D spausdinimui.',
+    sum: ['3D modelis sudaromas iš paprastų figūrų: kubo, cilindro, sferos, kūgio.', 'Figūra gali būti kietoji (Solid) arba kiaurymė (Hole); sugrupavus kiaurymė „išpjauna“ kietąją figūrą.', 'Matmenys nurodomi milimetrais, figūros lygiuojamos įrankiu Align.', 'Spausdinimui modelis eksportuojamas STL formatu ir paruošiamas pjaustymo programa.'],
+    theory: `
+<h3>Kas yra 3D modeliavimas</h3>
+<p><b>3D modelis</b> – kompiuteryje aprašytas erdvinis objektas, turintis plotį, ilgį ir aukštį. Modeliai naudojami detalėms ir pastatams projektuoti, žaidimams ir filmams kurti, o pagal juos <b>3D spausdintuvas</b> gali pagaminti tikrą daiktą.</p>
+<p>Mokykloje patogu naudoti <b>Tinkercad</b> (tinkercad.com) – nemokamą Autodesk programą, veikiančią naršyklėje. Mokiniai paprastai jungiasi per mokytojo sukurtą <b>klasę</b>: įveda klasės kodą ir savo slapyvardį, todėl el. pašto adreso nereikia. Darbai išsaugomi automatiškai.</p>
+<p>Naujas modelis kuriamas taip: <b>Create → 3D Design</b> (Sukurti → 3D dizainas).</p>
+
+<h3>Darbo sritis ir valdymas</h3>
+<ul>
+<li><b>Darbo plokštuma</b> (Workplane) – mėlynas tinklelis, ant kurio dedamos figūros. Vienas langelis paprastai yra 1 mm, o tinklelio žingsnį (Snap Grid) galima keisti apačioje dešinėje.</li>
+<li><b>Figūrų skydelis</b> dešinėje – pagrindinės figūros (Basic Shapes): dėžė, cilindras, sfera, kūgis, piramidė, stogas, tekstas ir kt. Figūra nutempiama ant plokštumos.</li>
+<li><b>Vaizdo sukimas:</b> laikyk dešinįjį pelės klavišą ir judink pelę. <b>Slinkimas:</b> laikyk ratuką (arba Shift + dešinįjį klavišą). <b>Artinimas:</b> sukant ratuką. Vaizdo kubas kairėje viršuje leidžia greitai pažiūrėti iš priekio, viršaus ar šono; mygtukas su namuku grąžina pradinį vaizdą.</li>
+</ul>
+
+<h3>Figūrų dydis, padėtis ir posūkis</h3>
+<ul>
+<li>Pažymėjus figūrą, atsiranda <b>baltos rankenėlės</b> – jas tempiant keičiamas dydis. Spustelėjus skaičių prie rankenėlės, matmenį galima įvesti tiksliai, pavyzdžiui, <b>40</b> mm.</li>
+<li>Laikant <b>Shift</b>, figūra didinama proporcingai.</li>
+<li><b>Juodas kūgelis</b> viršuje pakelia figūrą virš plokštumos, o lenktos <b>rodyklės</b> ją pasuka (laikant Shift – kas 45°).</li>
+<li>Klavišas <b>D</b> nuleidžia pakeltą figūrą atgal ant plokštumos.</li>
+<li>Rodyklių klavišai figūrą pastumia per vieną tinklelio žingsnį, o <b>Ctrl + ↑ / ↓</b> pakelia arba nuleidžia.</li>
+</ul>
+
+<h3>Kietosios figūros ir kiaurymės</h3>
+<p>Kiekviena figūra gali būti <b>kietoji</b> (Solid) arba <b>kiaurymė</b> (Hole). Kiaurymė rodoma permatoma, dryžuota. Kiaurymę įstačius į kietąją figūrą ir abi <b>sugrupavus</b>, kiaurymės vietoje lieka tuštuma – taip daromos skylės, įdubos ir išpjovos.</p>
+<p>Pavyzdys – pieštukų dėklas: cilindras Ø70 × 90 mm (kietasis), o jo viduje cilindras Ø66 × 90 mm (kiaurymė), pakeltas 3 mm. Sugrupavus lieka 2 mm storio sienelės ir 3 mm storio dugnas.</p>
+
+<h3>Grupavimas, lygiavimas, dauginimas ir veidrodis</h3>
+<table><thead><tr><th>Veiksmas</th><th>Klavišai</th><th>Kam naudojamas</th></tr></thead><tbody>
+<tr><td>Grupuoti</td><td>Ctrl + G</td><td>sujungia figūras į vieną; kiaurymės išpjauna kietąsias figūras</td></tr>
+<tr><td>Išgrupuoti</td><td>Ctrl + Shift + G</td><td>vėl atskiria figūras, kad jas būtų galima taisyti</td></tr>
+<tr><td>Lygiuoti (Align)</td><td>L</td><td>sulygiuoja pažymėtas figūras pagal centrą ar kraštus</td></tr>
+<tr><td>Dubliuoti ir kartoti</td><td>Ctrl + D</td><td>sukuria kopiją; jei kopiją iškart pastumsi ir dar kartą paspausi Ctrl + D, programa pakartos tą patį poslinkį</td></tr>
+<tr><td>Veidrodis (Mirror)</td><td>M</td><td>apverčia figūrą pasirinkta kryptimi</td></tr>
+<tr><td>Darbo plokštuma</td><td>W</td><td>padeda laikiną plokštumą ant pasirinkto paviršiaus, pvz., ant kubo šono</td></tr>
+<tr><td>Liniuotė</td><td>R</td><td>parodo atstumus nuo pasirinkto taško – patogu tiksliai išdėstyti figūras</td></tr></tbody></table>
+<p>Dubliavimas su kartojimu tinka langams, laiptams, krumpliaračio dantims: padarai vieną žingsnį, o likusius pakartoja programa.</p>
+
+<h3>Tikslūs matmenys ir sujungiamos detalės</h3>
+<p>Matmenys Tinkercad nurodomi <b>milimetrais</b>. Prieš modeliuodamas daiktą, išmatuok jį liniuote ar slankmačiu ir užsirašyk matmenis.</p>
+<p>Jei dvi detalės turi susikabinti (pavyzdžiui, dangtelis ir dėžutė), skylė daroma šiek tiek didesnė už kaištį. Šis tarpelis vadinamas <b>tolerancija</b> ir paprastai būna 0,2–0,4 mm. Be jo atspausdintos detalės dažniausiai nesusikiša.</p>
+
+<h3>3D spausdinimas</h3>
+<p>Mokyklose dažniausiai naudojami <b>FDM spausdintuvai</b>: jie išlydo plastiko giją (PLA) ir sluoksnis po sluoksnio „nupiešia“ daiktą.</p>
+<ol>
+<li>Modelis eksportuojamas: <b>Export → .STL</b> (arba .OBJ).</li>
+<li>STL failas atidaromas <b>pjaustymo programa</b> (pvz., Cura ar PrusaSlicer). Ji supjausto modelį sluoksniais ir sukuria spausdintuvui skirtą <b>G kodą</b>.</li>
+<li>Nustatoma sluoksnio storis (pvz., 0,2 mm), užpildas (pvz., 15 %) ir, jei reikia, atramos.</li>
+</ol>
+<p><b>Ką svarbu žinoti modeliuojant spausdinimui:</b></p>
+<ul>
+<li>Spausdintuvas negali spausdinti „ore“. Dalys, kurios kyla didesniu nei apie 45° kampu nuo vertikalės, vadinamos <b>iškyšomis</b> – joms reikia atramų arba modelį reikia pasukti.</li>
+<li>Plokščiausia, didžiausia sienelė turėtų būti apačioje – taip modelis tvirčiau laikosi ant pagrindo.</li>
+<li>Sienelės neturėtų būti plonesnės nei apie 1–2 mm, o smulkus tekstas – mažesnis nei apie 5 mm aukščio.</li>
+<li>Visos modelio dalys turi liestis arba būti sugrupuotos – „kabančios“ atskiros dalys nukris.</li>
+</ul>
+
+<h3>Kaip planuoti modelį</h3>
+<ol>
+<li>Nupiešk eskizą popieriuje ir užrašyk matmenis.</li>
+<li>Suskaidyk daiktą į paprastas figūras: kas yra dėžė, kas cilindras, kur reikės kiaurymių.</li>
+<li>Sukurk pagrindą, tada pridėk detales. Dažnai išsaugok ir tikrink iš skirtingų pusių.</li>
+<li>Prieš spausdindamas patikrink iškyšas, sienelių storį ir ar visos dalys sujungtos.</li>
+</ol>`,
+    qs: [
+      { t: 'mc', q: 'Kaip Tinkercad programoje padaryti skylę kube?', a: ['Ant kubo uždėti cilindrą kaip kietąją figūrą', 'Cilindrą paversti kiauryme, įstatyti į kubą ir abu sugrupuoti', 'Kubą sumažinti iki 1 mm', 'Kubą nudažyti juodai'], c: 1,
+        w: W('Kietasis cilindras tik prisijungtų prie kubo, o skylės nebūtų.', null, 'Sumažinus kubą, skylė neatsiranda.', 'Spalva formos nekeičia.'), e: 'Kiaurymė „išpjauna“ kietąją figūrą tik sugrupavus.' },
+      { t: 'mc', q: 'Kokiais vienetais Tinkercad nurodomi matmenys pagal nutylėjimą?', a: ['Centimetrais', 'Milimetrais', 'Coliais', 'Pikseliais'], c: 1,
+        w: W('Centimetrai Tinkercad pagal nutylėjimą nenaudojami.', null, 'Colius galima pasirinkti nustatymuose, bet pagal nutylėjimą naudojami milimetrai.', 'Pikseliai naudojami taškiniams paveikslams, o ne 3D modeliams.'), e: 'Tinklelio langelis paprastai yra 1 mm.' },
+      { t: 'match', q: 'Priskirk veiksmą klavišams.', pairs: [['Grupuoti', 'Ctrl + G'], ['Dubliuoti', 'Ctrl + D'], ['Lygiuoti', 'L'], ['Nuleisti ant plokštumos', 'D']], e: 'Šie klavišai labai pagreitina darbą.' },
+      { t: 'mc', q: 'Kam skirtas lygiavimo įrankis (Align, klavišas L)?', a: ['Figūroms nudažyti', 'Pažymėtoms figūroms sulygiuoti pagal centrą arba kraštus', 'Modeliui eksportuoti', 'Vaizdui pasukti'], c: 1,
+        w: W('Spalva parenkama figūros nustatymuose.', null, 'Eksportuojama mygtuku Export.', 'Vaizdas sukamas pele arba vaizdo kubu.'), e: 'Pavyzdžiui, cilindrą-kiaurymę lengva tiksliai įstatyti į dėžės centrą.' },
+      { t: 'in', q: 'Pieštukų dėklas: kietasis cilindras yra Ø70 mm, viduje – cilindras-kiaurymė Ø66 mm. Kokio storio bus sienelė (mm)?', ans: ['2', '2 mm'], e: '(70 − 66) : 2 = 2 mm, nes skirtumas pasiskirsto į abi puses.' },
+      { t: 'mc', q: 'Kodėl dangtelio skylė daroma 0,3 mm didesnė už kaištį?', a: ['Kad modelis gražiau atrodytų', 'Kad atspausdintos detalės susikištų – tai tolerancija', 'Kad spausdintuvas sunaudotų mažiau plastiko', 'Tinkercad to reikalauja'], c: 1,
+        w: W('Toks mažas skirtumas išvaizdos nekeičia.', null, 'Plastiko sąnaudos beveik nesikeičia.', 'Programa to nereikalauja – tai spausdinimo patirtis.'), e: 'Spausdinant plastikas šiek tiek išsiplečia, todėl be tarpelio detalės nesusikiša.' },
+      { t: 'mc', q: 'Kokiu formatu modelis dažniausiai eksportuojamas 3D spausdinimui?', a: ['STL', 'JPG', 'MP3', 'DOCX'], c: 0,
+        w: W(null, 'JPG yra paveikslėlio formatas.', 'MP3 yra garso formatas.', 'DOCX yra teksto dokumento formatas.'), e: 'STL aprašo modelio paviršių trikampiais.' },
+      { t: 'ord', q: 'Surikiuok žingsnius nuo modelio iki atspausdinto daikto.', items: ['Sukurti modelį Tinkercad', 'Eksportuoti STL failą', 'Atidaryti jį pjaustymo programoje ir sukurti G kodą', 'Paleisti spausdinimą spausdintuve'], e: 'Pjaustymo programa paverčia modelį sluoksniais ir komandomis spausdintuvui.' },
+      { t: 'mc', q: 'Ką daro pjaustymo programa (pvz., Cura)?', a: ['Supjausto modelį sluoksniais ir sukuria komandas spausdintuvui', 'Ištrina nereikalingas figūras', 'Nupiešia modelio eskizą', 'Patikrina rašybą'], c: 0,
+        w: W(null, 'Figūras tvarko modeliavimo programa, o ne pjaustymo.', 'Eskizas piešiamas prieš modeliuojant.', 'Rašybos tikrinimas su 3D spausdinimu nesusijęs.'), e: 'Rezultatas – G kodo failas, kurį vykdo spausdintuvas.' },
+      { t: 'mc', q: 'Modelyje yra horizontali plokštė, kabanti ore be jokios atramos. Kas nutiks spausdinant?', a: ['Viskas bus gerai', 'Plastikas nukris – reikia atramų arba pakeisti modelio padėtį', 'Spausdintuvas plokštę praleis', 'Plokštė bus atspausdinta skaidri'], c: 1,
+        w: W('Spausdintuvas negali dėti plastiko ant tuščios vietos.', null, 'Spausdintuvas nieko nepraleidžia – jis bandys spausdinti ore.', 'Skaidrumas priklauso nuo plastiko, o ne nuo modelio.'), e: 'Tokios vietos vadinamos iškyšomis.' },
+      { t: 'mc', q: 'Kaip greičiausiai pastatyti 6 vienodus langus vienoje eilėje vienodais atstumais?', a: ['Kiekvieną langą kurti iš naujo ir matuoti', 'Padaryti vieną, Ctrl + D, pastumti ir dar 4 kartus spausti Ctrl + D', 'Padidinti vieną langą 6 kartus', 'Nukopijuoti visą namą'], c: 1,
+        w: W('Taip galima, bet ilgai, o atstumai lengvai išsiderina.', null, 'Padidinus atsiras vienas didelis langas, o ne šeši.', 'Nukopijavus namą langų neatsiras.'), e: 'Tinkercad įsimena pirmos kopijos poslinkį ir jį kartoja.' },
+      { t: 'multi', q: 'Kurie du patarimai padeda sėkmingai atspausdinti modelį?', a: ['Plačiausią plokščią pusę dėti apačioje', 'Daryti 0,3 mm storio sieneles', 'Vengti iškyšų, statesnių nei apie 45°, arba naudoti atramas', 'Palikti kai kurias dalis kabančias atskirai'], c: [0, 2],
+        w: W(null, 'Tokia plona sienelė bus per trapi arba visai neatsispausdins.', null, 'Atskiros kabančios dalys nukris.'), e: 'Tvirtas pagrindas ir mažai iškyšų – sėkmingo spausdinimo pagrindas.' },
+      { t: 'in', q: 'Kubas yra 20 mm aukščio. Ant jo reikia padėti 5 mm aukščio stogelį. Kokiame aukštyje (mm) turi būti stogelio apačia?', ans: ['20', '20 mm'], e: 'Stogelio apačia turi sutapti su kubo viršumi – 20 mm.' }
+    ]
+  });
+
+  // ---------------------------------------------------------------- 9 klasė: mikrovaldiklių simuliavimas
+  MODS.push({
+    id: 'g9m', part: 'g9', w: 15, short: 'Mikrovaldikliai: Arduino ir ESP32', title: 'Mikrovaldiklių simuliavimas: Arduino (Tinkercad Circuits) ir ESP32 (Wokwi)',
+    lead: 'Elektros grandinės ir mikrovaldiklių programavimas C++ kalba simuliatoriuose: šviesos diodai, mygtukai, jutikliai, servovariklis, nuoseklusis monitorius ir ESP32 su Wi-Fi.',
+    sum: ['Simuliatorius leidžia sujungti grandinę ir išbandyti programą be tikrų detalių.', 'Arduino Uno veikia 5 V įtampa, ESP32 – 3,3 V ir turi Wi-Fi bei Bluetooth.', 'Šviesos diodas jungiamas per rezistorių (pvz., 220 Ω), kitaip jis gali sudegti.', 'setup() vykdoma kartą, loop() – nuolat; reikšmes patogu stebėti nuosekliuoju monitoriumi.'],
+    theory: `
+<h3>Kodėl verta simuliuoti</h3>
+<p><b>Simuliatorius</b> – programa, kurioje ekrane sujungiama elektros grandinė ir paleidžiama mikrovaldiklio programa. Nieko nesudeginsi, nereikia pirkti detalių, o klaidas rasti lengviau. Kai grandinė veikia simuliatoriuje, ją galima surinkti ir iš tikrų detalių.</p>
+<table><thead><tr><th></th><th>Tinkercad Circuits</th><th>Wokwi</th></tr></thead><tbody>
+<tr><td>Adresas</td><td>tinkercad.com → Create → Circuit</td><td>wokwi.com</td></tr>
+<tr><td>Plokštės</td><td>Arduino Uno, micro:bit</td><td>Arduino, <b>ESP32</b>, Raspberry Pi Pico ir kt.</td></tr>
+<tr><td>Programa</td><td>blokais arba tekstu (C++)</td><td>tekstu (C++ arba MicroPython)</td></tr>
+<tr><td>Ypatybės</td><td>maketinė plokštė, multimetras, daug paprastų detalių</td><td>bibliotekos, Wi-Fi simuliacija, ekranėliai, jutikliai</td></tr></tbody></table>
+<p>Tinkercad Circuits programa rašoma mygtuku <b>Code</b> (pasirink <b>Text</b>), o paleidžiama mygtuku <b>Start Simulation</b>. Wokwi projekte kairėje yra kodas (<code>sketch.ino</code>) ir grandinės aprašas (<code>diagram.json</code>), dešinėje – grandinė; paleidžiama žaliu mygtuku ▶.</p>
+
+<h3>Elektros grandinės pagrindai</h3>
+<ul>
+<li>Srovė teka tik <b>uždara grandine</b>: nuo maitinimo „+“ per įrenginį iki „−“ (GND, žemė).</li>
+<li><b>Omo dėsnis:</b> U = I · R (įtampa voltais, srovė amperais, varža omais).</li>
+<li><b>Šviesos diodas (LED)</b> šviečia tik tinkama kryptimi: ilgesnė kojelė – anodas (+), trumpesnė – katodas (−, prie GND).</li>
+<li>LED visada jungiamas per <b>rezistorių</b>, kuris riboja srovę. Arduino (5 V) dažniausiai tinka 220 Ω: (5 V − 2 V) : 220 Ω ≈ 0,014 A = 14 mA.</li>
+<li><b>Maketinė plokštė</b> (breadboard): kiekvienos trumpos eilutės 5 skylutės sujungtos tarpusavyje, o ilgosios kraštinės juostos (+ ir −) skirtos maitinimui. Per vidurinį griovelį eilutės nesujungtos.</li>
+</ul>
+
+<h3>Arduino Uno ir ESP32</h3>
+<table><thead><tr><th></th><th>Arduino Uno</th><th>ESP32</th></tr></thead><tbody>
+<tr><td>Darbinė įtampa</td><td>5 V</td><td>3,3 V (5 V į kontaktus jungti negalima)</td></tr>
+<tr><td>Skaitmeniniai kontaktai</td><td>D0–D13 (prie 13 prijungtas plokštės LED)</td><td>GPIO numeriai, pvz., 2, 4, 5, 18, 23</td></tr>
+<tr><td>Analoginė įvestis</td><td>A0–A5, reikšmės 0–1023</td><td>pvz., GPIO 34, reikšmės 0–4095</td></tr>
+<tr><td>PWM (ryškumas)</td><td>kontaktai su ~: 3, 5, 6, 9, 10, 11</td><td>beveik visi išvesties kontaktai</td></tr>
+<tr><td>Ryšys</td><td>USB (nuoseklusis)</td><td>USB, <b>Wi-Fi</b>, <b>Bluetooth</b></td></tr></tbody></table>
+<p>Abi plokštės programuojamos ta pačia Arduino C++ kalba, todėl dauguma komandų sutampa.</p>
+
+<h3>Pagrindinės komandos</h3>
+<table><thead><tr><th>Komanda</th><th>Ką daro</th></tr></thead><tbody>
+<tr><td><code>pinMode(8, OUTPUT);</code></td><td>8 kontaktas bus išvestis (pvz., LED)</td></tr>
+<tr><td><code>pinMode(2, INPUT_PULLUP);</code></td><td>2 kontaktas – įvestis su vidiniu rezistoriumi (mygtukui)</td></tr>
+<tr><td><code>digitalWrite(8, HIGH);</code> / <code>LOW</code></td><td>įjungti / išjungti</td></tr>
+<tr><td><code>digitalRead(2)</code></td><td>grąžina HIGH arba LOW</td></tr>
+<tr><td><code>analogRead(A0)</code></td><td>nuskaito įtampą skaičiumi (Uno: 0–1023)</td></tr>
+<tr><td><code>analogWrite(9, 128);</code></td><td>PWM: ryškumas ar greitis nuo 0 iki 255</td></tr>
+<tr><td><code>map(x, 0, 1023, 0, 255)</code></td><td>perskaičiuoja reikšmę iš vieno intervalo į kitą</td></tr>
+<tr><td><code>delay(500);</code></td><td>palaukti 500 ms (programa tuo metu nieko kito nedaro)</td></tr>
+<tr><td><code>millis()</code></td><td>kiek milisekundžių praėjo nuo paleidimo – laikui matuoti be sustojimo</td></tr>
+<tr><td><code>Serial.begin(9600);</code> <code>Serial.println(x);</code></td><td>išveda reikšmes į nuoseklųjį monitorių (Serial Monitor)</td></tr>
+<tr><td><code>tone(7, 1000, 200);</code></td><td>garsiakalbis 200 ms skleidžia 1000 Hz garsą</td></tr></tbody></table>
+<pre><code>const int LED = 8;
+
+void setup() {
+    pinMode(LED, OUTPUT);
+    Serial.begin(9600);
+}
+
+void loop() {
+    digitalWrite(LED, HIGH);
+    Serial.println("Įjungta");
+    delay(500);
+    digitalWrite(LED, LOW);
+    delay(500);
+}</code></pre>
+
+<h3>Mygtukas ir INPUT_PULLUP</h3>
+<p>Mygtukas jungiamas tarp kontakto ir GND, o kontaktas nustatomas <code>INPUT_PULLUP</code>. Tada <b>nepaspaustas</b> mygtukas grąžina <code>HIGH</code>, o <b>paspaustas</b> – <code>LOW</code>. Iš pradžių tai atrodo atvirkščiai, bet taip nereikia papildomo rezistoriaus.</p>
+<p>Mechaninis mygtukas paspaudimo metu kelis kartus „sutrata“, todėl vienas paspaudimas gali būti suskaičiuotas kelis kartus. Paprasčiausia apsauga – po paspaudimo trumpai palaukti (<code>delay(50)</code>) ir reaguoti tik į <b>pasikeitimą</b> iš HIGH į LOW:</p>
+<pre><code>int ankst = HIGH;
+bool dega = false;
+
+void loop() {
+    int dabar = digitalRead(2);
+    if (dabar == LOW &amp;&amp; ankst == HIGH) {   // ką tik paspaustas
+        dega = !dega;
+        digitalWrite(8, dega ? HIGH : LOW);
+        delay(50);
+    }
+    ankst = dabar;
+}</code></pre>
+
+<h3>Analoginiai jutikliai ir PWM</h3>
+<ul>
+<li><b>Potenciometras</b> (sukamas rezistorius): vidurinė kojelė jungiama prie A0, kraštinės – prie 5 V ir GND. <code>analogRead(A0)</code> grąžina 0–1023.</li>
+<li><b>Fotorezistorius</b> keičia varžą nuo šviesos. Jis jungiamas su paprastu rezistoriumi (pvz., 10 kΩ) į <b>įtampos daliklį</b>, o vidurinis taškas – prie A0.</li>
+<li><b>PWM</b> greitai įjungia ir išjungia išvestį. Kuo ilgiau įjungta, tuo LED atrodo ryškesnis: <code>analogWrite(9, map(analogRead(A0), 0, 1023, 0, 255));</code></li>
+</ul>
+
+<h3>Kiti dažni jutikliai ir įrenginiai</h3>
+<ul>
+<li><b>Ultragarsinis atstumo jutiklis HC-SR04:</b> TRIG kontaktu išsiunčiamas 10 µs impulsas, ECHO kontaktu <code>pulseIn</code> išmatuojamas aido laikas mikrosekundėmis. Atstumas cm = laikas · 0,0343 : 2 (garsas nueina iki kliūties ir atgal).</li>
+<li><b>Temperatūros ir drėgmės jutiklis DHT22:</b> naudojama biblioteka <i>DHT sensor library</i>; <code>dht.readTemperature()</code> grąžina °C.</li>
+<li><b>Judesio jutiklis PIR:</b> pajutęs judesį, išvestyje nustato HIGH.</li>
+<li><b>Servovariklis</b> pasisuka nurodytu kampu nuo 0° iki 180°: Arduino naudoja biblioteką <code>Servo</code>, ESP32 – <code>ESP32Servo</code>; <code>servo.write(90);</code></li>
+<li><b>Garsiakalbis (buzzer)</b> valdomas komanda <code>tone()</code>.</li>
+</ul>
+<p>Wokwi bibliotekos pridedamos skirtuke <b>Library Manager</b>, Tinkercad Circuits jos jau įdiegtos.</p>
+
+<h3>ESP32 ir Wi-Fi Wokwi aplinkoje</h3>
+<p>Naujas ESP32 projektas sukuriamas adresu <b>wokwi.com/projects/new/esp32</b>. ESP32 nuoseklusis monitorius dažniausiai naudoja greitį <code>Serial.begin(115200);</code>.</p>
+<p>Wokwi simuliuoja belaidį tinklą <b>Wokwi-GUEST</b> be slaptažodžio, todėl ESP32 gali prisijungti prie interneto:</p>
+<pre><code>#include &lt;WiFi.h&gt;
+
+void setup() {
+    Serial.begin(115200);
+    WiFi.begin("Wokwi-GUEST", "", 6);       // 6 – kanalas, taip jungiamasi greičiau
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(250);
+        Serial.print(".");
+    }
+    Serial.println();
+    Serial.print("Prisijungta, IP: ");
+    Serial.println(WiFi.localIP());
+}
+
+void loop() { }</code></pre>
+<p>Prisijungęs prie tinklo, įrenginys gali siųsti jutiklių duomenis į serverį arba gauti komandas – taip veikia <b>daiktų internetas</b>. Tikrame įrenginyje tinklo slaptažodžio nerašyk į viešai skelbiamą kodą.</p>
+
+<h3>Saugumas su tikromis detalėmis</h3>
+<ul>
+<li>Niekada nejunk LED be rezistoriaus ir nesujunk 5 V tiesiai su GND – tai trumpasis jungimas.</li>
+<li>Vienas Arduino kontaktas saugiai atiduoda apie 20 mA – varikliams reikia atskiro maitinimo ir valdiklio.</li>
+<li>ESP32 kontaktai skirti 3,3 V; 5 V signalas gali sugadinti plokštę.</li>
+<li>Grandinę keisk tik atjungęs maitinimą.</li>
+</ul>
+
+<h3>Kaip ieškoti klaidų</h3>
+<ol>
+<li>Patikrink, ar LED įjungtas tinkama kryptimi ir ar grandinė uždara (yra GND).</li>
+<li>Patikrink, ar programoje nurodytas tas pats kontaktas, prie kurio prijungta detalė.</li>
+<li>Išvesk reikšmes į nuoseklųjį monitorių ir pažiūrėk, ką iš tikrųjų rodo jutiklis.</li>
+<li>Jei mygtukas „neveikia atvirkščiai“, prisimink: su INPUT_PULLUP paspaustas yra LOW.</li>
+</ol>`,
+    qs: [
+      { t: 'mc', q: 'Kodėl šviesos diodas jungiamas per rezistorių?', a: ['Kad šviestų kita spalva', 'Rezistorius riboja srovę, kad LED ir kontaktas nesudegtų', 'Kad programa veiktų greičiau', 'Rezistorius nereikalingas'], c: 1,
+        w: W('Spalva priklauso nuo paties diodo.', null, 'Rezistorius programos greičio nekeičia.', 'Be rezistoriaus per LED tekėtų per didelė srovė.'), e: 'Arduino (5 V) dažniausiai naudojamas 220 Ω rezistorius.' },
+      { t: 'mc', q: 'Kuri šviesos diodo kojelė jungiama prie GND?', a: ['Ilgesnė (anodas)', 'Trumpesnė (katodas)', 'Bet kuri', 'Abi kartu'], c: 1,
+        w: W('Ilgesnė kojelė – anodas, ji jungiama prie „+“.', null, 'Diodas šviečia tik viena kryptimi.', 'Sujungus abi kojeles kartu, LED nešvies.'), e: 'Srovė teka nuo anodo (+) į katodą (−).' },
+      { t: 'mc', q: 'Mygtukas prijungtas prie 2 kontakto su INPUT_PULLUP. Ką grąžina digitalRead(2), kai mygtukas paspaustas?', a: ['HIGH', 'LOW', '1023', 'Nieko negrąžina'], c: 1,
+        w: W('HIGH grąžinama, kai mygtukas nepaspaustas.', null, '1023 grąžina analogRead, o ne digitalRead.', 'digitalRead visada grąžina HIGH arba LOW.'), e: 'Paspaustas mygtukas sujungia kontaktą su GND, todėl gaunama LOW.' },
+      { t: 'in', q: 'Arduino Uno analogRead(A0) grąžino 512. Kokią reikšmę grąžins map(512, 0, 1023, 0, 255)? (sveikoji dalis)', ans: ['127'], e: '512 · 255 : 1023 ≈ 127,6, o map atmeta trupmeninę dalį – 127.' },
+      { t: 'mc', q: 'Kuo ESP32 labiausiai skiriasi nuo Arduino Uno?', a: ['ESP32 neturi kontaktų', 'ESP32 turi Wi-Fi ir Bluetooth bei veikia 3,3 V įtampa', 'ESP32 programuojamas tik blokais', 'ESP32 negali skaityti jutiklių'], c: 1,
+        w: W('ESP32 turi daug kontaktų (GPIO).', null, 'ESP32 programuojamas Arduino C++ arba MicroPython kalba.', 'ESP32 skaito ir skaitmeninius, ir analoginius jutiklius.'), e: 'Dėl Wi-Fi ESP32 dažnai naudojamas daiktų interneto projektams.' },
+      { t: 'mc', q: 'Kokio tinklo pavadinimą naudoja ESP32 Wokwi simuliatoriuje, kad prisijungtų prie interneto?', a: ['Wokwi-GUEST', 'Mokykla-WiFi', 'Arduino-NET', 'Tinkercad'], c: 0,
+        w: W(null, 'Tokio tinklo simuliatoriuje nėra.', 'Tokio tinklo simuliatoriuje nėra.', 'Tinkercad yra kita programa, o ne tinklas.'), e: 'WiFi.begin("Wokwi-GUEST", "", 6); – slaptažodžio nereikia.' },
+      { t: 'match', q: 'Priskirk komandą jos paskirčiai.', pairs: [['pinMode', 'nustatyti kontakto režimą'], ['analogRead', 'nuskaityti jutiklio reikšmę'], ['analogWrite', 'keisti ryškumą (PWM)'], ['Serial.println', 'išvesti reikšmę į monitorių']], e: 'Šių keturių komandų užtenka daugumai mokyklinių projektų.' },
+      { t: 'in', q: 'Ultragarsinio jutiklio aidas grįžo po 580 µs. Koks atstumas iki kliūties centimetrais? (atstumas = laikas · 0,0343 : 2, suapvalink iki sveikojo)', ans: ['10', '10 cm'], e: '580 · 0,0343 : 2 ≈ 9,9 ≈ 10 cm.' },
+      { t: 'mc', q: 'Kodėl atstumo formulėje laikas dalijamas iš 2?', a: ['Nes jutiklis turi dvi akis', 'Nes garsas nukeliauja iki kliūties ir atgal', 'Nes taip greičiau skaičiuojama', 'Nes garso greitis yra 2 m/s'], c: 1,
+        w: W('Dvi „akys“ yra siųstuvas ir imtuvas, bet ne dėl to dalijama iš 2.', null, 'Dalijama dėl fizikos, o ne dėl greičio.', 'Garso greitis ore apie 343 m/s.'), e: 'Išmatuotas laikas apima kelią pirmyn ir atgal.' },
+      { t: 'mc', q: 'Kurie Arduino Uno kontaktai tinka LED ryškumui keisti komanda analogWrite?', a: ['Visi analoginiai A0–A5', 'Kontaktai, pažymėti ~ (3, 5, 6, 9, 10, 11)', 'Tik 13 kontaktas', 'GND ir 5V'], c: 1,
+        w: W('A0–A5 skirti analoginei įvesčiai, o ne PWM išvesčiai.', null, '13 kontaktas nepalaiko PWM.', 'GND ir 5V yra maitinimo kontaktai.'), e: 'Ženklas ~ reiškia PWM palaikymą.' },
+      { t: 'in', q: 'Kiek kartų per minutę sumirksės LED, jei loop() yra: įjungti, delay(250), išjungti, delay(250)?', ans: ['120'], e: 'Vienas mirktelėjimas trunka 500 ms, o per 60 000 ms jų telpa 120.' },
+      { t: 'mc', q: 'Kodėl ilgose programose vietoje delay() dažnai naudojama millis()?', a: ['millis() išjungia plokštę', 'Su delay() programa sustoja ir tuo metu nereaguoja, pvz., į mygtuką', 'millis() padidina įtampą', 'delay() neveikia ESP32'], c: 1,
+        w: W('millis() tik grąžina praėjusį laiką.', null, 'millis() su įtampa nesusijusi.', 'delay() veikia ir ESP32.'), e: 'Tikrinant millis(), programa gali tuo pat metu daryti ir kitus darbus.' },
+      { t: 'multi', q: 'Kurie du veiksmai yra pavojingi dirbant su tikromis detalėmis?', a: ['Jungti LED be rezistoriaus', 'Prieš keičiant grandinę atjungti maitinimą', 'Į ESP32 kontaktą jungti 5 V signalą', 'Išbandyti grandinę simuliatoriuje'], c: [0, 2],
+        w: W(null, 'Tai saugus ir teisingas įprotis.', null, 'Simuliatorius yra saugus būdas išbandyti grandinę.'), e: 'Per didelė srovė ar įtampa sugadina detales.' },
+      { t: 'ord', q: 'Surikiuok žingsnius, kaip Wokwi aplinkoje sukurti ir išbandyti ESP32 projektą.', items: ['Sukurti naują ESP32 projektą', 'Pridėti detales ir jas sujungti', 'Parašyti programą sketch.ino faile', 'Paleisti simuliaciją ▶ ir stebėti nuoseklųjį monitorių'], e: 'Pirmiausia grandinė, tada programa ir bandymas.' }
+    ]
+  });
+
+  // ---------------------------------------------------------------- praktinės užduotys
+  const T = (id, mod, lvl, tool, title, goal, req, hints, extra, th) => { BTASKS.push({ id, mod, blk: 1, lvl, tool, title, goal, req, hints, extra }); if (th && typeof TTH !== 'undefined') TTH[id] = th; };
+
+  // 3D modeliavimas
+  T('T3D-01', 'g8t', 1, 'Tinkercad', 'Vardo pakabukas', 'Sukurk raktų pakabuką su savo vardu ir skyle žiedui.',
+    ['Pagrindas – 50 × 20 × 3 mm dėžė su suapvalintais kampais (Box, Radius 3).', 'Vardas iškilęs 2 mm virš pagrindo (Text figūra, aukštis 2 mm, padėta ant pagrindo).', 'Viename gale yra Ø5 mm skylė kiaurai visą pagrindą.', 'Visos dalys sugrupuotos į vieną objektą.'],
+    ['Tekstą pakelk juodu kūgeliu iki 3 mm, kad jis būtų ant pagrindo.', 'Skylei naudok cilindrą, paverstą kiauryme (Hole), ir sugrupuok jį su pagrindu.'], 'Padaryk vardą įspaustą (kiaurymę) vietoje iškilaus.', ['Figūrų dydis, padėtis ir posūkis', 'Kietosios figūros ir kiaurymės']);
+  T('T3D-02', 'g8t', 1, 'Tinkercad', 'Pieštukų dėklas', 'Sumodeliuok apvalų pieštukų dėklą su tuščiaviduriu vidumi.',
+    ['Išorinis cilindras Ø70 mm ir 90 mm aukščio.', 'Sienelės storis 2 mm, dugno storis 3 mm.', 'Vidinis cilindras-kiaurymė sulygiuotas centre (Align).', 'Sugrupavus dėklas tuščias viduje.'],
+    ['Vidinis cilindras: Ø66 mm, pakeltas 3 mm.', 'Pažymėk abu cilindrus ir spausk L – sulygiuok pagal abiejų ašių centrus.'], 'Pridėk antrą, žemesnį skyrių trintukams.', ['Kietosios figūros ir kiaurymės', 'Grupavimas, lygiavimas, dauginimas ir veidrodis']);
+  T('T3D-03', 'g8t', 2, 'Tinkercad', 'Žaidimo kauliukas', 'Sukurk šešiasienį žaidimo kauliuką su įdubusiais taškais.',
+    ['Kubas 20 × 20 × 20 mm su šiek tiek suapvalintais kampais.', 'Kiekvienoje sienoje įdubę taškai nuo 1 iki 6 (sferos-kiaurymės Ø4 mm).', 'Priešingų sienų taškų suma lygi 7.', 'Visi taškai išpjauti sugrupavus.'],
+    ['Sienos šonuose dėk darbo plokštumą (W) – taškus bus lengva padėti ant šono.', 'Vieną tašką padaryk, o kitus kurk su Ctrl + D.'], 'Padaryk kauliuką su skaičiais vietoje taškų.', ['Grupavimas, lygiavimas, dauginimas ir veidrodis']);
+  T('T3D-04', 'g8t', 2, 'Tinkercad', 'Namas su langais', 'Sumodeliuok namelį su stogu, durimis ir vienodai išdėstytais langais.',
+    ['Namo pagrindas – dėžė, ant jos be tarpo uždėtas stogas (Roof).', 'Durys ir bent 4 langai išpjauti kiaurymėmis.', 'Langai vienodo dydžio ir išdėstyti vienodais atstumais (Ctrl + D su kartojimu).', 'Namas pažiūrėtas iš visų pusių – niekas nekabo ore.'],
+    ['Stogą pakelk tiksliai iki namo aukščio.', 'Padaryk vieną langą, spausk Ctrl + D, pastumk ir spausk Ctrl + D dar kelis kartus.'], 'Pridėk kaminą ir tvorą, sukurtą veidrodžiu (M).', ['Grupavimas, lygiavimas, dauginimas ir veidrodis', 'Kaip planuoti modelį']);
+  T('T3D-05', 'g8t', 2, 'Tinkercad', 'Telefono stovas', 'Sukurk stovą, ant kurio telefonas stovėtų pasviręs.',
+    ['Pagrindas bent 70 × 80 mm, kad stovas neapvirstų.', 'Atrama pasvirusi apie 60–70° kampu.', 'Priekyje yra bortelis, neleidžiantis telefonui nuslysti.', 'Plokščia didžiausia pusė yra apačioje, todėl stovą galima spausdinti be atramų.'],
+    ['Pasviręs plokštes sukk lenktomis rodyklėmis, laikydamas Shift.', 'Išmatuok savo telefono storį ir bortelio tarpą padaryk 2 mm platesnį.'], 'Padaryk skylę įkrovimo laidui.', ['Figūrų dydis, padėtis ir posūkis', '3D spausdinimas']);
+  T('T3D-06', 'g8t', 3, 'Tinkercad', 'Dėžutė su dangteliu', 'Sumodeliuok dvi atskiras detales – dėžutę ir dangtelį, kurie susikiša.',
+    ['Dėžutė 60 × 40 × 30 mm, sienelės 2 mm.', 'Dangtelis turi 3 mm gylio iškyšą, kuri įlenda į dėžutę.', 'Iškyša kiekviena kryptimi 0,3 mm mažesnė už dėžutės vidų (tolerancija).', 'Dvi detalės padėtos šalia viena kitos ant plokštumos, paruoštos spausdinti.'],
+    ['Dėžutės vidus 56 × 36 mm, todėl iškyša – 55,4 × 35,4 mm.', 'Dangtelį spausdink apverstą, iškyša į viršų.'], 'Pridėk vyrį arba užraktą.', ['Tikslūs matmenys ir sujungiamos detalės']);
+  T('T3D-07', 'g8t', 3, 'Tinkercad', 'Modelis spausdinimui', 'Paruošk vieną savo modelį 3D spausdinimui ir eksportuok jį STL formatu.',
+    ['Modelyje nėra kabančių dalių ir iškyšų, statesnių nei apie 45°, arba jos pažymėtos kaip reikalaujančios atramų.', 'Sienelės ne plonesnės nei 1,5 mm, tekstas ne žemesnis nei 5 mm.', 'Modelis guli plokščiausia puse ant plokštumos.', 'Eksportuotas STL failas (Export → .STL).'],
+    ['Pažiūrėk į modelį iš šono vaizdo kubu – taip lengviau pastebėti iškyšas.', 'Jei mokykloje yra spausdintuvas, atidaryk STL pjaustymo programa ir pažiūrėk spausdinimo laiką.'], 'Palygink, kiek laiko užtruktų spausdinti su 10 % ir su 30 % užpildu.', ['3D spausdinimas']);
+
+  // Mikrovaldikliai
+  T('M-01', 'g9m', 1, 'Tinkercad Circuits', 'Mirksintis šviesos diodas', 'Sujunk LED su Arduino Uno ir priversk jį mirksėti.',
+    ['LED anodas per 220 Ω rezistorių prijungtas prie 8 kontakto, katodas – prie GND.', 'LED pusę sekundės šviečia, pusę sekundės nešviečia.', 'Programa parašyta tekstu (Code → Text), naudojant pinMode, digitalWrite ir delay.', 'Nuosekliajame monitoriuje kiekvieną kartą išvedama „Įjungta“.'],
+    ['Pirma eilutė setup(): pinMode(8, OUTPUT);', 'Ilgesnė LED kojelė – anodas (+).'], 'Padaryk SOS signalą: 3 trumpi, 3 ilgi, 3 trumpi mirksniai.', ['Elektros grandinės pagrindai', 'Pagrindinės komandos']);
+  T('M-02', 'g9m', 1, 'Tinkercad Circuits', 'Šviesoforas', 'Sukurk šviesoforą iš raudono, geltono ir žalio šviesos diodų.',
+    ['Trys LED, kiekvienas su savo 220 Ω rezistoriumi ir prijungtas prie skirtingo kontakto.', 'Seka: žalia 5 s → geltona 2 s → raudona 5 s → raudona ir geltona 1 s → vėl žalia.', 'Kontaktų numeriai aprašyti konstantomis (const int RAUDONA = …).', 'Visi GND sujungti į bendrą maketinės plokštės juostą.'],
+    ['Visus LED katodus junk prie maketinės plokštės „−“ juostos, o ją – prie GND.', 'Kiekviename žingsnyje įjunk reikiamas spalvas ir išjunk kitas.'], 'Pridėk mygtuką pėstiesiems, kuris paspaustas paspartina raudoną šviesą.', ['Elektros grandinės pagrindai', 'Pagrindinės komandos']);
+  T('M-03', 'g9m', 2, 'Tinkercad Circuits', 'Mygtukas-jungiklis', 'Vienas mygtuko paspaudimas įjungia LED, kitas – išjungia.',
+    ['Mygtukas prijungtas tarp 2 kontakto ir GND, kontaktas nustatytas INPUT_PULLUP.', 'Reaguojama tik į paspaudimo momentą (pasikeitimą iš HIGH į LOW).', 'Ilgai laikant mygtuką, LED nemirksi.', 'Nuosekliajame monitoriuje rodomas paspaudimų skaičius.'],
+    ['Saugok ankstesnę būseną kintamajame ankst ir lygink su dabartine.', 'Po paspaudimo palauk 50 ms, kad mygtukas nustotų „tratėti“.'], 'Trečias paspaudimas iš eilės per 1 s įjungia mirksėjimą.', ['Mygtukas ir INPUT_PULLUP']);
+  T('M-04', 'g9m', 2, 'Tinkercad Circuits', 'Šviesos reguliatorius', 'Potenciometru keisk šviesos diodo ryškumą.',
+    ['Potenciometro vidurinė kojelė prijungta prie A0, kraštinės – prie 5V ir GND.', 'LED prijungtas prie PWM kontakto (pvz., 9).', 'Ryškumas apskaičiuojamas map(analogRead(A0), 0, 1023, 0, 255).', 'Monitoriuje matyti potenciometro reikšmė ir ryškumas.'],
+    ['analogWrite veikia tik kontaktuose su ~.', 'Reikšmes išvesk vienoje eilutėje: Serial.print(x); Serial.print(" → "); Serial.println(r);'], 'Kai potenciometras beveik užsuktas (< 50), LED visai išsijungia.', ['Analoginiai jutikliai ir PWM']);
+  T('M-05', 'g9m', 2, 'Tinkercad Circuits', 'Naktinė lemputė', 'LED automatiškai įsijungia, kai sutemsta.',
+    ['Fotorezistorius su 10 kΩ rezistoriumi sujungtas į įtampos daliklį, vidurinis taškas – prie A0.', 'Kai šviesos reikšmė mažesnė už ribą, LED dega, kitaip – ne.', 'Riba parinkta stebint reikšmes nuosekliajame monitoriuje.', 'Simuliacijos metu keičiant šviesą (slankikliu) LED įsijungia ir išsijungia.'],
+    ['Pirmiausia tik išvesk analogRead(A0) ir pažiūrėk, kokios reikšmės būna tamsoje ir šviesoje.', 'Kad lemputė nemirgėtų ties riba, naudok dvi ribas: įjungti, kai < 300, išjungti, kai > 400.'], 'Ryškumas tolygiai didėja temstant.', ['Analoginiai jutikliai ir PWM']);
+  T('M-06', 'g9m', 3, 'Tinkercad Circuits', 'Parkavimo jutiklis', 'Ultragarsinis jutiklis matuoja atstumą, o garsiakalbis pypsi tuo dažniau, kuo kliūtis arčiau.',
+    ['Prijungtas ultragarsinis atstumo jutiklis ir garsiakalbis (Piezo).', 'Atstumas centimetrais apskaičiuojamas ir išvedamas į monitorių.', 'Kai kliūtis toliau nei 100 cm – tylu; arčiau – pauzė tarp pyptelėjimų mažėja.', 'Kai kliūtis arčiau nei 10 cm, garsas skamba nepertraukiamai.'],
+    ['Atstumas cm = pulseIn(ECHO, HIGH) * 0.0343 / 2.', 'Pauzę gali skaičiuoti map(atstumas, 10, 100, 50, 600).'], 'Pridėk tris LED, rodančius atstumą: žalias, geltonas, raudonas.', ['Kiti dažni jutikliai ir įrenginiai']);
+  T('M-07', 'g9m', 1, 'Wokwi', 'ESP32: pirmasis projektas', 'Sukurk ESP32 projektą Wokwi aplinkoje: LED mirksi, o monitoriuje matyti skaitiklis.',
+    ['Projektas sukurtas adresu wokwi.com/projects/new/esp32.', 'LED per 220 Ω rezistorių prijungtas prie GPIO 2 ir GND.', 'Monitorius paleistas greičiu 115200, kas sekundę išvedamas didėjantis skaičius.', 'Projektas išsaugotas, gauta nuoroda.'],
+    ['Detales pridėk mėlynu mygtuku „+“ virš grandinės.', 'Laidą nutiesk spustelėdamas vieną kontaktą, paskui kitą.'], 'Mirksėjimo greitį keisk taip, kad kas 10 sekundžių jis padvigubėtų.', ['ESP32 ir Wi-Fi Wokwi aplinkoje', 'Arduino Uno ir ESP32']);
+  T('M-08', 'g9m', 2, 'Wokwi', 'ESP32: termometras su signalu', 'DHT22 jutiklis matuoja temperatūrą ir drėgmę, o per karšta įsijungia raudonas LED.',
+    ['DHT22 duomenų kontaktas prijungtas prie ESP32 (pvz., GPIO 15), maitinimas – 3V3 ir GND.', 'Įdiegta biblioteka „DHT sensor library“ (Library Manager).', 'Kas 2 s monitoriuje išvedama temperatūra ir drėgmė.', 'Kai temperatūra > 26 °C, dega raudonas LED, kai < 18 °C – mėlynas.'],
+    ['Simuliacijos metu spustelėk DHT22 jutiklį – atsiras slankikliai temperatūrai keisti.', 'Bibliotekos pradžia: #include "DHT.h" ir DHT dht(15, DHT22); setup() – dht.begin();'], 'Rodyk temperatūrą LCD ekranėlyje.', ['Kiti dažni jutikliai ir įrenginiai']);
+  T('M-09', 'g9m', 2, 'Wokwi', 'ESP32: užkarda su servovarikliu', 'Paspaudus mygtuką, užkarda (servovariklis) pakyla 3 sekundėms ir vėl nusileidžia.',
+    ['Servovariklis prijungtas prie GPIO 18, maitinimas ir GND.', 'Naudojama biblioteka ESP32Servo.', 'Paspaudus mygtuką (INPUT_PULLUP), servovariklis pasisuka nuo 0° iki 90°, po 3 s grįžta.', 'Kol užkarda pakelta, mirksi geltonas LED.'],
+    ['#include <ESP32Servo.h>, Servo s; setup() – s.attach(18);', 'Kad LED mirksėtų laukiant, naudok ciklą: 6 kartus po 250 ms įjungti ir išjungti.'], 'Užkarda pakyla tik tada, kai mygtukas paspaudžiamas du kartus (slaptas kodas).', ['Kiti dažni jutikliai ir įrenginiai', 'Mygtukas ir INPUT_PULLUP']);
+  T('M-10', 'g9m', 3, 'Wokwi', 'ESP32: prisijungimas prie Wi-Fi', 'ESP32 prisijungia prie simuliuoto tinklo ir parodo, kaip sekasi.',
+    ['Programa jungiasi prie tinklo Wokwi-GUEST (WiFi.begin("Wokwi-GUEST", "", 6)).', 'Kol jungiamasi, mirksi LED ir išvedami taškai.', 'Prisijungus LED dega nuolat, išvedamas IP adresas ir signalo stiprumas (WiFi.RSSI()).', 'Jei per 15 s neprisijungta, išvedamas pranešimas apie klaidą.'],
+    ['Laiką matuok millis(): unsigned long pradzia = millis();', 'Ryšio būseną tikrink WiFi.status() == WL_CONNECTED.'], 'Kas 10 s tikrink ryšį ir, jei jis nutrūko, junkis iš naujo.', ['ESP32 ir Wi-Fi Wokwi aplinkoje']);
+
 })();
 
 // ===== Papildomos temos: Bezjė kreivės, belaidžio ryšio technologijos, Cezario šifras =====
@@ -16307,6 +16621,168 @@ int Rasti(int x) {
   });
 })();
 
+// ===== Teorijos papildymai, kurių reikia užduotims išspręsti, ir užduočių nuorodos į teoriją =====
+thAdd('g9b', `
+<h3>Laiko užrašymas ir priekiniai nuliai</h3>
+<p>Laikas dažnai pateikiamas sekundėmis, o išvesti jį reikia valandomis, minutėmis ir sekundėmis. Tam naudojama sveikųjų dalyba ir liekana:</p>
+<pre><code>int s;                 // pvz., 3725
+cin &gt;&gt; s;
+int h = s / 3600;          // 1 valanda
+int m = s % 3600 / 60;     // 2 minutės
+int sek = s % 60;          // 5 sekundės</code></pre>
+<p>Formate <code>h:mm:ss</code> minutės ir sekundės visada rašomos dviem skaitmenimis: 1:02:05, o ne 1:2:5. Trūkstamą nulį galima pridėti dviem būdais:</p>
+<pre><code>// 1 būdas – sąlyga
+cout &lt;&lt; h &lt;&lt; ":";
+if (m &lt; 10) cout &lt;&lt; "0";
+cout &lt;&lt; m &lt;&lt; ":";
+if (sek &lt; 10) cout &lt;&lt; "0";
+cout &lt;&lt; sek &lt;&lt; endl;
+
+// 2 būdas – setw ir setfill (reikia #include &lt;iomanip&gt;)
+cout &lt;&lt; h &lt;&lt; ":" &lt;&lt; setfill('0') &lt;&lt; setw(2) &lt;&lt; m
+     &lt;&lt; ":" &lt;&lt; setw(2) &lt;&lt; sek &lt;&lt; endl;</code></pre>
+<p><b>Laiko skirtumas:</b> abu laikus paversk minutėmis (<code>h * 60 + m</code>) ir atimk. Jei skirtumas neigiamas, vadinasi, atvykta kitą parą – pridėk 24 · 60 = 1440 minučių.</p>
+
+<h3>Grąža monetomis</h3>
+<p>Kai reikia atiduoti sumą kuo mažesniu monetų skaičiumi (eurų monetoms), imama kuo daugiau didžiausių monetų, tada likusiai sumai – mažesnių:</p>
+<pre><code>int suma;                      // centais, pvz., 385
+cin &gt;&gt; suma;
+int kiek = suma / 200;         // 1 moneta po 2 €
+suma = suma % 200;             // liko 185
+// tas pats kartojama su 100, 50, 20, 10, 5, 2 ir 1</code></pre>
+<p>Monetų vertes patogu laikyti masyve ir pereiti jį ciklu; spausdinti tik tas monetas, kurių kiekis didesnis už 0.</p>
+
+<h3>Procentai ir mažiausia kaina</h3>
+<ul>
+<li>Padidinti 20 %: <code>kaina = kaina * 1.2;</code> Sumažinti 15 %: <code>kaina = kaina * 0.85;</code></li>
+<li>Mažiausia mokama suma tikrinama po visų skaičiavimų: <code>if (kaina &lt; 5) kaina = 5;</code></li>
+<li>Pinigai skaičiuojami tipu <code>double</code>, o išvedami <code>fixed &lt;&lt; setprecision(2)</code>.</li>
+</ul>`);
+
+thAdd('g10a', `
+<h3>Skaičiaus skaitmenys: suma ir atvirkščias skaičius</h3>
+<p>Paskutinis skaičiaus skaitmuo – <code>x % 10</code>, o <code>x / 10</code> jį „nukerta“. Kartojant tai, kol skaičius tampa 0, pereinami visi skaitmenys:</p>
+<pre><code>int SkaitmenuSuma(int x) {
+    int s = 0;
+    while (x &gt; 0) {
+        s += x % 10;
+        x /= 10;
+    }
+    return s;
+}
+
+int Atvirkscias(int x) {
+    int a = 0;
+    while (x &gt; 0) {
+        a = a * 10 + x % 10;   // paskutinis skaitmuo tampa pirmuoju
+        x /= 10;
+    }
+    return a;                  // 1230 → 321
+}</code></pre>
+<p>Skaičius yra <b>palindromas</b>, jei <code>Atvirkscias(x) == x</code>, pvz., 1221.</p>
+
+<h3>Euklido algoritmas (DBD)</h3>
+<p>Didžiausias bendras daliklis randamas taip: kol antrasis skaičius nelygus 0, poras (a, b) keičiame į (b, a % b).</p>
+<pre><code>int Dbd(int a, int b) {
+    while (b != 0) {
+        int t = a % b;
+        a = b;
+        b = t;
+    }
+    return a;                  // Dbd(12, 18) = 6
+}</code></pre>
+<p>Trupmena suprastinama abu skaičius padalijus iš DBD: 12/18 → 2/3.</p>
+
+<h3>Ar skaičius pirminis</h3>
+<p>Pirminis skaičius dalijasi tik iš 1 ir iš savęs (2, 3, 5, 7, 11…). Skaičiai 0 ir 1 nėra pirminiai. Daliklių užtenka ieškoti iki √x:</p>
+<pre><code>bool Pirminis(int x) {
+    if (x &lt; 2) return false;
+    for (int d = 2; d * d &lt;= x; d++) {
+        if (x % d == 0) return false;
+    }
+    return true;
+}</code></pre>`);
+
+thAdd('g10f', `
+<h3>Poslinkis ciklu per k pozicijų</h3>
+<p>Paslinkus masyvą per <i>k</i> pozicijų į dešinę, paskutiniai elementai pereina į pradžią: {1, 2, 3, 4, 5}, k = 2 → {4, 5, 1, 2, 3}.</p>
+<ul>
+<li>Paslinkus per <i>n</i> pozicijų, masyvas grįžta į pradinę padėtį, todėl pirmiausia <code>k = k % n;</code></li>
+<li>Elementas iš vietos <i>i</i> atsiduria vietoje <code>(i + k) % n</code>, todėl patogu pildyti naują masyvą:</li>
+</ul>
+<pre><code>k = k % n;
+int b[100];
+for (int i = 0; i &lt; n; i++) {
+    b[(i + k) % n] = a[i];
+}</code></pre>`);
+
+thAdd('ol78', `
+<h3>Kvadratų skaičiavimas lentoje</h3>
+<p>Stačiakampyje n × m kvadratų, kurių kraštinė <i>k</i>, telpa (n − k + 1) · (m − k + 1). Visų dydžių kvadratų skaičius – šių sandaugų suma, kai k = 1, 2, …, min(n, m). Pavyzdžiui, 2 × 3 stačiakampyje: 2 · 3 + 1 · 2 = 8 kvadratai.</p>`);
+
+thAdd('ol1112', `
+<h3>Dinaminis programavimas: monetų grąža</h3>
+<p>Kai monetų nominalai neįprasti (pvz., 1, 3 ir 4), godusis būdas klysta: sumai 6 jis paims 4 + 1 + 1 (3 monetos), nors užtenka 3 + 3 (2 monetos). Teisingai skaičiuojama masyvu <code>d[s]</code> – mažiausias monetų skaičius sumai <i>s</i>:</p>
+<pre><code>const int INF = 1e9;
+vector&lt;int&gt; d(S + 1, INF);
+d[0] = 0;
+for (int s = 1; s &lt;= S; s++) {
+    for (int c : nominalai) {
+        if (c &lt;= s &amp;&amp; d[s - c] + 1 &lt; d[s]) d[s] = d[s - c] + 1;
+    }
+}
+// atsakymas: d[S] == INF ? -1 : d[S]</code></pre>`);
+
+Object.assign(TTH, {
+  P1: ['Užduoties šablonas: vardas, k ir k skaičių', 'Failų skaitymas ir rašymas', 'Rezultatų formatavimas'],
+  P2: ['CSV failai', 'Kai eilučių skaičius nežinomas', 'Išspręstas pavyzdys: CSV failo apdorojimas'],
+  P9: ['Užduoties šablonas: teksto statistika', 'Eilutės dalijimas pagal tarpus'],
+  P10: ['CSV failai', 'Užduoties šablonas: CSV su tarpais laukuose'],
+  P32: ['Užduoties šablonas: teksto statistika', 'Eilutės dalijimas pagal tarpus'],
+  P3: ['Struktūra', 'Struktūrų masyvas ir masyvas struktūroje', 'Išspręstas pavyzdys: grupavimas su struktūromis'],
+  P4: ['Struktūrų masyvas ir masyvas struktūroje', 'Funkcijos'],
+  P11: ['Užduoties šablonas: paieška pagal kodą', 'Perdavimas reikšme ir nuoroda'],
+  P12: ['Struktūrų masyvas ir masyvas struktūroje', 'Užduoties šablonas: struktūros ir funkcijos'],
+  P33: ['Funkcijos', 'Rikiavimas pagal kelis kriterijus', 'Užduoties šablonas: struktūros ir funkcijos'],
+  P5: ['Rikiavimas pagal kelis kriterijus', 'Suma, vidurkis, min ir max', 'Užduoties šablonas: geriausiųjų lentelė'],
+  P6: ['Užduoties šablonas: skirtingos reikšmės ir dažniausia'],
+  P13: ['Užduoties šablonas: laikas hh:mm:ss', 'Rikiavimas pagal kelis kriterijus'],
+  P14: ['Įterpimas ir šalinimas vektoriuje'],
+  P34: ['Užduoties šablonas: geriausiųjų lentelė', 'Įterpimas ir šalinimas vektoriuje'],
+  P7: ['Pilnas sprendimas: VBE tipo CSV užduotis', 'Egzamino programos šablonas'],
+  P8: ['Egzamino programos šablonas', 'Patikrinimo sąrašas (pagal NŠA pastebėtas klaidas)'],
+  P15: ['Pilnas sprendimas: VBE tipo CSV užduotis', 'Egzamino programos šablonas'],
+  P16: ['Egzamino programos šablonas', 'Patikrinimo sąrašas (pagal NŠA pastebėtas klaidas)'],
+  P17: ['Egzamino programos šablonas', 'Kaip ieškoti klaidų'],
+  P18: ['Pilnas sprendimas: VBE tipo CSV užduotis', 'Egzamino programos šablonas'],
+  P19: ['Egzamino programos šablonas', 'Patikrinimo sąrašas (pagal NŠA pastebėtas klaidas)'],
+  P20: ['Pilnas sprendimas: VBE tipo CSV užduotis', 'Egzamino programos šablonas'],
+  P21: ['2026 m. gairių programavimo užduoties pavyzdys', 'Ko reikalauja gairės', 'Darbo planas (180 min. egzaminui)'],
+  P22: ['2026 m. gairių programavimo užduoties pavyzdys', 'Egzamino programos šablonas'],
+  P23: ['2026 m. gairių programavimo užduoties pavyzdys', 'Egzamino programos šablonas'],
+  P24: ['Duomenys iš failo', 'Sąlygų grandinė: if – else if – else'],
+  P25: ['Loginiai operatoriai', 'Sąlygų grandinė: if – else if – else'],
+  P26: ['Laiko užrašymas ir priekiniai nuliai', 'Sveikųjų dalyba ir liekana', 'Duomenys iš failo'],
+  P35: ['Sąlyga', 'Aritmetika ir įvestis'],
+  P36: ['Grąža monetomis', 'Sveikųjų dalyba ir liekana'],
+  P37: ['Procentai ir mažiausia kaina', 'Sąlyga'],
+  P44: ['Laiko užrašymas ir priekiniai nuliai', 'Sveikųjų dalyba ir liekana'],
+  P38: ['Ciklas cikle', 'Kaupimas cikle'],
+  P43: ['Ciklas while', 'Kaupimas cikle'],
+  P27: ['Kaupimas cikle: suma, kiekis, maksimumas', 'Failai'],
+  P28: ['Skaičiaus skaitmenys: suma ir atvirkščias skaičius', 'Funkcijos: kodėl ir kaip'],
+  P29: ['Euklido algoritmas (DBD)', 'Funkcijos: kodėl ir kaip'],
+  P39: ['Ar skaičius pirminis', 'Funkcijos: kodėl ir kaip'],
+  P40: ['Skaičiaus skaitmenys: suma ir atvirkščias skaičius', 'Funkcijos: kodėl ir kaip'],
+  P30: ['Išrinkimo rikiavimas žingsnis po žingsnio', 'Burbulo rikiavimas'],
+  P31: ['Dvejetainė paieška žingsnis po žingsnio', 'Dvejetainė paieška'],
+  P41: ['Paieška, apvertimas, poslinkis', 'Poslinkis ciklu per k pozicijų'],
+  P42: ['Dažnių masyvas'],
+  O1: ['Pirmieji olimpiadiniai algoritmai'], O2: ['Pirmieji olimpiadiniai algoritmai'], O3: ['Pirmieji olimpiadiniai algoritmai'], O4: ['Pirmieji olimpiadiniai algoritmai'], O5: ['Kvadratų skaičiavimas lentoje'],
+  O6: ['Prefiksų sumos'], O7: ['Eratosteno rėtis'], O8: ['Dinaminis programavimas: kuprinė'], O9: ['Paieška į plotį (BFS)'], O10: ['Dvi rodyklės'], O11: ['Rikiavimas kaip pirmas žingsnis'],
+  O12: ['Ilgiausia didėjanti posekė'], O13: ['Dijkstros algoritmas'], O14: ['Dinaminis programavimas: monetų grąža'], O15: ['Dinaminis programavimas su eilutėmis'], O16: ['Dvejetainė paieška atsakymo'], O17: ['Grafo komponentės']
+});
+
 // Papildomi klausimai mažiausiems klausimų bankams (kad 20 bandomųjų egzaminų variantų kartotųsi kuo rečiau)
 addQ('i5', [
   { t: 'mc', q: 'Klasė rengia bendrą pristatymą debesyje. Kuri prieigos teisė tinka mokytojai, kuri turi tik palikti pastabas, bet nekeisti teksto?', a: ['Komentuotojas', 'Redaguotojas', 'Savininkas', 'Jokia – reikia atsiųsti failą el. paštu'], c: 0, e: 'Komentuotojas mato dokumentą ir gali rašyti komentarus, bet negali keisti turinio.' },
@@ -16861,7 +17337,7 @@ cout &lt;&lt; <span class="s">"Suma: "</span> &lt;&lt; suma;<span class="wcur"><
       <span class="chip c1">1011₂ = 11</span><span class="chip c2">✓ Teisingai!</span>
     </div>
   </section>
-  ${mp || stud || teach ? '' : `<div class="stats">${[[nQ, plur(nQ, 'klausimas', 'klausimai', 'klausimų'), '❓'], [TASKS.length + BTASKS.length, 'programavimo užduočių', '💻'], [EXN * 2, 'bandomieji egzaminai', '⏱'], [MODS.length, 'temų su teorija', '📚']].map(([n, t, ic]) => `<div class="stat"><span class="si">${ic}</span><b data-count="${n}">${n}</b><span>${t}</span></div>`).join('')}</div>`}
+  ${mp || stud || teach ? '' : `<div class="stats">${[[nQ, plur(nQ, 'klausimas', 'klausimai', 'klausimų'), '❓'], [TASKS.length + BTASKS.length + (typeof ETASKS !== 'undefined' ? ETASKS.length : 0), 'praktinių užduočių', '💻'], [EXN * 2, 'bandomieji egzaminai', '⏱'], [MODS.length, 'temų su teorija', '📚']].map(([n, t, ic]) => `<div class="stat"><span class="si">${ic}</span><b data-count="${n}">${n}</b><span>${t}</span></div>`).join('')}</div>`}
   ${!mp && !teach ? `<section class="st pickbox" id="pickbox"><h2>Kurioje klasėje mokaisi?</h2><p class="muted">Tada pirmiausia matysi savo klasės temas ir pažangą. Pasirinkimą bet kada galėsi pakeisti.</p>${pickerHTML(null)}</section>` : ''}
   ${!teach && typeof sGuideHTML === 'function' ? sGuideHTML() : ''}
   <h2>Ką daryti toliau</h2>
@@ -18797,6 +19273,12 @@ const PM = {
   ii6: { area: 'B', goals: ['išsprendžia visą 30 taškų užduotį per 90–120 min.', 'struktūruoja programą funkcijomis pagal vertinimo instrukciją', 'testuoja programą su kraštiniais atvejais'], mistakes: ['Rašo visą programą main funkcijoje.', 'Neišbando su pateiktu pavyzdžiu iki galo.', 'Praranda taškus už formatą ir kodo stilių.'], hook: 'Paskaitykite vertinimo instrukciją: kur lengviausiai „uždirbami“ taškai?', act: 'Bandomasis egzaminas: viena užduotis iš P21–P23 su vertinimu pagal lentelę.' }
 };
 
+// naujos temos: 3D modeliavimas ir mikrovaldikliai
+  
+    PM.g8t = { area: 'D', goals: ['sukuria 3D modelį iš paprastų figūrų ir kiaurymių', 'nurodo tikslius matmenis milimetrais ir lygiuoja figūras', 'paruošia modelį 3D spausdinimui ir eksportuoja STL'], mistakes: ['Pamiršta sugrupuoti kiaurymę su kietąja figūra.', 'Figūros kabo ore arba nesiliečia.', 'Nepalieka tolerancijos sujungiamoms detalėms.'], hook: 'Ar galima per pamoką sukurti daiktą, kurį rytoj laikysi rankose?', act: 'Vardo pakabukas su skyle žiedui ir jo paruošimas spausdinti.' };
+    PM.g9m = { area: 'D', goals: ['surenka paprastą grandinę su LED, rezistoriumi ir mygtuku', 'programuoja Arduino ir ESP32 C++ kalba simuliatoriuje', 'nuskaito jutiklių reikšmes ir pagal jas valdo įrenginius'], mistakes: ['LED jungia be rezistoriaus arba atvirkščiai.', 'Programoje nurodo ne tą kontaktą.', 'Pamiršta, kad su INPUT_PULLUP paspaustas mygtukas yra LOW.'], hook: 'Kaip šviesoforas „žino“, kada perjungti spalvą?', act: 'Šviesoforas Tinkercad Circuits aplinkoje, vėliau – ESP32 termometras Wokwi aplinkoje.' };
+  
+
 // ===== Mokytojui: teminis planas, teorija dėstymui, pamokų planai =====
 const PLAN_PARTS = ['g5', 'g6', 'g7', 'g8', 'g9', 'g10', 1, 2];
 const planOK = () => !(typeof CFG !== 'undefined' && CFG && CFG.supabaseUrl) || (PROF && PROF.role === 'teacher');
@@ -20105,22 +20587,26 @@ async function teacherActions(cur, rows) {
 }
 
 // ===== Blokinio programavimo užduočių skydelis (temos skirtukas „Užduotys“) =====
-const BTOOL = { Scratch: { url: 'https://scratch.mit.edu/projects/editor/', n: 'Scratch' }, MakeCode: { url: 'https://makecode.microbit.org/', n: 'MakeCode (micro:bit)' } };
+const BTOOL = { Scratch: { url: 'https://scratch.mit.edu/projects/editor/', n: 'Scratch', start: 'sukurk naują projektą (Kurti)', save: 'Išsaugok projektą kompiuteryje (Failas → Išsaugoti į kompiuterį).' },
+  MakeCode: { url: 'https://makecode.microbit.org/', n: 'MakeCode (micro:bit)', start: 'sukurk naują projektą (Naujas projektas)', save: 'Išsaugok projektą kompiuteryje (Atsisiųsti).' },
+  Tinkercad: { url: 'https://www.tinkercad.com/', n: 'Tinkercad', start: 'prisijunk (per mokytojo klasės kodą) ir sukurk naują modelį: Create → 3D Design', save: 'Modelis išsaugomas automatiškai. Mokytojui gali įkelti eksportuotą STL failą (Export → .STL) arba ekrano nuotrauką.' },
+  'Tinkercad Circuits': { url: 'https://www.tinkercad.com/', n: 'Tinkercad Circuits', start: 'prisijunk ir sukurk naują grandinę: Create → Circuit; programą rašyk per Code → Text', save: 'Grandinė išsaugoma automatiškai. Mokytojui įkelk ekrano nuotrauką ir programos tekstą (.txt arba .ino).' },
+  Wokwi: { url: 'https://wokwi.com/projects/new/esp32', n: 'Wokwi (ESP32)', start: 'atsidarys naujas ESP32 projektas', save: 'Spausk Save (reikia prisijungti) ir nukopijuok projekto nuorodą arba atsisiųsk projektą ZIP failu.' } };
 const btStars = l => `<span class="btlv noic" title="${['', 'Lengva', 'Vidutinė', 'Sunkesnė'][l]} užduotis" aria-label="${['', 'Lengva', 'Vidutinė', 'Sunkesnė'][l]}">${'★'.repeat(l)}${'☆'.repeat(3 - l)}</span>`;
 function btPanel(m, pn) {
-  const ts = mBT(m), tool = BTOOL[ts[0].tool];
+  const ts = mBT(m).slice().sort((a, b) => a.lvl - b.lvl), tools = [...new Set(ts.map(t => t.tool))].map(k => BTOOL[k] || BTOOL.Scratch), tool = tools[0];
   const draw = () => {
     const done = ts.filter(t => P.tk[t.id]).length;
-    pn.innerHTML = `<div class="btintro"><p>Užduotys atliekamos <b>${tool.n}</b> aplinkoje. Jos išdėstytos nuo lengviausių (★) iki sunkiausių (★★★). Atlikus užduotį, pažymėk ją, o projektą gali įkelti mokytojui.</p>
-      <p class="row"><a class="btn" href="${tool.url}" target="_blank" rel="noopener">Atidaryti ${tool.n} ↗</a><span class="muted">Atlikta ${done} iš ${ts.length}</span></p></div>
+    pn.innerHTML = `<div class="btintro"><p>Užduotys atliekamos ${tools.map(x => `<b>${x.n}</b>`).join(' ir ')} ${tools.length > 1 ? 'aplinkose' : 'aplinkoje'}. Jos išdėstytos nuo lengviausių (★) iki sunkiausių (★★★). Atlikus užduotį, pažymėk ją, o projektą gali įkelti mokytojui.</p>
+      <p class="row">${tools.map(x => `<a class="btn" href="${x.url}" target="_blank" rel="noopener">Atidaryti ${x.n} ↗</a>`).join('')}<span class="muted">Atlikta ${done} iš ${ts.length}</span></p></div>
       ${ts.map((t, i) => `<details class="btk${P.tk[t.id] ? ' done' : ''}" id="bt-${t.id}"${!P.tk[t.id] && i === ts.findIndex(x => !P.tk[x.id]) ? ' open' : ''}>
         <summary><span class="btn0">${i + 1}</span><b>${esc(t.title)}</b>${btStars(t.lvl)}${P.tk[t.id] ? '<span class="btok">✓ Atlikta</span>' : ''}</summary>
         <div class="btb">
           <section class="tpart treq"><h4>Ką sukursi</h4><p>${esc(t.goal)}</p></section>
           <div class="tio2"><section class="tpart tin"><h4>Kaip pradėti</h4><ol>
-            <li>Atidaryk <a href="${tool.url}" target="_blank" rel="noopener">${tool.n}</a> ir sukurk naują projektą${t.tool === 'Scratch' ? ' (Kurti)' : ' (Naujas projektas)'}.</li>
+            <li>Atidaryk <a href="${(BTOOL[t.tool] || tool).url}" target="_blank" rel="noopener">${(BTOOL[t.tool] || tool).n}</a> ir ${(BTOOL[t.tool] || tool).start}.</li>
             ${t.hints.map(h => `<li>${esc(h)}</li>`).join('')}
-            <li>Išsaugok projektą kompiuteryje (${t.tool === 'Scratch' ? 'Failas → Išsaugoti į kompiuterį' : 'Atsisiųsti'}).</li></ol></section>
+            <li>${(BTOOL[t.tool] || tool).save}</li></ol></section>
           <section class="tpart tout"><h4>Kaip turi veikti (pažymėk, kai veikia)</h4><ul class="btreq">${t.req.map((r, j) => `<li><label><input type="checkbox" data-r="${t.id}:${j}"${P.btr?.[t.id + ':' + j] ? ' checked' : ''}> ${esc(r)}</label></li>`).join('')}</ul></section></div>
           ${thLinksHTML(t, m)}
           ${t.extra ? `<p class="btx"><b>Papildomas iššūkis:</b> ${esc(t.extra)}</p>` : ''}
