@@ -1764,6 +1764,12 @@ body.prmode{overflow:hidden}
 :root[data-theme=dark][data-pd="5"] body{background-color:#110e0c;background-image:radial-gradient(1000px 520px at 6% -10%,rgba(245,158,11,.18),transparent 70%),radial-gradient(800px 460px at 104% 0%,rgba(239,68,68,.10),transparent 70%)}
 :root[data-theme=dark][data-pd="5"] .top,:root[data-theme=dark][data-pd="5"] .tdhero{background:linear-gradient(100deg,#2a1608 0%,#5a2d0c 45%,#9a3412 80%,#c2410c 100%)!important}
 :root[data-theme=dark][data-pd="5"] .top .topnav a.on,:root[data-theme=dark][data-pd="5"] .top .topnav .tdd.on>summary,:root[data-theme=dark][data-pd="5"] .tdcls button.on{color:#c2410c!important}
+.pvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:8px 0 16px}.pvgrid.pv2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.pvcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);box-shadow:var(--sh2);text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.pvcard:hover{border-color:var(--line);border-color:color-mix(in srgb,var(--pri) 45%,var(--line));transform:translateY(-2px)}
+.pvcard .pvi{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--prisoft);color:var(--pri);font-size:20px}
+.pvcard b{font-size:15px;line-height:1.3}.pvcard small{color:var(--mut);font-size:12.5px;line-height:1.4}.pvcard em{margin-top:auto;padding-top:4px;font-style:normal;font-weight:700;color:var(--pri);font-size:13.5px}
+.pvban small{opacity:.85}.pvban .btn{margin-left:auto}
 .palh{margin:14px 0 2px;font-size:16px}.palrow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0 16px}
 .palsw{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--bg);box-shadow:none;cursor:pointer;text-align:left;color:var(--ink);font:600 13.5px inherit}
 .palsw:hover{border-color:var(--line);border-color:color-mix(in srgb,var(--pri) 45%,var(--line))}.palsw[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 3px transparent;box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 25%,transparent)}
@@ -20244,16 +20250,19 @@ const PROG_FLAGS = { p: { core: 1, hints: 1, time: 1 }, i: { core: 1, opts3: 1, 
 const PROG_SCALE = { p: [88, 78, 68, 58, 48, 38, 28, 18, 10], i: [80, 70, 60, 50, 40, 30, 20, 12, 5] };
 // mokytojo peržiūra „kaip mokinys“ (tik šioje naršyklės kortelėje)
 const axPreview = () => { try { if (typeof PROF === 'undefined' || PROF?.role !== 'teacher') return null; return JSON.parse(sessionStorage.getItem('vbe-preview') || 'null'); } catch (e) { return null; } };
-function axPreviewStart(prog, flags) { try { sessionStorage.setItem('vbe-preview', JSON.stringify({ prog: prog || '', flags: Object.assign({}, prog ? PROG_FLAGS[prog] : {}, flags || {}) })); } catch (e) { } applyA11y(); axPreviewBanner(); location.hash = 'k11'; }
+function axPreviewStart(prog, flags, sen) { try { sessionStorage.setItem('vbe-preview', JSON.stringify({ prog: prog || '', sen: sen || '', flags: Object.assign({}, prog ? PROG_FLAGS[prog] : {}, flags || {}) })); } catch (e) { } applyA11y(); axPreviewBanner(); const mp = typeof myPart === 'function' ? myPart() : null, mods = typeof MODS !== 'undefined' ? MODS.filter(m => String(m.part) === String(mp || 'g8')) : []; location.hash = mods[1] ? mods[1].id : 'k11'; }
 function axPreviewStop() { try { sessionStorage.removeItem('vbe-preview'); } catch (e) { } applyA11y(); axPreviewBanner(); if (typeof route === 'function') route(); }
 function axPreviewBanner() {
   let b = document.getElementById('pvban'); const pv = axPreview();
   if (!pv) { if (b) b.remove(); return; }
   if (!b) { b = document.createElement('div'); b.id = 'pvban'; b.className = 'pvban noic'; document.body.prepend(b); }
-  const pr = PROGS.find(x => x.k === (pv.prog || '')) || PROGS[0];
-  b.innerHTML = `<span>👁 Peržiūra kaip mokinys: <b>${esc(pr.t)}</b> – klausimai, užduotys, kontroliniai ir egzaminai rodomi taip, kaip juos matytų toks mokinys.</span><button type="button" class="sm" id="pvstop">Baigti peržiūrą</button>`;
+  const pr = PROGS.find(x => x.k === (pv.prog || '')) || PROGS[0], sn = SEN.find(x => x.k === pv.sen);
+  const fl = Object.keys(pv.flags || {}).filter(k => pv.flags[k]).map(k => k === 'font' ? (pv.flags.font === 'xl' ? 'labai didelis šriftas' : 'didesnis šriftas') : AXFL[k]).filter(Boolean);
+  b.innerHTML = `<span>👁 Peržiūra kaip mokinys: <b>${esc(sn ? sn.t : pr.t)}</b>${fl.length ? ` <small>· ${esc(fl.join(', '))}</small>` : ''}</span><a class="sm btn" href="#nustatymai" id="pvother">Kitas poreikis</a><button type="button" class="sm" id="pvstop">Baigti peržiūrą</button>`;
+  b.querySelector('#pvother').onclick = () => { settingsPage.toPv = true; };
   b.querySelector('#pvstop').onclick = axPreviewStop;
 }
+const AXFL = { read: 'lengvesnis skaitymas', tts: 'skaitymas balsu', opts3: 'ne daugiau 3 atsakymų', time: 'daugiau laiko', theorykey: 'santrauka pirmiausia', big: 'didesni mygtukai', hints: 'užuominos', core: 'pagrindiniai klausimai', breaks: 'pertraukų priminimai', calm: 'rami išvaizda', contrast: 'didelis kontrastas' };
 function axProg() { const pv = axPreview(); if (pv) return pv.prog || ''; return (SUPPORT && SUPPORT.prog) || ''; }
 // sunkumo įvertis: kodas, atviri, rikiavimo ir sąsajos klausimai, ilga sąlyga – sunkiau
 const axQW = q => (q.code || q.blocks ? 3 : 0) + (q.t === 'open' ? 3 : q.t === 'ord' || q.t === 'match' ? 2 : q.t === 'in' ? 1 : 0) + (q.q || '').length / 120;
@@ -20513,7 +20522,9 @@ function settingsPage() {
     <label class="axrow"><span><b>Tema</b></span><select id="stheme"><option value="auto" ${theme === 'auto' ? 'selected' : ''}>Kaip kompiuteryje</option><option value="light" ${theme === 'light' ? 'selected' : ''}>Šviesi</option><option value="dark" ${theme === 'dark' ? 'selected' : ''}>Tamsi</option></select></label>
     ${teach ? `<label class="axrow"><span><b>Klasių tvarka skydelyje</b></span><select id="scsort"><option value="desc" ${P.csort !== 'asc' ? 'selected' : ''}>Nuo vyriausių (12 → 1)</option><option value="asc" ${P.csort === 'asc' ? 'selected' : ''}>Nuo jauniausių (1 → 12)</option></select></label>` : ''}
   </section>
-  ${teach ? `<section class="psec"><h2>Pritaikytų programų peržiūra</h2><p>Pažiūrėkite, kokius klausimus, užduotis, kontrolinius ir egzaminus mato mokinys, kuriam paskirta pritaikyta ar individualizuota programa. Peržiūra galioja tik šioje naršyklės kortelėje, mokinių duomenys nekeičiami.</p><div class="row">${PROGS.filter(x => x.k).map(x => `<button type="button" data-pv="${x.k}">👁 ${x.t}</button>`).join('')}</div></section>` : ''}
+  ${teach ? `<section class="psec" id="pvsec"><h2>Kaip svetainę mato mokinys su poreikiais</h2><p>Pasirinkite poreikį – svetainė persijungs taip, kaip ją mato toks mokinys: šriftas, tarpai, kontrastas, klausimų kiekis, užuominos, skaitymas balsu. Peržiūra galioja tik šioje naršyklės kortelėje, mokinių duomenys nekeičiami. Baigsite viršuje esančiu mygtuku „Baigti peržiūrą“.</p>
+    <h3 class="palh">Specialieji ugdymosi poreikiai</h3><div class="pvgrid">${SEN.map(s => `<button type="button" class="pvcard" data-pvsen="${s.k}"><span class="pvi">${s.i}</span><b>${esc(s.t)}</b><small>${esc(Object.keys(s.f).map(k => k === 'font' ? (s.f.font === 'xl' ? 'labai didelis šriftas' : 'didesnis šriftas') : AXFL[k]).filter(Boolean).join(' · '))}</small><em>Peržiūrėti →</em></button>`).join('')}</div>
+    <h3 class="palh">Ugdymo programos</h3><div class="pvgrid pv2">${PROGS.filter(x => x.k).map(x => `<button type="button" class="pvcard" data-pv="${x.k}"><span class="pvi">📘</span><b>${x.t}</b><small>${esc(x.d)}</small><em>Peržiūrėti →</em></button>`).join('')}</div></section>` : ''}
   <section class="psec"><h2>Įvadas</h2><p>Trumpas pristatymas, kaip naudotis svetaine.</p><div class="row"><button type="button" id="stour">▶ Paleisti įvadą iš naujo</button></div></section>`;
   if (typeof pickerHTML === 'function') main.querySelectorAll('[data-mg]').forEach(b => b.onclick = () => { P.mg = String(b.dataset.mg); save(); navRefresh(); settingsPage(); });
   if (typeof palBind === 'function') palBind(main);
@@ -20525,6 +20536,8 @@ function settingsPage() {
   on('stheme', e => { try { if (e.value === 'auto') localStorage.removeItem('vbe-theme'); else localStorage.setItem('vbe-theme', e.value); } catch (er) {} const dark = e.value === 'dark' || (e.value === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme; });
   document.getElementById('stour').onclick = () => tourStart(true);
   main.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => axPreviewStart(b.dataset.pv));
+  main.querySelectorAll('[data-pvsen]').forEach(b => b.onclick = () => { const s = SEN.find(x => x.k === b.dataset.pvsen); axPreviewStart('', Object.assign({}, s.f), s.k); });
+  if (settingsPage.toPv) { settingsPage.toPv = false; setTimeout(() => document.getElementById('pvsec')?.scrollIntoView({ behavior: 'smooth' }), 60); }
 }
 // meniu: tik mano klasės skyrius
 function navRefresh() {
@@ -21029,7 +21042,7 @@ const EMO2IC = {
 window.icon = n => `<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
 const ICRE = new RegExp('(' + Object.keys(EMO2IC).sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\uFE0F?', 'g');
 // sąsajos vietos, kuriose jaustukai keičiami ikonomis (mokomojo turinio – teorijos, klausimų, kodo – neliečiame)
-const ICSEL = '.tdnav, .dact, .hero2, .stats, .ftile, .dhead, .kpis, .qact, .tdhero, .botfab, .bph, .bpt, .bpl, .crbar, .crtoggle, .lockbox, .olgrid, .keybox h3, .qzhero, .qzhead, .qzsetup, .prbar, .prdoc h2, .lvempty, .lvhead, .lvhelp > b, .crhelp, .streak, .exnav, h2.sec, .qchead, .mhead .tlink, .excard h2, .gtcard, .lki, .crsub, .top, .thead p a, .mlink, #nav, .thead h1, .thead .kicker, .lede, button, .btn, a.btn, .tddm, .umenu, .tact, .tat, .wktabs, .htabs, .htoc, .hlpc > summary, .hstart, .ncard, .gcard, .pchips, .subnav, .tabs, .qtabs, .tourbox h2, .done-row, .st h3, .card h3, .pbar, .psbar, .dash h2, .cpick, summary, .hint-btn, .lstep h3, .tdash';
+const ICSEL = '.pvcard, .tdnav, .dact, .hero2, .stats, .ftile, .dhead, .kpis, .qact, .tdhero, .botfab, .bph, .bpt, .bpl, .crbar, .crtoggle, .lockbox, .olgrid, .keybox h3, .qzhero, .qzhead, .qzsetup, .prbar, .prdoc h2, .lvempty, .lvhead, .lvhelp > b, .crhelp, .streak, .exnav, h2.sec, .qchead, .mhead .tlink, .excard h2, .gtcard, .lki, .crsub, .top, .thead p a, .mlink, #nav, .thead h1, .thead .kicker, .lede, button, .btn, a.btn, .tddm, .umenu, .tact, .tat, .wktabs, .htabs, .htoc, .hlpc > summary, .hstart, .ncard, .gcard, .pchips, .subnav, .tabs, .qtabs, .tourbox h2, .done-row, .st h3, .card h3, .pbar, .psbar, .dash h2, .cpick, summary, .hint-btn, .lstep h3, .tdash';
 const ICSKIP = 'textarea, input, select, code, pre, script, style, svg, .prose, .qcard .qh, .opts, .noic';
 function iconize(root) {
   const scopes = root.matches?.(ICSEL) ? [root] : [];
