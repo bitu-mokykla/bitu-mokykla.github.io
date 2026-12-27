@@ -1778,6 +1778,115 @@ body.prmode{overflow:hidden}
 .palprev u{position:absolute;right:8px;top:24px;width:26px;height:12px;border-radius:6px;background:var(--pg)}
 .palsw small{display:block;font-weight:500;color:var(--mut);font-size:12px}
 @media (max-width:700px){.palrow{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== Kompiliatorius: IDE išvaizda ===== */
+body .cr{--ide0:#0a101e;--ide1:#0f172a;--ide2:#131d33;--ide3:#1b2742;--idel:#22304d;--idet:#e2e8f0;--idem:#8b9bb8;background:var(--ide0);border:1px solid var(--idel);color:var(--idet);box-shadow:0 30px 70px -36px rgba(15,23,42,.75),0 0 0 1px rgba(255,255,255,.02) inset}
+body .cr .crbar{background:linear-gradient(180deg,var(--ide2),var(--ide1));border-bottom:1px solid var(--idel)}
+body .cr .crfile{background:var(--ide3);color:#cbd5e1}
+body .cr .crseg,body .cr .crtools{background:var(--ide0);border:1px solid var(--idel)}
+body .cr .crseg button{color:var(--idem)}body .cr .crseg button.on{background:var(--ide3);color:#7dd3fc;box-shadow:none}
+body .cr .crib{color:#cbd5e1}body .cr .crib:hover,body .cr .crib[aria-expanded=true],body .cr .crib[aria-pressed=true]{background:var(--ide3);color:#7dd3fc;box-shadow:none}
+body .cr .crtestb{background:var(--ide3)!important;color:#e2e8f0!important;border:1px solid var(--idel)!important}
+body .cr .crrunb{box-shadow:0 8px 24px -10px #22c55e}
+body .cr .crgrid{padding:12px}
+body .cr .cred{background:var(--ide1);border-color:var(--idel);border-radius:0 0 0 0}
+body .cr .credg{background:var(--ide0);border-right-color:var(--idel)}
+body .cr .crft{background:var(--ide0);border-color:var(--idel)}body .cr .crft button{color:var(--idem)}
+body .cr .crft.on{background:var(--ide1);border-color:var(--idel);box-shadow:inset 0 2px 0 #38bdf8}body .cr .crft.on button{color:#e2e8f0}
+body .cr .crfadd{border-color:var(--idel);color:#7dd3fc}
+body .cr .crstat{margin:0;padding:5px 10px;border:1px solid var(--idel);border-top:0;border-radius:0 0 12px 12px;background:linear-gradient(90deg,#1e3a8a,#1d4ed8 60%,#0e7490);color:#dbeafe}
+body .cr .crstat [data-crsaved]{color:#bbf7d0}body .cr .crlang{font-weight:700;color:#fff}
+body .cr .crstat kbd{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
+body .cr .crpane{background:var(--ide1);border-color:var(--idel)}
+body .cr .crph{background:var(--ide2);border-bottom-color:var(--idel)}body .cr .crl{color:#93c5fd}
+body .cr .crin{background:var(--ide1)!important;color:var(--idet)!important}
+body .cr .crin::placeholder{color:#55657f}
+body .cr .crout{color:#bbf7d0;background:var(--ide1)}body .cr .crout.empty{color:#64748b}
+body .cr .crout::before{content:"$ ./main";display:block;margin-bottom:4px;color:#64748b;font-style:normal}
+body .cr .crout.empty::before{display:none}
+body .cr .crotabs{background:var(--ide2);border-bottom-color:var(--idel)}body .cr .crotabs button{color:var(--idem)}body .cr .crotabs button[aria-selected=true]{background:var(--ide3);color:#7dd3fc;box-shadow:none}
+body .cr .crst{color:var(--idet)}body .cr .crst:not(:empty){margin:0 12px 6px;padding:10px 12px;border-radius:12px;background:var(--ide1);border:1px solid var(--idel)}
+body .cr .crrun{color:var(--idem)}
+body .cr .okt{color:#4ade80}body .cr .badt{color:#fca5a5}
+body .cr .crdiag li{background:rgba(239,68,68,.1);color:#fecaca;border-left-color:#ef4444}body .cr .crdiag li.warn{background:rgba(245,158,11,.1);color:#fde68a;border-left-color:#f59e0b}
+body .cr .crraw{color:#94a3b8}body .cr code{background:var(--ide3);color:#e2e8f0}
+body .cr .warnbox{background:rgba(245,158,11,.12);border-color:#b45309;color:#fde68a}
+body .cr .crsum.ok{background:rgba(34,197,94,.12);color:#4ade80}body .cr .crsum.bad{background:rgba(239,68,68,.12);color:#fca5a5}
+body .cr .trow{background:var(--ide1);border-color:var(--idel);color:var(--idet)}body .cr details summary{color:#93c5fd}
+body .cr .crnote{color:#64748b}
+body .cr .crpop{background:var(--ide2);border-color:var(--idel);color:var(--idet);box-shadow:0 24px 48px -16px rgba(0,0,0,.7)}
+body .cr .crtpl button span{color:var(--idet)}body .cr .crtpl button small,body .cr .crkeyh dd,body .cr .crkeyh p,body .cr .craddf .muted{color:var(--idem)}
+body .cr .crtpl button:hover{background:var(--ide3)}
+body .cr kbd{background:var(--ide3);border-color:var(--idel);color:#e2e8f0}
+body .cr .crqf button{background:var(--ide3);border-color:var(--idel);color:#e2e8f0}
+body .cr .craddrow input{background:var(--ide0);border-color:var(--idel);color:var(--idet)}
+body .cr .crsym button{background:var(--ide3);border-color:var(--idel);color:#e2e8f0}
+body .cr .crspin{border-color:rgba(125,211,252,.25);border-top-color:#7dd3fc}
+body .cr .muted{color:var(--idem)}
+body .cr .crfile{display:none}
+body .cr .crstat{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;gap:12px}body .cr .crhint{overflow:hidden;text-overflow:ellipsis}
+body .cr .crsym{padding-top:8px}
+@media (max-width:1180px){body .cr .crtplb span{display:none}}
+body .cr .crstat>span{flex:none}body .cr .crstat>.crhint{flex:1 1 auto;min-width:0;text-align:right}
+
+/* ===== Kompiliatorius kaip CodePad: failai | kodas | konsolė ===== */
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main.idemain{max-width:none!important;padding:10px 12px 12px!important;margin:0!important}
+body .cr.ide{display:flex;flex-direction:column;margin:10px 0;border-radius:14px;height:640px}
+body .cr.ide.idepg{height:calc(100dvh - 88px);min-height:520px;margin:0}
+body .cr.ide.crfull{height:100dvh}
+body .cr.ide .crbar{flex:none;border-radius:14px 14px 0 0;padding:8px 10px}
+body .cr.ide .idettl{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#e2e8f0;font-size:14.5px}.idettl .ic{width:16px;height:16px;color:#7dd3fc}
+.idegrid{flex:1;min-height:0;display:grid;grid-template-columns:230px minmax(0,1.25fr) minmax(260px,1fr);gap:0}
+.idex{display:flex;flex-direction:column;min-height:0;background:var(--ide0);border-right:1px solid var(--idel)}
+.idexh,.idech{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:40px;padding:0 6px 0 12px;border-bottom:1px solid var(--idel);background:var(--ide2)}
+.idexh b,.idech b{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#93a4c3}.idech b .ic{width:15px;height:15px}
+.idexh .crib,.idech .crib{min-width:30px;min-height:30px}
+.idefl{list-style:none;margin:0;padding:6px;overflow:auto;flex:1}
+.idefl li{display:flex;align-items:center;border-radius:8px;margin-bottom:2px}
+.idefl li button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:34px;padding:0 8px;border:0;background:none;box-shadow:none;color:#cbd5e1;font:500 13.5px "JetBrains Mono",monospace;text-align:left;cursor:pointer}
+.idefl li button:first-child span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idefl li .ic{width:15px;height:15px;flex:none;color:#7dd3fc}.idefl li:not(.out) button:first-child .ic{color:#93a4c3}.idefl li:first-child .ic,.idefl li .ic[data-n]{color:#7dd3fc}
+.idefl li small{margin-left:auto;font:600 10px inherit;color:#4ade80;letter-spacing:.03em}
+.idefl li:hover{background:var(--ide2)}.idefl li.on{background:#1d4ed8}.idefl li.on button{color:#fff}.idefl li.on .ic{color:#fff!important}.idefl li.on small{color:#bbf7d0}
+.idefl li.err button:first-child{color:#fca5a5}.idefl li.fresh{animation:idefr 1.2s ease-out 2}@keyframes idefr{50%{background:rgba(34,197,94,.25)}}
+.idefl .crftx{flex:none;min-width:26px;min-height:26px;padding:0;border:0;background:none;box-shadow:none;color:#64748b;font-size:16px;opacity:0;cursor:pointer}.idefl li:hover .crftx,.idefl li.on .crftx{opacity:1}.idefl .crftx:hover{color:#f87171}
+.idee{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--ide1);border-right:1px solid var(--idel)}
+.idee .crftabs{flex:none;display:flex;align-items:flex-end;gap:10px;min-height:40px;margin:0;padding:0 8px;background:var(--ide2);border-bottom:1px solid var(--idel);overflow:hidden}
+.idee .crft{border:0!important;border-radius:0!important;background:var(--ide1)!important;box-shadow:inset 0 2px 0 #38bdf8!important}
+.idee .crft button{min-height:39px}.idero{align-self:center;font-size:11.5px;color:#fbbf24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .cr.ide .cred{flex:1;min-height:0;border:0;border-radius:0}body .cr.ide .crta{min-height:0;resize:none;height:100%}
+body .cr.ide .credx{min-height:0}body .cr.ide .cred.foc{box-shadow:none}
+body .cr.ide .crstat{flex:none;border:0;border-radius:0}
+body .cr.ide .crsym{flex:none;padding:6px 8px;background:var(--ide0)}
+.idec{display:flex;flex-direction:column;min-width:0;min-height:0;background:#070b16}
+.ccon{flex:1;min-height:0;overflow:auto;padding:10px 12px;font:var(--crfs,14px)/1.55 "JetBrains Mono",monospace;color:#e2e8f0;cursor:text}
+body .cr.ide .ccon .crst{margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;font-family:Inter,system-ui,sans-serif;font-size:14px}
+body .cr.ide .ccon .crst:empty{display:none}
+body .cr.ide .crout{margin:0;padding:0;min-height:0;max-height:none;overflow:visible;background:none;border:0;color:#e5e7eb;font:inherit;white-space:pre-wrap}
+body .cr.ide .crout::before{content:none}body .cr.ide .crout.empty{color:#64748b;font-style:italic;font-family:Inter,system-ui,sans-serif;font-size:14px}
+.cecho{color:#fbbf24;font-weight:600}
+.cinrow{display:flex;align-items:center;gap:6px;margin-top:2px}.cinrow>span{color:#22c55e;font-weight:800}
+.cinrow .cin{flex:1;min-width:0;padding:4px 6px!important;border:0!important;border-bottom:2px solid #22c55e!important;border-radius:0!important;background:rgba(34,197,94,.06)!important;color:#fbbf24!important;font:inherit!important;box-shadow:none!important;outline:0}
+.cinrow .crib{font-size:12px;color:#93a4c3;white-space:nowrap}
+.cwait{display:flex;align-items:center;gap:8px;color:#fbbf24!important}.cwait .ic{width:16px;height:16px}
+.cfiles p{margin:10px 0 0;font-family:Inter,system-ui,sans-serif;font-size:13.5px;color:#93a4c3;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cfile{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 9px;border-radius:8px;border:1px solid #22c55e66;background:rgba(34,197,94,.1);box-shadow:none;color:#bbf7d0;font:600 12.5px "JetBrains Mono",monospace;cursor:pointer}.cfile .ic{width:13px;height:13px}
+.csample{flex:none;padding:8px 12px;border-top:1px solid var(--idel)}.csample .btn{display:inline-flex;align-items:center;gap:6px;background:var(--ide3)!important;color:#e2e8f0!important;border-color:var(--idel)!important}
+body .cr.ide .crpop{right:12px}
+@media (max-width:1100px){.idegrid{grid-template-columns:180px minmax(0,1fr)}.idec{grid-column:1/-1;border-top:1px solid var(--idel);min-height:220px}body .cr.ide{height:auto}body .cr.ide.idepg{height:auto}.idee{min-height:420px}}
+@media (max-width:700px){.idegrid{grid-template-columns:1fr}.idex{border-right:0;border-bottom:1px solid var(--idel)}.idefl{display:flex;gap:4px;overflow-x:auto;padding:6px}.idefl li{flex:none;margin:0}.idefl li small{display:none}.idee{min-height:380px}body .cr.ide .crtplb span{display:none}}
+body.idepage .layout{max-width:none;display:block}body.idepage #nav,body.idepage footer{display:none!important}
+.idefl li button:first-child{justify-content:flex-start!important}.idefl li small{font-size:9px;margin-left:4px}
+body .cr.ide{container-type:inline-size}
+@container (max-width:980px){.idegrid{grid-template-columns:150px minmax(0,1.3fr) minmax(220px,1fr)}body .cr.ide .crtplb span{display:none}body .cr.ide .idettl{display:none}.idefl li button:first-child{font-size:12.5px;padding:0 6px}.csample .btn{font-size:13px}}
+@container (max-width:760px){.idegrid{grid-template-columns:1fr}.idex{border-right:0;border-bottom:1px solid var(--idel)}.idexh{display:none}.idefl{display:flex;gap:4px;overflow-x:auto;padding:6px}.idefl li{flex:none;margin:0}.idee{min-height:360px;border-right:0}.idec{min-height:220px;border-top:1px solid var(--idel)}body .cr.ide{height:auto}}
+.idefl li.idenew button{color:#7dd3fc!important;opacity:.85}.idefl li.idenew .ic{color:#7dd3fc!important}.idefl li.idenew:hover{background:rgba(56,189,248,.1)}
+.qzq.big{white-space:normal;font-size:inherit;line-height:normal;font-weight:inherit}
+.qzq{overflow:hidden;min-width:0}.qzq p{overflow-wrap:break-word;line-height:1.3}
+.qzq .qzcode .code pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;overflow-x:auto}
+.qztiles{min-width:0}.qztile{min-width:0;overflow-wrap:break-word}.qztile span{min-width:0}.qztile i{flex:none}
+@media (max-width:640px){.qzq.big p{font-size:clamp(17px,4.6vw,22px)}.qztiles .qztile{font-size:15px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -21383,11 +21492,14 @@ self.onmessage = async ({ data: m }) => {
     let diag = ''; const dec = new TextDecoder(); let out;
     try {
       const SRC = typeof m.code === 'string' ? { 'main.cpp': m.code } : m.code;
+      const KEY = JSON.stringify(SRC);
+      if (self.__ck === KEY && self.__cm) { out = null; } else {
       const CPPS = Object.keys(SRC).filter(n => /\.(cpp|cc|cxx)$/i.test(n));
       out = await C.runClang(['clang++', '-std=c++17', '-O1', '-fno-exceptions', '-Wall', '-Wno-unused-variable', '-Wno-unused-but-set-variable', '-Wno-sign-compare', ...CPPS, '-o', 'prog.wasm'], SRC,
         { stderr: b => { if (b) diag += dec.decode(b, { stream: true }); }, stdout: b => { if (b) diag += dec.decode(b, { stream: true }); }, fetchProgress: ev => self.postMessage({ type: 'progress', done: ev.doneLength, total: ev.totalLength }) });
+      }
     } catch (e) { self.postMessage({ type: 'cerr', text: diag || String(e && e.message || e) }); return; }
-    const mod = await WebAssembly.compile(out['prog.wasm']);
+    let mod; if (out) { mod = await WebAssembly.compile(out['prog.wasm']); self.__cm = mod; self.__ck = JSON.stringify(typeof m.code === 'string' ? { 'main.cpp': m.code } : m.code); self.__cd = diag; } else { mod = self.__cm; diag = self.__cd || ''; }
     const res = [];
     for (let k = 0; k < m.inputs.length; k++) {
       const I = m.inputs[k];
@@ -21400,13 +21512,22 @@ self.onmessage = async ({ data: m }) => {
       if (I.file != null) files.push([I.inName || 'Duomenys.txt', new File(enc.encode(I.file))]);
       const given = new Map(files.map(([n, f]) => [n, f.data]));
       const dir = new PreopenDirectory('.', files);
-      const wasi = new WASI(['main'], [], [new OpenFile(new File(enc.encode(I.stdin || ''))), sout, serr, dir]);
+      const reads = []; let need = false;
+      class StdinFd extends OpenFile {
+        fd_read(size) {
+          const d = this.file.data, p = Number(this.file_pos);
+          if (p >= d.length) { if (I.inter) { need = true; throw new Error('__NEED_INPUT__'); } return { ret: 0, data: new Uint8Array(0) }; }
+          let e = d.indexOf(10, p); e = e < 0 ? d.length : e + 1; e = Math.min(e, p + Number(size));
+          this.file_pos = BigInt(e); reads.push([so.length, p]); return { ret: 0, data: d.slice(p, e) };
+        }
+      }
+      const wasi = new WASI(['main'], [], [new StdinFd(new File(enc.encode(I.stdin || ''))), sout, serr, dir]);
       const t0 = performance.now(); let code = 0, crash = '';
       try { const inst = await WebAssembly.instantiate(mod, { wasi_snapshot_preview1: wasi.wasiImport }); code = wasi.start(inst); }
-      catch (e) { crash = String(e && e.message || e); }
+      catch (e) { if (!need) crash = String(e && e.message || e); }
       const f = dir.dir.contents.get(I.outName || 'Rezultatai.txt');
       const made = {}; for (const [n, x] of dir.dir.contents) { if (!x || !x.data) continue; if (given.has(n) && given.get(n) === x.data) continue; made[n] = new TextDecoder().decode(x.data).slice(0, 300000); }
-      res.push({ stdout: so, stderr: se, fout: f ? new TextDecoder().decode(f.data) : null, made, code, crash, ms: Math.round(performance.now() - t0) });
+      res.push({ stdout: so, stderr: se, fout: f ? new TextDecoder().decode(f.data) : null, made, code, crash, need, reads, ms: Math.round(performance.now() - t0) });
     }
     self.postMessage({ type: 'done', res, warn: diag });
   } catch (e) { self.postMessage({ type: 'fail', text: String(e && e.message || e) }); }
@@ -21488,6 +21609,26 @@ function cppHL(code) {
   }
   return o + esc(code.slice(i));
 }
+// ---------- Kodo šablonai (įrašyk žodį ir spausk Tab) ir kodo tvarkymas ----------
+const CPP_SNIP = {
+  for: 'for (int i = 0; i < n; i++) {\n    $\n}', while: 'while ($) {\n    \n}', if: 'if ($) {\n    \n}', ife: 'if ($) {\n    \n} else {\n    \n}',
+  fin: 'ifstream fin("Duomenys.txt");$', fout: 'ofstream fout("Rezultatai.txt");$', cout: 'cout << $ << endl;', cin: 'cin >> $;',
+  main: 'int main() {\n    $\n    return 0;\n}', inc: '#include <iostream>\n#include <fstream>\nusing namespace std;\n$', struct: 'struct $ {\n    \n};',
+  func: 'int $(int a, int b) {\n    return a + b;\n}', vec: 'vector<int> $;'
+};
+function cppFormat(code) {
+  let d = 0, inC = false;
+  return code.split('\n').map(raw => {
+    const t = raw.trim(); if (!t) return '';
+    if (inC) { if (t.includes('*/')) inC = false; return raw; }
+    const bare = t.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""').replace(/\/\/.*$/, '').replace(/\/\*.*?\*\//g, '');
+    if (/\/\*/.test(bare)) inC = true;
+    const lead = (bare.match(/^[}\]]+/) || [''])[0].length;
+    const cur = Math.max(0, d - lead), out = '    '.repeat(cur) + (t.startsWith('#') ? t : t);
+    d = Math.max(0, d + (bare.match(/[{]/g) || []).length - (bare.match(/[}]/g) || []).length);
+    return t.startsWith('#') ? t : out;
+  }).join('\n');
+}
 // ---------- Redaktorius: eilučių numeriai, spalvinimas, skliaustai, įtraukos ----------
 function cppEditor(ta, eo) {
   eo = eo || {};
@@ -21520,9 +21661,11 @@ function cppEditor(ta, eo) {
   ta.addEventListener('keydown', e => {
     const k = e.key, mod = e.ctrlKey || e.metaKey, s = ta.selectionStart, en = ta.selectionEnd, v = ta.value, prev = v[s - 1] || '', next = v[en] || '';
     if (k === 'Enter' && mod) { e.preventDefault(); wrap.closest('.cr')?.querySelector('[data-crrun]:not([hidden])')?.click(); return; }
+    if (mod && e.shiftKey && (k === 'f' || k === 'F')) { e.preventDefault(); wrap.closest('.cr')?.querySelector('[data-crx="fmt"]')?.click(); return; }
     if (mod && (k === 's' || k === 'S')) { e.preventDefault(); wrap.dispatchEvent(new CustomEvent('crsave', { bubbles: true })); return; }
     if (mod && (k === '/' || e.code === 'Slash')) { e.preventDefault(); lines(L => { const all = L.filter(x => x.trim()).every(x => /^\s*\/\//.test(x)); return L.map(x => all ? x.replace(/^(\s*)\/\/ ?/, '$1') : x.trim() ? x.replace(/^(\s*)/, '$1// ') : x); }); return; }
     if (mod || e.altKey) return;
+    if (k === 'Tab' && !e.shiftKey && s === en) { const w = (/(\w+)$/.exec(v.slice(0, s)) || [])[1], line = v.slice(0, s).split('\n').pop(); if (w && CPP_SNIP[w] && line.trim() === w) { e.preventDefault(); const ind = (/^\s*/.exec(line) || [''])[0], sn = CPP_SNIP[w].replace(/\n/g, '\n' + ind), p = sn.indexOf('$'); ta.setSelectionRange(s - w.length, s); ins(sn.replace('$', '')); const c = s - w.length + (p < 0 ? sn.length : p); ta.setSelectionRange(c, c); place(); return; } }
     if (k === 'Tab') { e.preventDefault(); if (e.shiftKey) lines(L => L.map(x => x.replace(/^ {1,4}|^\t/, ''))); else if (v.slice(s, en).includes('\n')) lines(L => L.map(x => '    ' + x)); else ins('    '); return; }
     if (k === 'Enter' && !e.shiftKey) {
       const line = v.slice(0, s).split('\n').pop(); let ind = (/^\s*/.exec(line) || [''])[0];
@@ -21654,194 +21797,213 @@ function cppMount(host, opts) {
   let mode = opts.mode === 'con' ? 'con' : 'file';
   const T = opts.t || null, inName = T?.inFile || 'Duomenys.txt', outName = T?.outFile || 'Rezultatai.txt';
   const I = n => (typeof icon === 'function' ? icon(n) : '');
+  const page = !!opts.page;
   let fs = 14; try { fs = +localStorage.getItem('crfs') || 14; } catch (e) {}
-  host.innerHTML = `<div class="cr" style="--crfs:${fs}px">
+  host.innerHTML = `<div class="cr ide${page ? ' idepg' : ''}" style="--crfs:${fs}px">
     <div class="crbar">
       <span class="crdots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="crfile">main.cpp</span>
-      <span class="crseg" role="group" aria-label="Kur programa skaito ir rašo duomenis"><button type="button" data-crm="file" title="Programa skaito ${inName} ir rašo ${outName}">${I('file')} Failai</button><button type="button" data-crm="con" title="Programa skaito cin ir rašo cout">${I('keyboard')} Klaviatūra</button></span>
+      <span class="idettl">${I('code')} ${esc(opts.title || 'C++ projektas')}</span>
       <span class="crsp"></span>
       <span class="crtools" role="toolbar" aria-label="Kodo įrankiai">
         <button type="button" class="crib crtplb" data-crx="tpl" aria-expanded="false" title="Paruošti pavyzdžiai">${I('list')}<span>Pavyzdžiai</span></button>
-        <button type="button" class="crib" data-crx="open" title="Atidaryti .cpp failą iš kompiuterio" aria-label="Atidaryti failą">${I('upload')}</button>
-        <button type="button" class="crib" data-crx="save" title="Atsisiųsti main.cpp" aria-label="Atsisiųsti kodą">${I('download')}</button>
-        <button type="button" class="crib" data-crx="copy" title="Kopijuoti kodą" aria-label="Kopijuoti kodą">${I('copy')}</button>
+        <button type="button" class="crib" data-crx="save" title="Atsisiųsti atidarytą failą" aria-label="Atsisiųsti failą">${I('download')}</button>
+        <button type="button" class="crib" data-crx="copy" title="Kopijuoti atidarytą failą" aria-label="Kopijuoti">${I('copy')}</button>
+        <button type="button" class="crib" data-crx="fmt" title="Sutvarkyti kodo atitraukimus (Ctrl + Shift + F)" aria-label="Sutvarkyti kodą">${I('sparkles')}</button>
         <button type="button" class="crib crtxt" data-crx="fs-" title="Mažesnės raidės" aria-label="Mažesnės raidės">A−</button>
         <button type="button" class="crib crtxt" data-crx="fs+" title="Didesnės raidės" aria-label="Didesnės raidės">A+</button>
-        <button type="button" class="crib" data-crx="full" title="Per visą ekraną (Esc – grįžti)" aria-label="Per visą ekraną" aria-pressed="false">${I('expand')}</button>
-        <button type="button" class="crib" data-crx="keys" title="Spartieji klavišai" aria-label="Spartieji klavišai" aria-expanded="false">${I('help')}</button>
+        ${page ? '' : `<button type="button" class="crib" data-crx="full" title="Per visą ekraną (Esc – grįžti)" aria-label="Per visą ekraną" aria-pressed="false">${I('expand')}</button>`}
+        <button type="button" class="crib" data-crx="keys" title="Spartieji klavišai ir šablonai" aria-label="Pagalba" aria-expanded="false">${I('help')}</button>
       </span>
       ${T ? `<button type="button" class="btn crtestb" data-crtest>${I('check')} Tikrinti testais</button>` : ''}
       <button type="button" class="pri crrunb" data-crrun title="Ctrl + Enter">${I('play')} Paleisti</button>
       <button type="button" class="crstopb" data-crstop hidden>${I('stop')} Sustabdyti</button>
     </div>
     <div class="crpop crtpl" hidden><b>Pradėk nuo paruošto pavyzdžio</b>${CPP_TPL.map((x, i) => `<button type="button" data-crtpl="${i}"><span>${esc(x[0])}</span><small>${esc(x[1])}</small></button>`).join('')}</div>
-    <div class="crpop craddf" hidden><b>Naujas failas projekte</b><p class="muted small">Pvz., funkcijų failas <code>funkcijos.h</code> ir <code>funkcijos.cpp</code> arba antras duomenų failas.</p>
-      <div class="crqf">${['funkcijos.h', 'funkcijos.cpp', 'Duomenys2.txt', 'Rezultatai2.txt'].map(n => `<button type="button" data-crqf="${n}">${n}</button>`).join('')}</div>
-      <div class="craddrow"><input data-crnewf maxlength="40" placeholder="failo_vardas.cpp" aria-label="Naujo failo vardas"><button type="button" class="pri" data-crmkf>Sukurti</button></div><p class="badt small" data-crferr></p></div>
-    <div class="crpop crkeyh" hidden><b>Spartieji klavišai</b><dl>
+    <div class="crpop craddf" hidden><b>Naujas failas</b><p class="muted small">Duomenų failas (<code>.txt</code>) arba kodo failas (<code>.h</code>, <code>.cpp</code>).</p>
+      <div class="crqf">${['Duomenys.txt', 'Rezultatai.txt', 'Duomenys2.txt', 'funkcijos.h', 'funkcijos.cpp'].map(n => `<button type="button" data-crqf="${n}">${n}</button>`).join('')}</div>
+      <div class="craddrow"><input data-crnewf maxlength="40" placeholder="failo_vardas.txt" aria-label="Naujo failo vardas"><button type="button" class="pri" data-crmkf>Sukurti</button></div><p class="badt small" data-crferr></p></div>
+    <div class="crpop crkeyh" hidden><b>Kaip naudotis</b><dl>
       <dt><kbd>Ctrl</kbd> + <kbd>Enter</kbd></dt><dd>paleisti programą</dd>
+      <dt>Konsolė</dt><dd>kai programa laukia <code>cin</code>, konsolėje atsiranda įvedimo eilutė – įrašyk reikšmę ir spausk Enter</dd>
+      <dt>Failai kairėje</dt><dd>Duomenys.txt ir kiti failai; programos sukurti failai (pvz., Rezultatai.txt) atsiranda sąraše patys</dd>
+      <dt><b>for</b> + <kbd>Tab</kbd></dt><dd>šablonai: <code>for</code>, <code>while</code>, <code>if</code>, <code>ife</code>, <code>main</code>, <code>inc</code>, <code>fin</code>, <code>fout</code>, <code>cout</code>, <code>cin</code>, <code>struct</code>, <code>func</code>, <code>vec</code></dd>
       <dt><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></dt><dd>atitraukti / grąžinti eilutes</dd>
-      <dt><kbd>Ctrl</kbd> + <kbd>/</kbd></dt><dd>užkomentuoti / atkomentuoti eilutes</dd>
-      <dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>atšaukti</dd>
-      <dt><kbd>Ctrl</kbd> + <kbd>S</kbd></dt><dd>išsaugoti</dd>
-      <dt><kbd>Esc</kbd></dt><dd>išeiti iš viso ekrano</dd></dl>
-      <p>Skliaustai ir kabutės užsidaro patys, o po <code>{</code> paspaudus Enter eilutė atitraukiama.</p></div>
-    <div class="crgrid">
-      <div class="crcode">
-        <div class="crftabs" role="tablist" aria-label="Projekto failai"></div>
-        <textarea class="crta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="C++ programos kodas"></textarea>
+      <dt><kbd>Ctrl</kbd> + <kbd>/</kbd></dt><dd>užkomentuoti eilutes</dd>
+      <dt><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></dt><dd>sutvarkyti atitraukimus</dd>
+      <dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>atšaukti</dd></dl></div>
+    <div class="idegrid">
+      <aside class="idex" aria-label="Projekto failai"><div class="idexh"><b>Failai</b><span><button type="button" class="crib" data-crfadd title="Naujas failas" aria-label="Naujas failas">${I('plus')}</button><button type="button" class="crib" data-crx="open" title="Įkelti failą iš kompiuterio" aria-label="Įkelti failą">${I('upload')}</button></span></div><ul class="idefl"></ul></aside>
+      <section class="idee"><div class="crftabs"></div>
+        <textarea class="crta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="main.cpp"></textarea>
+        <div class="crstat"><span class="crlang">C++17</span><span data-crpos>Eil. 1, stulp. 1</span><span data-crcnt></span><span data-crsaved></span><span class="crhint"><b>for</b> + <kbd>Tab</kbd> – šablonas</span></div>
         <div class="crsym" role="toolbar" aria-label="Simboliai">${CPP_SYM.map(x => `<button type="button" data-crsym="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-        <div class="crstat"><span data-crpos>Eil. 1, stulp. 1</span><span data-crcnt></span><span data-crsaved></span><span class="crhint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> – paleisti</span></div>
-      </div>
-      <div class="crio">
-        <div class="crpane"><div class="crph"><span class="crl" data-crinl></span><button type="button" class="crib" data-crx="inopen" title="Įkelti duomenų failą iš kompiuterio" aria-label="Įkelti duomenų failą">${I('upload')}</button><button type="button" class="crib crtxt" data-crx="inclr" title="Išvalyti duomenis" aria-label="Išvalyti duomenis">✕</button></div>
-          <textarea class="crin" spellcheck="false" rows="6" placeholder="Čia įrašyk duomenis, kuriuos programa skaitys"></textarea></div>
-        <div class="crpane"><div class="crph"><span class="crl" data-croutl></span><button type="button" class="crib" data-crx="outcopy" title="Kopijuoti rezultatą" aria-label="Kopijuoti rezultatą">${I('copy')}</button><button type="button" class="crib" data-crx="outsave" title="Atsisiųsti rezultatą" aria-label="Atsisiųsti rezultatą">${I('download')}</button></div>
-          <div class="crotabs" role="tablist" aria-label="Programos sukurti failai" hidden></div>
-          <pre class="crout empty" aria-live="polite">Paspausk „Paleisti“ – rezultatas atsiras čia.</pre></div>
-      </div>
+      </section>
+      <section class="idec" aria-label="Konsolė"><div class="idech"><b>${I('monitor')} Konsolė</b><span><button type="button" class="crib" data-crx="outcopy" title="Kopijuoti konsolės tekstą" aria-label="Kopijuoti konsolę">${I('copy')}</button><button type="button" class="crib crtxt" data-crx="cclr" title="Išvalyti konsolę" aria-label="Išvalyti konsolę">✕</button></span></div>
+        <div class="ccon"><div class="crst" aria-live="polite"></div><pre class="crout empty" aria-live="polite">Paspausk „Paleisti“ – programos išvestis ir įvedimas bus čia.</pre>
+          <div class="cinrow" hidden><span aria-hidden="true">›</span><input class="cin" aria-label="Įvestis programai (cin)" autocomplete="off" spellcheck="false" placeholder="įrašyk ir spausk Enter"><button type="button" class="crib" data-cineof title="Daugiau duomenų nebus (failo pabaiga)">Baigti įvedimą</button></div>
+          <div class="cfiles"></div></div>
+        ${mode === 'con' && opts.input ? `<div class="csample"><button type="button" class="btn sm" data-csample>${I('play')} Paleisti su pavyzdžio duomenimis</button></div>` : ''}
+      </section>
     </div>
-    <div class="crst" aria-live="polite"></div>
-    <p class="crnote">Tikras C++17 kompiliatorius (Clang) veikia tavo naršyklėje – kodas niekur nesiunčiamas. Pirmą kartą kraunasi ilgiau, vėliau – greitai.</p>
-    <input type="file" hidden data-crf="code" accept=".cpp,.cc,.cxx,.h,.txt"><input type="file" hidden data-crf="in" accept=".txt,.in,.dat">
+    <input type="file" hidden data-crf="code" accept=".cpp,.cc,.cxx,.h,.hpp,.txt,.in,.dat">
   </div>`;
-  const $ = s => host.querySelector(s), root = $('.cr'), ta = $('.crta'), inp = $('.crin'), out = $('.crout'), st = $('.crst');
-  ta.value = opts.code || CPP_START; inp.value = cppTxt(opts.input);
+  const $ = s => host.querySelector(s), root = $('.cr'), ta = $('.crta'), out = $('.crout'), st = $('.crst'), cinrow = $('.cinrow'), cin = $('.cin'), con = $('.ccon');
   const posEl = $('[data-crpos]'), cntEl = $('[data-crcnt]'), savEl = $('[data-crsaved]');
+  ta.value = opts.code || CPP_START;
   const ed = cppEditor(ta, { onCursor: (L, C, N) => { posEl.textContent = `Eil. ${L}, stulp. ${C}`; cntEl.textContent = `${N} eil.`; } });
-  const setMode = m => { mode = m; host.querySelectorAll('[data-crm]').forEach(b => { b.classList.toggle('on', b.dataset.crm === m); b.setAttribute('aria-pressed', b.dataset.crm === m); }); $('[data-crinl]').textContent = m === 'file' ? `${inName} – duomenys` : 'Įvestis (cin)'; $('[data-croutl]').textContent = m === 'file' ? `${outName} – rezultatas` : 'Išvestis ekrane (cout)'; opts.onMode && opts.onMode(m); };
-  setMode(mode);
-  host.querySelectorAll('[data-crm]').forEach(b => b.onclick = () => setMode(b.dataset.crm));
   const flash = (t, el) => { el = el || savEl; el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1600); };
-  // ---------- Projekto failai (kaip Code::Blocks) ----------
+  // ---------- Projekto failai ----------
   const isSrc = n => /\.(cpp|cc|cxx|h|hpp)$/i.test(n);
-  const files = [{ n: 'main.cpp', t: ta.value }, ...(opts.files || []).filter(f => f && f.n && f.n !== 'main.cpp').slice(0, 7).map(f => ({ n: String(f.n), t: cppTxt(f.t) }))];
+  const files = [{ n: 'main.cpp', t: ta.value }, ...(opts.files || []).filter(f => f && f.n && f.n !== 'main.cpp').slice(0, 11).map(f => ({ n: String(f.n), t: cppTxt(f.t) }))];
+  if (mode === 'file' && !files.some(f => f.n === inName)) files.splice(1, 0, { n: inName, t: cppTxt(opts.input) });
   let curF = 0, lastErr = {};
-  const tabsEl = $('.crftabs');
+  const fl = $('.idefl'), tabsEl = $('.crftabs');
   const commit = () => { files[curF].t = ta.value; };
-  const drawTabs = () => { tabsEl.innerHTML = files.map((f, i) => `<span class="crft${i === curF ? ' on' : ''}${lastErr[f.n] ? ' err' : ''}"><button type="button" role="tab" aria-selected="${i === curF}" data-crfi="${i}">${I(isSrc(f.n) ? 'code' : 'file')}${esc(f.n)}</button>${i ? `<button type="button" class="crftx" data-crfx="${i}" title="Pašalinti failą" aria-label="Pašalinti ${esc(f.n)}">×</button>` : ''}</span>`).join('') + (files.length < 8 ? `<button type="button" class="crfadd" data-crfadd title="Pridėti failą į projektą">+ Failas</button>` : ''); };
-  const markCur = () => ed.mark(lastErr[files[curF].n] || []);
-  const openF = i => { commit(); curF = i; ta.value = files[i].t; ta.dataset.plain = isSrc(files[i].n) ? '' : '1'; ta.setAttribute('aria-label', files[i].n); $('.crfile').textContent = files[i].n; ta.scrollTop = 0; ta.setSelectionRange(0, 0); markCur(); drawTabs(); };
-  const filesChanged = () => { opts.onFiles && opts.onFiles(files.slice(1).map(f => ({ n: f.n, t: f.t }))); };
-  const addFile = name => {
-    name = String(name || '').trim(); const err = $('[data-crferr]');
-    if (!/^[A-Za-z0-9_][\w.-]*\.(cpp|cc|h|hpp|txt|dat|in)$/.test(name)) { err.textContent = 'Failo vardas be tarpų ir lietuviškų raidžių, su plėtiniu: .cpp, .h arba .txt'; return; }
-    if (files.some(f => f.n.toLowerCase() === name.toLowerCase())) { err.textContent = 'Toks failas jau yra.'; return; }
-    const base = name.replace(/\.[^.]+$/, '');
-    const t = /\.(h|hpp)$/.test(name) ? `#pragma once\n\n// Funkcijų antraštės (prototipai)\nint suma(int a, int b);\n` : /\.(cpp|cc)$/.test(name) ? `#include "${files.some(f => f.n === base + '.h') ? base + '.h' : 'funkcijos.h'}"\n\nint suma(int a, int b) {\n    return a + b;\n}\n` : '';
-    files.push({ n: name, t }); err.textContent = ''; $('[data-crnewf]').value = ''; pop(null); openF(files.length - 1); filesChanged(); flash('✓ failas sukurtas');
+  const fIcon = f => isSrc(f.n) ? I('code') : I('file');
+  const drawTabs = () => {
+    const ord = [...files.map((f, i) => [f, i])].sort((a, b) => (a[0].out ? 1 : 0) - (b[0].out ? 1 : 0) || (isSrc(a[0].n) ? 0 : 1) - (isSrc(b[0].n) ? 0 : 1));
+    fl.innerHTML = ord.map(([f, i]) => `<li class="${i === curF ? 'on' : ''}${lastErr[f.n] ? ' err' : ''}${f.out ? ' out' : ''}${f.fresh ? ' fresh' : ''}"><button type="button" data-crfi="${i}" title="${esc(f.n)}">${fIcon(f)}<span>${esc(f.n)}</span>${f.out ? '<small title="programos sukurtas failas">●</small>' : ''}</button>${i ? `<button type="button" class="crftx" data-crfx="${i}" title="Pašalinti failą" aria-label="Pašalinti ${esc(f.n)}">×</button>` : ''}</li>`).join('') + (files.length < 12 ? `<li class="idenew"><button type="button" data-crfnew>${I('plus')}<span>Naujas failas</span></button></li>` : '');
+    tabsEl.innerHTML = `<span class="crft on"><button type="button" role="tab" aria-selected="true">${fIcon(files[curF])}${esc(files[curF].n)}</button></span>${files[curF].out ? '<span class="idero">programos sukurtas failas – kitas paleidimas jį perrašys</span>' : ''}`;
   };
-  tabsEl.addEventListener('click', e => {
-    const o = e.target.closest('[data-crfi]'), x = e.target.closest('[data-crfx]'), a = e.target.closest('[data-crfadd]');
+  const markCur = () => ed.mark(lastErr[files[curF].n] || []);
+  const openF = i => { commit(); curF = i; files[i].fresh = false; ta.value = files[i].t; ta.dataset.plain = isSrc(files[i].n) ? '' : '1'; ta.setAttribute('aria-label', files[i].n); ta.scrollTop = 0; ta.setSelectionRange(0, 0); markCur(); drawTabs(); };
+  const filesChanged = () => { opts.onFiles && opts.onFiles(files.slice(1).filter(f => !f.out).map(f => ({ n: f.n, t: f.t }))); };
+  const addFile = (name, text) => {
+    name = String(name || '').trim(); const err = $('[data-crferr]');
+    if (!/^[A-Za-z0-9_][\w.-]*\.(cpp|cc|h|hpp|txt|dat|in)$/.test(name)) { err.textContent = 'Failo vardas be tarpų ir lietuviškų raidžių, su plėtiniu: .txt, .cpp arba .h'; return false; }
+    const ex = files.findIndex(f => f.n.toLowerCase() === name.toLowerCase());
+    if (ex >= 0 && text == null) { err.textContent = 'Toks failas jau yra.'; return false; }
+    if (files.length >= 12 && ex < 0) { err.textContent = 'Daugiausia 12 failų.'; return false; }
+    const base = name.replace(/\.[^.]+$/, '');
+    const t = text != null ? text : /\.(h|hpp)$/.test(name) ? `#pragma once\n\n// Funkcijų antraštės (prototipai)\nint suma(int a, int b);\n` : /\.(cpp|cc)$/.test(name) ? `#include "${files.some(f => f.n === base + '.h') ? base + '.h' : 'funkcijos.h'}"\n\nint suma(int a, int b) {\n    return a + b;\n}\n` : '';
+    if (ex >= 0) { files[ex].t = t; files[ex].out = false; openF(ex); } else { files.push({ n: name, t }); openF(files.length - 1); }
+    err.textContent = ''; $('[data-crnewf]').value = ''; pop(null); filesChanged(); flash('✓ failas pridėtas'); return true;
+  };
+  fl.addEventListener('click', e => {
+    const o = e.target.closest('[data-crfi]'), x = e.target.closest('[data-crfx]');
+    if (e.target.closest('[data-crfnew]')) { e.stopPropagation(); pop('addf'); setTimeout(() => $('[data-crnewf]').focus(), 30); return; }
     if (o) openF(+o.dataset.crfi);
-    else if (x) { const i = +x.dataset.crfx; if (!confirm(`Pašalinti failą ${files[i].n}?`)) return; commit(); files.splice(i, 1); if (curF >= i) curF = Math.max(0, curF - (curF === i ? curF : 1)); ta.value = files[curF].t; openF(curF); filesChanged(); }
-    else if (a) { e.stopPropagation(); pop('addf'); setTimeout(() => $('[data-crnewf]').focus(), 30); }
+    else if (x) { const i = +x.dataset.crfx; if (!confirm(`Pašalinti failą ${files[i].n}?`)) return; commit(); files.splice(i, 1); curF = curF === i ? 0 : curF > i ? curF - 1 : curF; ta.value = files[curF].t; openF(curF); filesChanged(); }
   });
-  ta.addEventListener('input', () => { files[curF].t = ta.value; if (curF === 0) { if (opts.onCode) { opts.onCode(ta.value); flash('✓ išsaugota'); } } else { filesChanged(); flash('✓ išsaugota'); } });
+  ta.addEventListener('input', () => { files[curF].t = ta.value; if (curF === 0) { if (opts.onCode) { opts.onCode(ta.value); flash('✓ išsaugota'); } } else if (!files[curF].out) { filesChanged(); flash('✓ išsaugota'); } });
   root.addEventListener('crsave', () => { commit(); opts.onCode && opts.onCode(files[0].t); filesChanged(); if (typeof save === 'function') try { save(); } catch (e) {} flash('✓ išsaugota'); });
   const dl = (name, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
   const copy = async (t, b) => { try { await navigator.clipboard.writeText(t); } catch (e) { const x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); } catch (er) {} x.remove(); } b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 1200); flash('✓ nukopijuota'); };
   const pops = { tpl: $('.crtpl'), keys: $('.crkeyh'), addf: $('.craddf') };
   const pop = (k, on) => Object.entries(pops).forEach(([n, el]) => { const show = n === k ? (on ?? el.hidden) : false; el.hidden = !show; if (show) el.style.top = ($('.crbar').offsetHeight + 6) + 'px'; $(`[data-crx="${n}"]`)?.setAttribute('aria-expanded', show); });
-  const setCode = (c, i) => { if (curF !== 0 && !$('.crtpl').hidden) openF(0); ta.focus(); ta.select(); ed.ins(c); ta.setSelectionRange(0, 0); ta.scrollTop = 0; if (i != null) inp.value = i; ed.sync(); };
-  const full = on => { root.classList.toggle('crfull', on); document.body.classList.toggle('crlock', on); $('[data-crx="full"]').setAttribute('aria-pressed', on); ed.sync(); };
+  const setCode = (c, i) => { if (curF !== 0) openF(0); ta.focus(); ta.select(); ed.ins(c); ta.setSelectionRange(0, 0); ta.scrollTop = 0; if (i != null && mode === 'file') { const k = files.findIndex(f => f.n === inName); if (k >= 0) files[k].t = i; else files.splice(1, 0, { n: inName, t: i }); filesChanged(); drawTabs(); } sample = i; ed.sync(); };
+  const full = on => { root.classList.toggle('crfull', on); document.body.classList.toggle('crlock', on); $('[data-crx="full"]')?.setAttribute('aria-pressed', on); ed.sync(); };
   const fileIn = (el, cb) => { el.onchange = () => { const f = el.files[0]; if (!f) return; if (f.size > 500000) { flash('Failas per didelis'); return; } const r = new FileReader(); r.onload = () => { cb(String(r.result), f.name); el.value = ''; }; r.readAsText(f); }; el.click(); };
   const act = {
     tpl: () => pop('tpl'), keys: () => pop('keys'),
-    open: () => fileIn($('[data-crf="code"]'), t => { setCode(t.replace(/\r\n/g, '\n')); flash('✓ failas atidarytas'); }),
-    save: () => dl('main.cpp', ta.value), copy: b => copy(ta.value, b),
+    open: () => fileIn($('[data-crf="code"]'), (t, n) => { const nm = String(n).replace(/[^\w.-]/g, '_'); if (!addFile(nm, t.replace(/\r\n/g, '\n'))) { pop('addf'); } }),
+    save: () => { commit(); dl(files[curF].n, files[curF].t); }, copy: b => { commit(); copy(files[curF].t, b); },
     'fs-': () => { fs = Math.max(11, fs - 1); root.style.setProperty('--crfs', fs + 'px'); try { localStorage.setItem('crfs', fs); } catch (e) {} ed.sync(); },
     'fs+': () => { fs = Math.min(22, fs + 1); root.style.setProperty('--crfs', fs + 'px'); try { localStorage.setItem('crfs', fs); } catch (e) {} ed.sync(); },
     full: () => full(!root.classList.contains('crfull')),
-    inopen: () => fileIn($('[data-crf="in"]'), t => { inp.value = t.replace(/\r\n/g, '\n'); flash('✓ duomenys įkelti'); }),
-    inclr: () => { inp.value = ''; inp.focus(); },
+    fmt: () => { if (ta.dataset.plain) return; const L = ta.value.slice(0, ta.selectionStart).split('\n').length, f = cppFormat(ta.value); if (f === ta.value) { flash('✓ kodas jau tvarkingas'); return; } ta.focus(); ta.select(); ed.ins(f); ed.goto(L); flash('✓ kodas sutvarkytas'); },
     outcopy: b => copy(out.classList.contains('empty') ? '' : out.textContent, b),
-    outsave: () => dl(osel && osel !== '@scr' ? osel : mode === 'file' ? outName : 'isvestis.txt', out.classList.contains('empty') ? '' : out.textContent)
+    cclr: () => { out.textContent = ''; out.className = 'crout'; st.innerHTML = ''; $('.cfiles').innerHTML = ''; cinrow.hidden = true; }
   };
   host.querySelectorAll('[data-crx]').forEach(b => b.onclick = e => { e.stopPropagation(); act[b.dataset.crx](b); });
+  host.querySelector('[data-crfadd]').onclick = e => { e.stopPropagation(); pop('addf'); setTimeout(() => $('[data-crnewf]').focus(), 30); };
   host.querySelectorAll('[data-crqf]').forEach(b => b.onclick = () => addFile(b.dataset.crqf));
   $('[data-crmkf]').onclick = () => addFile($('[data-crnewf]').value);
   $('[data-crnewf]').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); addFile(e.target.value); } };
-  host.querySelectorAll('[data-crtpl]').forEach(b => b.onclick = () => { const x = CPP_TPL[+b.dataset.crtpl]; if (ta.value.trim() && ta.value.trim() !== x[3].trim() && !confirm('Pakeisti dabartinį kodą pavyzdžiu? (Grįžti galėsi su Ctrl + Z)')) return; pop(null); setMode(x[2]); setCode(x[3], x[4]); });
+  host.querySelectorAll('[data-crtpl]').forEach(b => b.onclick = () => { const x = CPP_TPL[+b.dataset.crtpl]; if (files[0].t.trim() && files[0].t.trim() !== x[3].trim() && !confirm('Pakeisti main.cpp kodą pavyzdžiu? (Grįžti galėsi su Ctrl + Z)')) return; pop(null); setMode(x[2]); setCode(x[3], x[4]); });
   host.querySelectorAll('[data-crsym]').forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => ed.ins(b.dataset.crsym === 'Tab' ? '    ' : b.dataset.crsym); });
   root.addEventListener('click', e => { if (!e.target.closest('.crpop')) pop(null); });
-  root.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!pops.tpl.hidden || !pops.keys.hidden) pop(null); else if (root.classList.contains('crfull')) full(false); } });
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') { if (Object.values(pops).some(p => !p.hidden)) pop(null); else if (root.classList.contains('crfull')) full(false); } });
   const gotoErr = li => { const fi = files.findIndex(f => f.n === (li.dataset.fn || 'main.cpp')); if (fi >= 0 && fi !== curF) openF(fi); ed.goto(+li.dataset.ln); };
   st.addEventListener('click', e => { const li = e.target.closest('[data-ln]'); if (li) gotoErr(li); });
   st.addEventListener('keydown', e => { const li = e.target.closest('[data-ln]'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); gotoErr(li); } });
   const errLines = t => { const o = {}; for (const m of String(t).matchAll(/([\w.-]+\.(?:cpp|cc|cxx|h|hpp)):(\d+):\d+: (?:fatal )?error/g)) (o[m[1]] ||= []).push(+m[2]); return o; };
-  const cerrHTML = t => { lastErr = errLines(t); const L = Object.values(lastErr).flat(); markCur(); drawTabs(); return `<p class="badt"><b>Kompiliavimo klaidos</b> – programa nepaleista.${L.length ? ' Klaidos eilutės kode pažymėtos raudonai, paspausk klaidą – parodysiu, kur ji.' : ''}</p>${cppDiagHTML(t)}`; };
+  const cerrHTML = t => { lastErr = errLines(t); const L = Object.values(lastErr).flat(); markCur(); drawTabs(); return `<p class="badt"><b>Kompiliavimo klaidos</b> – programa nepaleista.${L.length ? ' Paspausk klaidą – parodysiu eilutę kode.' : ''}</p>${cppDiagHTML(t)}`; };
   const stage = (s, m) => { if (s === 'load') st.innerHTML = '<p class="crrun"><span class="crspin"></span> Kraunamas kompiliatorius…</p>'; else if (s === 'progress') { const p = Math.round(m.done / Math.max(1, m.total) * 100); st.innerHTML = `<p class="crrun"><span class="crspin"></span> Kraunamas kompiliatorius… ${p} %</p><i class="crbarp"><b style="width:${p}%"></b></i>`; } else if (s === 'compile') st.innerHTML = '<p class="crrun"><span class="crspin"></span> Kompiliuojama…</p>'; else if (s === 'run') st.innerHTML = `<p class="crrun"><span class="crspin"></span> Vykdoma${m.k ? ` (${m.k + 1} testas)` : ''}…</p>`; };
   const srcMap = () => { commit(); const o = {}; files.filter(f => isSrc(f.n)).forEach(f => { o[f.n] = f.t; }); return o; };
-  const extra = () => files.filter(f => !isSrc(f.n)).map(f => [f.n, f.t]);
-  const mk = text => mode === 'file' ? { file: text, stdin: '', inName, outName, extra: extra() } : { stdin: text, file: null, inName, outName, extra: extra() };
-  // ---------- Programos sukurti failai: skirtukai rezultatų skiltyje ----------
-  const otabs = $('.crotabs'); let OL = [], osel = null;
-  const showOut = k => { osel = k; const o = OL.find(x => x[0] === k) || OL[0]; otabs.querySelectorAll('[data-crot]').forEach(b => b.setAttribute('aria-selected', b.dataset.crot === k)); out.className = 'crout'; if (!o) return; out.textContent = o[2] || '(tuščia)'; if (!o[2]) out.classList.add('empty'); };
-  const setOuts = x => {
-    const made = x.made || {}; OL = [];
-    if (mode === 'file') { if (made[outName] != null) OL.push([outName, outName, made[outName]]); }
-    if (mode === 'con' || x.stdout) OL.push(['@scr', 'Ekranas (cout)', x.stdout || '']);
-    Object.entries(made).forEach(([n, t]) => { if (n !== outName || mode !== 'file') OL.push([n, n, t]); });
-    otabs.hidden = OL.length < 2; otabs.innerHTML = OL.map(([k, n]) => `<button type="button" role="tab" data-crot="${esc(k)}">${k === '@scr' ? I('monitor') : I('file')}${esc(n)}</button>`).join('');
-    otabs.querySelectorAll('[data-crot]').forEach(b => b.onclick = () => showOut(b.dataset.crot));
-    if (OL.length) showOut(OL[0][0]);
-  };
-  const shown = r => mode === 'file' ? (r.fout != null ? r.fout : '') : r.stdout;
-  const busy = on => { host.querySelectorAll('[data-crrun],[data-crtest]').forEach(b => { b.disabled = on; }); $('[data-crrun]').hidden = on; $('[data-crstop]').hidden = !on; root.classList.toggle('crbusy', on); };
+  const dataFiles = skip => files.filter(f => !isSrc(f.n) && !f.out && f.n !== skip).map(f => [f.n, f.t]);
+  const inText = () => (files.find(f => f.n === inName) || {}).t || '';
+  const mk = text => mode === 'file' ? { file: text, stdin: '', inName, outName, extra: dataFiles(inName) } : { stdin: text, file: null, inName, outName, extra: dataFiles() };
+  const busy = on => { host.querySelectorAll('[data-crrun],[data-crtest]').forEach(b => { b.disabled = on; }); $('[data-crrun]').hidden = on; $('[data-crstop]').hidden = !on; root.classList.toggle('crbusy', on); cin.disabled = on; };
   $('[data-crstop]').onclick = () => cppStop();
-  const stopped = '<p class="badt"><b>Programa sustabdyta.</b> Kitą kartą paleidus kompiliatorius vėl pasikraus.</p>';
-  const failMsg = r => `<p class="badt">⚠ ${esc(r.fail)}</p><p class="muted small">Jei mokyklos tinklas blokuoja kompiliatoriaus atsisiuntimą, programą paleisk savo C++ aplinkoje ir rezultatą įklijuok rankiniu būdu.</p>`;
-  const runOne = async () => {
-    pop(null); busy(true); out.textContent = ''; out.className = 'crout'; ed.mark([]);
-    otabs.hidden = true; OL = []; lastErr = {}; drawTabs();
-    const r = await cppRun(srcMap(), [mk(inp.value)], stage); busy(false);
+  const stopped = '<p class="badt"><b>Programa sustabdyta.</b></p>';
+  const failMsg = r => `<p class="badt">⚠ ${esc(r.fail)}</p><p class="muted small">Jei mokyklos tinklas blokuoja kompiliatoriaus atsisiuntimą, programą paleisk savo C++ aplinkoje.</p>`;
+  // ---------- Interaktyvi konsolė ----------
+  let stdinAcc = '', typed = [], sample = mode === 'con' ? cppTxt(opts.input) : '';
+  const render = (so, reads) => {
+    let h = '', last = 0;
+    (reads || []).forEach((r, k) => { if (k < typed.length) { h += esc(so.slice(last, r[0])) + `<span class="cecho">${esc(typed[k])}</span>\n`; last = r[0]; } });
+    h += esc(so.slice(last)); out.className = 'crout'; out.innerHTML = h; con.scrollTop = con.scrollHeight;
+  };
+  const showMade = made => {
+    const names = Object.keys(made || {});
+    names.forEach(n => { const k = files.findIndex(f => f.n === n); if (k >= 0) { if (files[k].out || isSrc(n)) files[k].t = made[n]; else { files[k].t = made[n]; } files[k].fresh = k !== curF; if (k === curF) { ta.value = made[n]; ed.sync(); } } else if (!isSrc(n)) files.push({ n, t: made[n], out: true, fresh: true }); });
+    drawTabs();
+    $('.cfiles').innerHTML = names.length ? `<p>Programa sukūrė ar pakeitė: ${names.map(n => `<button type="button" class="cfile" data-cfo="${esc(n)}">${I('file')}${esc(n)}</button>`).join(' ')}</p>` : '';
+    $('.cfiles').querySelectorAll('[data-cfo]').forEach(b => b.onclick = () => { const k = files.findIndex(f => f.n === b.dataset.cfo); if (k >= 0) openF(k); });
+  };
+  const runConsole = async fresh => {
+    pop(null);
+    if (fresh) { stdinAcc = ''; typed = []; }
+    busy(true); if (fresh) { out.textContent = ''; out.className = 'crout'; $('.cfiles').innerHTML = ''; } cinrow.hidden = true; lastErr = {}; ed.mark([]); drawTabs();
+    const r = await cppRun(srcMap(), [{ stdin: stdinAcc, file: null, inName, outName, extra: dataFiles(), inter: !fresh || true }], stage); busy(false);
     if (r.stopped) { st.innerHTML = stopped; return null; }
     if (r.fail) { st.innerHTML = failMsg(r); return null; }
-    if (r.cerr) { st.innerHTML = cerrHTML(r.cerr); out.textContent = 'Programa nepaleista – pataisyk klaidas.'; out.classList.add('empty'); return null; }
-    if (r.timeout) { st.innerHTML = `<p class="badt"><b>Programa vykdoma per ilgai</b> (daugiau nei ${CPP_RUN_MS / 1000} s) ir buvo sustabdyta. Galbūt ciklas niekada nesibaigia arba programa laukia duomenų, kurių nėra.</p>`; return null; }
-    const x = r.res[0], txt = shown(x);
-    setOuts(x); if (!OL.length) { out.textContent = '(programa nieko neišvedė)'; out.className = 'crout empty'; } else if (OL[0][2]) { out.classList.add('fresh'); setTimeout(() => out.classList.remove('fresh'), 700); }
-    const others = Object.keys(x.made || {}).filter(n => n !== outName);
+    if (r.cerr) { st.innerHTML = cerrHTML(r.cerr); out.textContent = 'Programa nepaleista – pataisyk klaidas.'; out.className = 'crout empty'; return null; }
+    if (r.timeout) { st.innerHTML = `<p class="badt"><b>Programa vykdoma per ilgai</b> (daugiau nei ${CPP_RUN_MS / 1000} s) ir buvo sustabdyta. Galbūt ciklas niekada nesibaigia.</p>`; return null; }
+    const x = r.res[0];
+    render(x.stdout, x.reads);
+    if (x.need) {
+      st.innerHTML = `<p class="cwait">${I('keyboard')} Programa laukia duomenų – įrašyk konsolėje ir spausk <kbd>Enter</kbd>.</p>`;
+      cinrow.hidden = false; setTimeout(() => cin.focus(), 20); con.scrollTop = con.scrollHeight; return null;
+    }
     let msg = `<p class="okt">✓ Programa baigė darbą per ${x.ms} ms.</p>`;
-    if (others.length) msg += `<p class="muted small">Programa sukūrė ar pakeitė failus: ${others.map(n => `<code>${esc(n)}</code>`).join(', ')} – juos matysi rezultatų skiltyje.</p>`;
     if (x.crash) msg = `<p class="badt"><b>Programa nutrūko vykdymo metu</b> (pvz., išėjimas už masyvo ribų ar dalyba iš nulio).</p><code class="crraw">${esc(x.crash.slice(0, 200))}</code>`;
     else if (x.code) msg = `<p class="badt">Programa baigėsi su kodu ${x.code}.</p>`;
-    if (mode === 'file' && x.fout == null) msg += `<p class="warnbox">Failas <code>${outName}</code> nesukurtas. Ar programoje yra <code>ofstream fout("${outName}");</code>?${x.stdout ? ' Programa rašė į ekraną – gal reikia pasirinkti „Klaviatūra“?' : ''}</p>`;
-    if (mode === 'file' && x.stdout && x.fout != null) msg += `<details><summary>Programa dar išvedė į ekraną</summary><pre class="crraw">${esc(x.stdout.slice(0, 5000))}</pre></details>`;
-    if (mode === 'con' && !x.stdout && x.fout != null) msg += `<p class="warnbox">Programa rašė į failą <code>${outName}</code>, ne į ekraną. Pasirink „Failai“.</p>`;
+    if (/ofstream|fopen|freopen/.test(srcMap()['main.cpp'] || '') && !Object.keys(x.made || {}).length && !x.crash) msg += `<p class="warnbox">Programa nesukūrė jokio failo. Patikrink failo vardą <code>ofstream fout("${outName}");</code></p>`;
     if (r.warn && /warning:/.test(r.warn)) msg += `<details><summary>Kompiliatoriaus įspėjimai</summary>${cppDiagHTML(r.warn)}</details>`;
     st.innerHTML = msg;
-    opts.onResult && opts.onResult({ out: txt, input: inp.value, mode });
-    return txt;
+    if (!x.stdout && !typed.length) { out.textContent = Object.keys(x.made || {}).length ? '(į ekraną nieko neišvesta – rezultatai faile)' : '(programa nieko neišvedė)'; out.className = 'crout empty'; }
+    showMade(x.made);
+    const res = mode === 'file' ? (x.made || {})[outName] ?? x.fout ?? '' : x.stdout;
+    opts.onResult && opts.onResult({ out: res || '', input: mode === 'file' ? inText() : stdinAcc, mode });
+    return res;
   };
-  $('[data-crrun]').onclick = runOne;
+  cin.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); typed.push(cin.value); stdinAcc += cin.value + '\n'; cin.value = ''; runConsole(false); } });
+  $('[data-cineof]').onclick = async () => { cinrow.hidden = true; busy(true); const r = await cppRun(srcMap(), [{ stdin: stdinAcc, file: null, inName, outName, extra: dataFiles(), inter: false }], stage); busy(false); if (r.res) { const x = r.res[0]; render(x.stdout, x.reads); st.innerHTML = `<p class="okt">✓ Programa baigė darbą per ${x.ms} ms.</p>`; showMade(x.made); } };
+  const sb = $('[data-csample]'); if (sb) sb.onclick = async () => { const L = String(sample || '').replace(/\n$/, '').split('\n'); stdinAcc = L.join('\n') + '\n'; typed = L; await runConsole(false); };
+  $('[data-crrun]').onclick = () => runConsole(true);
   const tb = $('[data-crtest]');
   if (tb && T) tb.onclick = async () => {
-    pop(null); busy(true); out.textContent = ''; ed.mark([]);
+    pop(null); busy(true); out.textContent = ''; cinrow.hidden = true; lastErr = {}; ed.mark([]); drawTabs();
     const tests = opts.tests ? opts.tests.map(x => [x.name, x.input, x.exp, x.hidden]) : [['Pavyzdys', T.sample], ['Mažas testas', T.gen(false)], ['Mažas testas 2', T.gen(false)], ['Didelis testas', T.gen(true)]];
-    otabs.hidden = true; lastErr = {}; drawTabs();
     const r = await cppRun(srcMap(), tests.map(x => mk(x[1])), stage); busy(false);
     if (r.stopped) { st.innerHTML = stopped; return; }
     if (r.fail) { st.innerHTML = failMsg(r); return; }
     if (r.cerr) { st.innerHTML = cerrHTML(r.cerr); return; }
     if (r.timeout) { st.innerHTML = `<p class="badt"><b>${esc(tests[r.k || 0][0])}: programa vykdoma per ilgai</b> ir buvo sustabdyta.</p>`; return; }
+    const shown = x => mode === 'file' ? (x.fout != null ? x.fout : '') : x.stdout;
     const rows = r.res.map((x, i) => { const exp = tests[i][2] != null ? tests[i][2] : T.solve(tests[i][1]), got = shown(x), c = compareOut(exp, got || ''); return { name: tests[i][0], c, x, exp, got, input: tests[i][1], hidden: tests[i][3] }; });
     const allOk = rows.every(z => z.c.ok && !z.x.crash), nOk = rows.filter(z => z.c.ok && !z.x.crash).length;
     st.innerHTML = `<div class="crsum ${allOk ? 'ok' : 'bad'}"><b>${allOk ? '✓ Visi testai teisingi!' : `Teisingi ${nOk} iš ${rows.length} testų`}</b><span class="crdotsr">${rows.map(z => `<i class="${z.c.ok && !z.x.crash ? 'ok' : 'bad'}" title="${esc(z.name)}"></i>`).join('')}</span></div><div class="crtests">${rows.map(z => `<div class="trow ${z.c.ok ? 'ok' : 'bad'}"><b>${z.c.ok ? '✓' : '✗'} ${esc(z.name)}</b> – ${z.x.crash ? 'programa nutrūko' : `sutampa ${z.c.same} iš ${z.c.total} eilučių`}${z.c.ok ? '' : z.hidden ? ' <small class="muted">(paslėptas testas – duomenys nerodomi)</small>' : `<details><summary>Rodyti duomenis ir rezultatus</summary><div class="io3"><div><h4>Duomenys</h4><pre class="tall">${esc(z.input)}</pre></div><div><h4>Laukta</h4><pre class="tall">${esc(z.exp)}</pre></div><div><h4>Gauta</h4><pre class="tall">${esc(z.got || '')}</pre></div></div></details>`}</div>`).join('')}</div>`;
     out.textContent = rows[0].got || ''; out.className = 'crout' + (rows[0].got ? '' : ' empty');
     opts.onTests && opts.onTests(allOk, rows);
   };
-  drawTabs();
-  return { get code() { commit(); return files[0].t; }, set code(v) { if (curF !== 0) openF(0); ta.value = v; ta.dispatchEvent(new Event('input')); }, get files() { commit(); return files.map(f => ({ n: f.n, t: f.t })); }, set input(v) { inp.value = cppTxt(v); }, get mode() { return mode; }, setMode, run: runOne };
+  function setMode(m) { mode = m === 'con' ? 'con' : 'file'; if (mode === 'file' && !files.some(f => f.n === inName)) { files.splice(1, 0, { n: inName, t: '' }); drawTabs(); } opts.onMode && opts.onMode(mode); }
+  drawTabs(); ta.dataset.plain = '';
+  return { get code() { commit(); return files[0].t; }, set code(v) { if (curF !== 0) openF(0); ta.value = v; ta.dispatchEvent(new Event('input')); }, get files() { commit(); return files.filter(f => !f.out).map(f => ({ n: f.n, t: f.t })); },
+    set input(v) { if (mode === 'file') { const k = files.findIndex(f => f.n === inName); if (k >= 0) { files[k].t = cppTxt(v); if (k === curF) { ta.value = files[k].t; ed.sync(); } } } else sample = cppTxt(v); }, get mode() { return mode; }, setMode, run: () => runConsole(true) };
 }
+
 // ---------- Atskiras puslapis #kompiliatorius ----------
 function cppPage() {
-  main.innerHTML = `<section class="thead"><p class="kicker">Programavimas</p><h1>C++ kompiliatorius naršyklėje</h1>
-  <p class="lede">Rašyk ir paleisk C++ programas be jokios papildomos programos. Tinka ir failams (<code>Duomenys.txt</code> → <code>Rezultatai.txt</code>), ir klaviatūrai bei ekranui (<code>cin</code>, <code>cout</code>).</p></section><div id="crhost"></div>`;
-  P.cppcode ||= ''; P.cppin ||= '';
-  const R = cppMount(document.getElementById('crhost'), { code: P.cppcode || CPP_START, input: P.cppin || '3 4', mode: P.cppmode || 'file', files: P.cppx || [], onFiles: l => { P.cppx = l.slice(0, 7).map(f => ({ n: f.n, t: f.t.slice(0, 20000) })); clearTimeout(cppPage.t); cppPage.t = setTimeout(save, 800); }, onCode: c => { P.cppcode = c.slice(0, 20000); clearTimeout(cppPage.t); cppPage.t = setTimeout(save, 800); if (typeof liveSync === 'function') liveSync('laisvas', 'Laisvas kompiliatorius', c); }, onMode: m => { P.cppmode = m; }, onResult: r => { P.cppin = r.input.slice(0, 20000); save(); } });
+  main.classList.add('idemain'); document.body.classList.add('idepage');
+  main.innerHTML = `<h1 class="sr-only">C++ kompiliatorius</h1><div id="crhost"></div>`;
+  P.cppcode ||= '';
+  const sv = () => { clearTimeout(cppPage.t); cppPage.t = setTimeout(save, 800); };
+  const fl = (P.cppx || []).slice();
+  if (!fl.some(f => f.n === 'Duomenys.txt')) fl.unshift({ n: 'Duomenys.txt', t: P.cppin || '3 4' });
+  const R = cppMount(document.getElementById('crhost'), { page: true, title: 'Mano projektas', code: P.cppcode || CPP_START, mode: 'file', files: fl, onFiles: l => { P.cppx = l.slice(0, 11).map(f => ({ n: f.n, t: f.t.slice(0, 20000) })); sv(); }, onCode: c => { P.cppcode = c.slice(0, 20000); sv(); if (typeof liveSync === 'function') liveSync('laisvas', 'Laisvas kompiliatorius', c); } });
   if (typeof liveHelpMount === 'function') liveHelpMount(document.getElementById('crhost'), 'laisvas', 'Laisvas kompiliatorius', R);
 }
 
@@ -22544,7 +22706,7 @@ function palBind(root) {
 }
 
 function route() {
-  main.classList.remove('tdwide');
+  main.classList.remove('tdwide', 'idemain'); document.body.classList.remove('idepage');
   const h = location.hash.slice(1) || 'pradzia'; const m = MODS.find(x => x.id === h);
   if (EX && !EX.done && h !== PART[EX.p].ex) { clearInterval(TIMER); EX = null; }
   if (typeof assignLeave === 'function') assignLeave(h);
