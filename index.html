@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('vbe-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>try{var d=document.documentElement;if(localStorage.getItem('vbe-theme')==='dark')d.dataset.theme='dark';var a=localStorage.getItem('vbe-pl'),b=localStorage.getItem('vbe-pd');if(a)d.dataset.pl=a;if(b)d.dataset.pd=b}catch(e){}</script>
 <style>
 /* VOICE: ramus skaitmeninis vadovėlis, aiškus egzamino pasiruošimo įrankis
    IDEA: egzamino taškų lapas – pasirengimas rodomas kaip taškų juosta, padalyta pagal egzamino sritis
@@ -1399,6 +1399,18 @@ html.vt main>*{animation:none}
 .accred div{display:flex;flex-direction:column}.accred span{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.accred b{font-size:16px;word-break:break-all}
 .accred .acpw{font:700 22px "JetBrains Mono",monospace;letter-spacing:.03em;color:var(--pri)}
 .acbox .row button{display:inline-flex;align-items:center;gap:6px}
+.crftabs{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 4px;margin-bottom:-1px;position:relative;z-index:1}.crftabs::-webkit-scrollbar{display:none}
+.crft{display:inline-flex;align-items:center;flex:none;border-radius:10px 10px 0 0;background:var(--plane);background:color-mix(in srgb,#0f172a 8%,var(--plane));border:1px solid var(--line);border-bottom:0}
+.crft button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:0;background:none;box-shadow:none;font:600 12.5px "JetBrains Mono",monospace;color:var(--mut);cursor:pointer}
+.crft .ic{width:14px;height:14px}.crft .crftx{padding:0 8px 0 2px;font-size:15px;color:var(--mut)}.crft .crftx:hover{color:var(--bad)}
+.crft.on{background:#0f172a;border-color:#1e293b}.crft.on button{color:#e2e8f0}.crft.err button:first-child{color:#f87171}
+.crfadd{flex:none;min-height:30px;margin:0 0 3px 4px;padding:0 10px;border-radius:9px;border:1px dashed var(--bd);background:transparent;box-shadow:none;font:600 12.5px inherit;color:var(--pri);cursor:pointer}
+.crcode .cred{border-top-left-radius:0}
+.crqf{display:flex;flex-wrap:wrap;gap:6px;margin:6px 4px 10px}.crqf button{min-height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--plane);box-shadow:none;font:600 12.5px "JetBrains Mono",monospace;cursor:pointer}
+.craddrow{display:flex;gap:6px;margin:0 4px}.craddrow input{flex:1;font-family:"JetBrains Mono",monospace}.craddf .small{margin:6px 4px 0}
+.crotabs{display:flex;gap:3px;padding:4px;background:var(--plane);border-bottom:1px solid var(--line);overflow-x:auto}
+.crotabs button{display:inline-flex;align-items:center;gap:5px;flex:none;min-height:28px;padding:0 9px;border:0;border-radius:7px;background:transparent;box-shadow:none;font:600 12px "JetBrains Mono",monospace;color:var(--mut);cursor:pointer}.crotabs .ic{width:13px;height:13px}
+.crotabs button[aria-selected=true]{background:var(--bg);color:var(--pri);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .cr [hidden]{display:none!important}
 .cr{--crfs:14px;position:relative;border-radius:18px;background:var(--bg);border:1px solid var(--line);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);box-shadow:0 24px 60px -34px rgba(20,30,60,.45);padding:0;margin:14px 0;overflow:visible}
 .crbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--plane),var(--bg));background:linear-gradient(180deg,color-mix(in srgb,var(--plane) 70%,var(--bg)),var(--bg));border-radius:18px 18px 0 0}
@@ -1715,6 +1727,48 @@ body.prmode{overflow:hidden}
 /* šviesi tema: švelnesni šešėliai ir daugiau gylio */
 :root:not([data-theme=dark]) body{background-image:radial-gradient(1000px 480px at 6% -10%,rgba(99,102,241,.14),transparent 70%),radial-gradient(800px 420px at 104% 0%,rgba(6,182,212,.12),transparent 70%),radial-gradient(900px 600px at 50% 120%,rgba(139,92,246,.07),transparent 70%)}
 :root:not([data-theme=dark]) :is(.ncard,.qact a,.dact,.stat,.gtcard,.ftile):hover{box-shadow:0 18px 36px -20px rgba(30,41,90,.35),0 0 0 1px transparent;box-shadow:0 18px 36px -20px rgba(30,41,90,.35),0 0 0 1px color-mix(in srgb,var(--pri) 18%,transparent)}
+
+/* ===== Spalvų deriniai (pasirenkami Sąrankoje) ===== */
+:root:not([data-theme=dark])[data-pl="2"]{--pri:#047857;--prih:#065f46;--prisoft:#e3f6ee;--pribg:#047857;--grad:linear-gradient(135deg,#059669 0%,#0d9488 50%,#06b6d4 100%)}
+:root:not([data-theme=dark])[data-pl="2"] body{background-image:radial-gradient(1000px 480px at 6% -10%,rgba(16,185,129,.14),transparent 70%),radial-gradient(800px 420px at 104% 0%,rgba(6,182,212,.12),transparent 70%)}
+:root:not([data-theme=dark])[data-pl="2"] .top,:root:not([data-theme=dark])[data-pl="2"] .tdhero{background:linear-gradient(100deg,#052e2b 0%,#065f46 40%,#0f766e 75%,#0e7490 100%)!important}
+:root:not([data-theme=dark])[data-pl="2"] .top .topnav a.on,:root:not([data-theme=dark])[data-pl="2"] .top .topnav .tdd.on>summary,:root:not([data-theme=dark])[data-pl="2"] .top .logo b,:root:not([data-theme=dark])[data-pl="2"] .tdcls button.on{color:#065f46!important}
+:root:not([data-theme=dark])[data-pl="3"]{--pri:#7c3aed;--prih:#6d28d9;--prisoft:#f1eafe;--pribg:#7c3aed;--grad:linear-gradient(135deg,#7c3aed 0%,#a855f7 50%,#ec4899 100%)}
+:root:not([data-theme=dark])[data-pl="3"] body{background-image:radial-gradient(1000px 480px at 6% -10%,rgba(168,85,247,.14),transparent 70%),radial-gradient(800px 420px at 104% 0%,rgba(236,72,153,.10),transparent 70%)}
+:root:not([data-theme=dark])[data-pl="3"] .top,:root:not([data-theme=dark])[data-pl="3"] .tdhero{background:linear-gradient(100deg,#2e1065 0%,#5b21b6 40%,#7e22ce 75%,#be185d 100%)!important}
+:root:not([data-theme=dark])[data-pl="3"] .top .topnav a.on,:root:not([data-theme=dark])[data-pl="3"] .top .topnav .tdd.on>summary,:root:not([data-theme=dark])[data-pl="3"] .top .logo b,:root:not([data-theme=dark])[data-pl="3"] .tdcls button.on{color:#6d28d9!important}
+:root:not([data-theme=dark])[data-pl="4"]{--pri:#0369a1;--prih:#075985;--prisoft:#e0f2fe;--pribg:#0369a1;--grad:linear-gradient(135deg,#0284c7 0%,#06b6d4 55%,#f59e0b 100%)}
+:root:not([data-theme=dark])[data-pl="4"] body{background-image:radial-gradient(1000px 480px at 6% -10%,rgba(14,165,233,.14),transparent 70%),radial-gradient(800px 420px at 104% 0%,rgba(251,191,36,.10),transparent 70%)}
+:root:not([data-theme=dark])[data-pl="4"] .top,:root:not([data-theme=dark])[data-pl="4"] .tdhero{background:linear-gradient(100deg,#082f49 0%,#0c4a6e 40%,#0369a1 75%,#0891b2 100%)!important}
+:root:not([data-theme=dark])[data-pl="4"] .top .topnav a.on,:root:not([data-theme=dark])[data-pl="4"] .top .topnav .tdd.on>summary,:root:not([data-theme=dark])[data-pl="4"] .top .logo b,:root:not([data-theme=dark])[data-pl="4"] .tdcls button.on{color:#075985!important}
+:root:not([data-theme=dark])[data-pl="5"]{--pri:#b45309;--prih:#92400e;--prisoft:#fdf0dc;--pribg:#c2410c;--grad:linear-gradient(135deg,#d97706 0%,#ea580c 55%,#dc2626 100%)}
+:root:not([data-theme=dark])[data-pl="5"] body{background-image:radial-gradient(1000px 480px at 6% -10%,rgba(245,158,11,.14),transparent 70%),radial-gradient(800px 420px at 104% 0%,rgba(239,68,68,.08),transparent 70%)}
+:root:not([data-theme=dark])[data-pl="5"] .top,:root:not([data-theme=dark])[data-pl="5"] .tdhero{background:linear-gradient(100deg,#2a1608 0%,#7c2d12 40%,#c2410c 75%,#d97706 100%)!important}
+:root:not([data-theme=dark])[data-pl="5"] .top .topnav a.on,:root:not([data-theme=dark])[data-pl="5"] .top .topnav .tdd.on>summary,:root:not([data-theme=dark])[data-pl="5"] .top .logo b,:root:not([data-theme=dark])[data-pl="5"] .tdcls button.on{color:#92400e!important}
+:root[data-theme=dark][data-pd="2"]{--page:#0b0f0f;--bg:#141a1a;--plane:#1b2424;--line:#2a3636;--off:#222c2c;--hov:#1c2626;--pri:#5eead4;--prih:#99f6e4;--prisoft:#12332f;--pribg:#0f766e;--grad:linear-gradient(135deg,#10b981,#14b8a6 50%,#5eead4)}
+:root[data-theme=dark][data-pd="2"] body{background-color:#0b0f0f;background-image:radial-gradient(1000px 520px at 6% -10%,rgba(16,185,129,.18),transparent 70%),radial-gradient(800px 460px at 104% 0%,rgba(45,212,191,.12),transparent 70%)}
+:root[data-theme=dark][data-pd="2"] .top,:root[data-theme=dark][data-pd="2"] .tdhero{background:linear-gradient(100deg,#062a26 0%,#0f4f47 45%,#0e7a6a 80%,#14967f 100%)!important}
+:root[data-theme=dark][data-pd="2"] .top .topnav a.on,:root[data-theme=dark][data-pd="2"] .top .topnav .tdd.on>summary,:root[data-theme=dark][data-pd="2"] .tdcls button.on{color:#0f766e!important}
+:root[data-theme=dark][data-pd="3"]{--page:#100b1a;--bg:#1a1328;--plane:#231a36;--line:#352850;--off:#2b2142;--hov:#241b38;--pri:#d8b4fe;--prih:#e9d5ff;--prisoft:#33204f;--pribg:#7e22ce;--grad:linear-gradient(135deg,#a855f7,#d946ef 50%,#ec4899)}
+:root[data-theme=dark][data-pd="3"] body{background-color:#100b1a;background-image:radial-gradient(1000px 520px at 6% -10%,rgba(168,85,247,.24),transparent 70%),radial-gradient(800px 460px at 104% 0%,rgba(236,72,153,.15),transparent 70%)}
+:root[data-theme=dark][data-pd="3"] .top,:root[data-theme=dark][data-pd="3"] .tdhero{background:linear-gradient(100deg,#2a0f4a 0%,#4c1d95 45%,#7e22ce 75%,#be185d 100%)!important}
+:root[data-theme=dark][data-pd="3"] .top .topnav a.on,:root[data-theme=dark][data-pd="3"] .top .topnav .tdd.on>summary,:root[data-theme=dark][data-pd="3"] .tdcls button.on{color:#7e22ce!important}
+:root[data-theme=dark][data-pd="4"]{--page:#05131a;--bg:#0c1e28;--plane:#112834;--line:#1d3a4a;--off:#16303e;--hov:#122a37;--pri:#67e8f9;--prih:#a5f3fc;--prisoft:#0f3445;--pribg:#0e7490;--grad:linear-gradient(135deg,#0ea5e9,#06b6d4 50%,#fbbf24)}
+:root[data-theme=dark][data-pd="4"] body{background-color:#05131a;background-image:radial-gradient(1000px 520px at 6% -10%,rgba(14,165,233,.22),transparent 70%),radial-gradient(800px 460px at 104% 0%,rgba(251,191,36,.10),transparent 70%)}
+:root[data-theme=dark][data-pd="4"] .top,:root[data-theme=dark][data-pd="4"] .tdhero{background:linear-gradient(100deg,#062538 0%,#0b4a6b 45%,#0e7490 80%,#0891b2 100%)!important}
+:root[data-theme=dark][data-pd="4"] .top .topnav a.on,:root[data-theme=dark][data-pd="4"] .top .topnav .tdd.on>summary,:root[data-theme=dark][data-pd="4"] .tdcls button.on{color:#0e7490!important}
+:root[data-theme=dark][data-pd="5"]{--page:#110e0c;--bg:#1b1714;--plane:#24201b;--line:#3a322a;--off:#2c2620;--hov:#26211c;--pri:#fbbf24;--prih:#fcd34d;--prisoft:#3a2c12;--pribg:#c2410c;--grad:linear-gradient(135deg,#f59e0b,#f97316 55%,#ef4444)}
+:root[data-theme=dark][data-pd="5"] body{background-color:#110e0c;background-image:radial-gradient(1000px 520px at 6% -10%,rgba(245,158,11,.18),transparent 70%),radial-gradient(800px 460px at 104% 0%,rgba(239,68,68,.10),transparent 70%)}
+:root[data-theme=dark][data-pd="5"] .top,:root[data-theme=dark][data-pd="5"] .tdhero{background:linear-gradient(100deg,#2a1608 0%,#5a2d0c 45%,#9a3412 80%,#c2410c 100%)!important}
+:root[data-theme=dark][data-pd="5"] .top .topnav a.on,:root[data-theme=dark][data-pd="5"] .top .topnav .tdd.on>summary,:root[data-theme=dark][data-pd="5"] .tdcls button.on{color:#c2410c!important}
+.palh{margin:14px 0 2px;font-size:16px}.palrow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0 16px}
+.palsw{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--bg);box-shadow:none;cursor:pointer;text-align:left;color:var(--ink);font:600 13.5px inherit}
+.palsw:hover{border-color:var(--line);border-color:color-mix(in srgb,var(--pri) 45%,var(--line))}.palsw[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 3px transparent;box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 25%,transparent)}
+.palprev{display:block;width:100%;position:relative;height:74px;border-radius:9px;overflow:hidden;background:var(--pb)}.palprev i{position:absolute;left:0;right:0;top:0;height:18px;background:var(--pt)}
+.palprev b{position:absolute;left:8px;top:26px;width:46%;height:8px;border-radius:4px;background:var(--pa)}.palprev s{position:absolute;left:8px;right:8px;bottom:8px;height:22px;border-radius:6px;background:var(--pc);border:1px solid rgba(127,127,127,.25)}
+.palprev u{position:absolute;right:8px;top:24px;width:26px;height:12px;border-radius:6px;background:var(--pg)}
+.palsw small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+@media (max-width:700px){.palrow{grid-template-columns:repeat(2,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -20449,6 +20503,7 @@ function settingsPage() {
   main.innerHTML = `<section class="thead"><h1>Sąranka</h1><p class="lede">Susidėliokite svetainę sau: klasė, ką rodyti pradžioje ir išvaizda. Nustatymai išsaugomi${ME ? ' jūsų paskyroje ir galioja visuose įrenginiuose' : ' šioje naršyklėje'}.</p></section>
   <section class="psec"><h2>Mano klasė</h2>${typeof pickerHTML === 'function' ? pickerHTML(mp) : ''}
     </section>
+  ${typeof palHTML === 'function' ? palHTML() : ''}
   <section class="psec"><h2>Pradžia ir darbas</h2>
     <label class="axrow"><span><b>Atidarius svetainę rodyti</b></span><select id="sstart">${starts.map(([v, l]) => `<option value="${v}" ${(P.start || '') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
     <label class="axrow"><span><b>Temos klausimai</b></span><select id="sqv"><option value="one" ${P.qv !== 'list' ? 'selected' : ''}>Po vieną ekrane</option><option value="list" ${P.qv === 'list' ? 'selected' : ''}>Visi sąraše</option></select></label>
@@ -20458,6 +20513,8 @@ function settingsPage() {
   ${teach ? `<section class="psec"><h2>Pritaikytų programų peržiūra</h2><p>Pažiūrėkite, kokius klausimus, užduotis, kontrolinius ir egzaminus mato mokinys, kuriam paskirta pritaikyta ar individualizuota programa. Peržiūra galioja tik šioje naršyklės kortelėje, mokinių duomenys nekeičiami.</p><div class="row">${PROGS.filter(x => x.k).map(x => `<button type="button" data-pv="${x.k}">👁 ${x.t}</button>`).join('')}</div></section>` : ''}
   <section class="psec"><h2>Įvadas</h2><p>Trumpas pristatymas, kaip naudotis svetaine.</p><div class="row"><button type="button" id="stour">▶ Paleisti įvadą iš naujo</button></div></section>`;
   if (typeof pickerHTML === 'function') main.querySelectorAll('[data-mg]').forEach(b => b.onclick = () => { P.mg = String(b.dataset.mg); save(); navRefresh(); settingsPage(); });
+  if (typeof palBind === 'function') palBind(main);
+  if (location.hash === '#nustatymai' && settingsPage.toPal) { settingsPage.toPal = false; setTimeout(() => document.getElementById('spalvos')?.scrollIntoView({ behavior: 'smooth' }), 50); }
   const on = (id, f) => { const e = document.getElementById(id); if (e) e.onchange = () => f(e); };
   on('sstart', e => { P.start = e.value; save(); });
   on('sqv', e => { P.qv = e.value; save(); });
@@ -21309,7 +21366,9 @@ self.onmessage = async ({ data: m }) => {
     self.postMessage({ type: 'stage', s: 'compile' });
     let diag = ''; const dec = new TextDecoder(); let out;
     try {
-      out = await C.runClang(['clang++', '-std=c++17', '-O1', '-fno-exceptions', '-Wall', '-Wno-unused-variable', '-Wno-unused-but-set-variable', '-Wno-sign-compare', 'main.cpp', '-o', 'prog.wasm'], { 'main.cpp': m.code },
+      const SRC = typeof m.code === 'string' ? { 'main.cpp': m.code } : m.code;
+      const CPPS = Object.keys(SRC).filter(n => /\.(cpp|cc|cxx)$/i.test(n));
+      out = await C.runClang(['clang++', '-std=c++17', '-O1', '-fno-exceptions', '-Wall', '-Wno-unused-variable', '-Wno-unused-but-set-variable', '-Wno-sign-compare', ...CPPS, '-o', 'prog.wasm'], SRC,
         { stderr: b => { if (b) diag += dec.decode(b, { stream: true }); }, stdout: b => { if (b) diag += dec.decode(b, { stream: true }); }, fetchProgress: ev => self.postMessage({ type: 'progress', done: ev.doneLength, total: ev.totalLength }) });
     } catch (e) { self.postMessage({ type: 'cerr', text: diag || String(e && e.message || e) }); return; }
     const mod = await WebAssembly.compile(out['prog.wasm']);
@@ -21321,14 +21380,17 @@ self.onmessage = async ({ data: m }) => {
       let so = '', se = ''; const LIM = 300000, d1 = new TextDecoder(), d2 = new TextDecoder();
       const sout = new ConsoleStdout(b => { if (so.length < LIM) so += d1.decode(b, { stream: true }); });
       const serr = new ConsoleStdout(b => { if (se.length < LIM) se += d2.decode(b, { stream: true }); });
-      const files = I.file != null ? [[I.inName || 'Duomenys.txt', new File(enc.encode(I.file))]] : [];
+      const files = (I.extra || []).map(([n, t]) => [n, new File(enc.encode(t))]);
+      if (I.file != null) files.push([I.inName || 'Duomenys.txt', new File(enc.encode(I.file))]);
+      const given = new Map(files.map(([n, f]) => [n, f.data]));
       const dir = new PreopenDirectory('.', files);
       const wasi = new WASI(['main'], [], [new OpenFile(new File(enc.encode(I.stdin || ''))), sout, serr, dir]);
       const t0 = performance.now(); let code = 0, crash = '';
       try { const inst = await WebAssembly.instantiate(mod, { wasi_snapshot_preview1: wasi.wasiImport }); code = wasi.start(inst); }
       catch (e) { crash = String(e && e.message || e); }
       const f = dir.dir.contents.get(I.outName || 'Rezultatai.txt');
-      res.push({ stdout: so, stderr: se, fout: f ? new TextDecoder().decode(f.data) : null, code, crash, ms: Math.round(performance.now() - t0) });
+      const made = {}; for (const [n, x] of dir.dir.contents) { if (!x || !x.data) continue; if (given.has(n) && given.get(n) === x.data) continue; made[n] = new TextDecoder().decode(x.data).slice(0, 300000); }
+      res.push({ stdout: so, stderr: se, fout: f ? new TextDecoder().decode(f.data) : null, made, code, crash, ms: Math.round(performance.now() - t0) });
     }
     self.postMessage({ type: 'done', res, warn: diag });
   } catch (e) { self.postMessage({ type: 'fail', text: String(e && e.message || e) }); }
@@ -21384,9 +21446,10 @@ const CPP_HINTS = [
 function cppDiagHTML(text) {
   const lines = String(text).split('\n').filter(l => /: (error|warning|fatal error): /.test(l) || /wasm-ld: error/.test(l));
   const items = lines.slice(0, 8).map(l => {
-    const m = /main\.cpp:(\d+):(\d+): (error|warning|fatal error): (.*)$/.exec(l) || [null, null, null, /warning/.test(l) ? 'warning' : 'error', l.replace(/^.*?error: /, '')];
-    let hint = ''; for (const [re, h] of CPP_HINTS) { const mm = re.exec(m[4]); if (mm) { hint = typeof h === 'function' ? h(mm) : h; break; } }
-    return `<li class="${m[3] === 'warning' ? 'warn' : 'bad'}"${m[1] ? ` data-ln="${m[1]}" title="Spausk – parodysiu eilutę kode" tabindex="0"` : ''}>${m[1] ? `<b>${m[1]} eilutė</b> · ` : ''}${m[3] === 'warning' ? 'įspėjimas' : 'klaida'}${hint ? `: ${hint}` : ''}<br><code class="crraw">${esc(m[4])}</code></li>`;
+    const m = /([\w.-]+\.(?:cpp|cc|cxx|h|hpp)):(\d+):(\d+): (error|warning|fatal error): (.*)$/.exec(l) || [null, null, null, null, /warning/.test(l) ? 'warning' : 'error', l.replace(/^.*?error: /, '')];
+    const [, fn, ln, , kind, text] = m, multi = fn && fn !== 'main.cpp';
+    let hint = ''; for (const [re, h] of CPP_HINTS) { const mm = re.exec(text); if (mm) { hint = typeof h === 'function' ? h(mm) : h; break; } }
+    return `<li class="${kind === 'warning' ? 'warn' : 'bad'}"${ln ? ` data-ln="${ln}" data-fn="${esc(fn)}" title="Spausk – parodysiu eilutę kode" tabindex="0"` : ''}>${ln ? `<b>${multi ? esc(fn) + ', ' : ''}${ln} eilutė</b> · ` : ''}${kind === 'warning' ? 'įspėjimas' : 'klaida'}${hint ? `: ${hint}` : ''}<br><code class="crraw">${esc(text)}</code></li>`;
   });
   return items.length ? `<ul class="crdiag">${items.join('')}</ul>` : `<pre class="crraw">${esc(String(text).slice(0, 3000))}</pre>`;
 }
@@ -21427,7 +21490,7 @@ function cppEditor(ta, eo) {
     const n = ta.value.split('\n').length;
     if (gut.childElementCount !== n) gut.innerHTML = Array.from({ length: n }, (_, i) => `<span>${i + 1}</span>`).join('');
     gut.querySelectorAll('.err').forEach(x => x.classList.remove('err')); marks.forEach(L => gut.children[L - 1]?.classList.add('err'));
-    pre.innerHTML = cppHL(ta.value) + '\n\n'; scroll(); place();
+    pre.innerHTML = (ta.dataset.plain ? esc(ta.value) : cppHL(ta.value)) + '\n\n'; scroll(); place();
   };
   const mark = lines => { marks = [...new Set(lines)].filter(L => L > 0); inner.querySelectorAll('.crederr').forEach(x => x.remove()); marks.forEach(L => { const d = document.createElement('i'); d.className = 'crederr'; d.style.top = (pad() + (L - 1) * lh()) + 'px'; d.style.height = lh() + 'px'; inner.appendChild(d); }); sync(); };
   const ins = t => { ta.focus(); let ok = false; try { ok = document.execCommand(t ? 'insertText' : 'delete', false, t); } catch (e) {} if (!ok) { ta.setRangeText(t, ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input')); } };
@@ -21597,6 +21660,9 @@ function cppMount(host, opts) {
       <button type="button" class="crstopb" data-crstop hidden>${I('stop')} Sustabdyti</button>
     </div>
     <div class="crpop crtpl" hidden><b>Pradėk nuo paruošto pavyzdžio</b>${CPP_TPL.map((x, i) => `<button type="button" data-crtpl="${i}"><span>${esc(x[0])}</span><small>${esc(x[1])}</small></button>`).join('')}</div>
+    <div class="crpop craddf" hidden><b>Naujas failas projekte</b><p class="muted small">Pvz., funkcijų failas <code>funkcijos.h</code> ir <code>funkcijos.cpp</code> arba antras duomenų failas.</p>
+      <div class="crqf">${['funkcijos.h', 'funkcijos.cpp', 'Duomenys2.txt', 'Rezultatai2.txt'].map(n => `<button type="button" data-crqf="${n}">${n}</button>`).join('')}</div>
+      <div class="craddrow"><input data-crnewf maxlength="40" placeholder="failo_vardas.cpp" aria-label="Naujo failo vardas"><button type="button" class="pri" data-crmkf>Sukurti</button></div><p class="badt small" data-crferr></p></div>
     <div class="crpop crkeyh" hidden><b>Spartieji klavišai</b><dl>
       <dt><kbd>Ctrl</kbd> + <kbd>Enter</kbd></dt><dd>paleisti programą</dd>
       <dt><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></dt><dd>atitraukti / grąžinti eilutes</dd>
@@ -21607,6 +21673,7 @@ function cppMount(host, opts) {
       <p>Skliaustai ir kabutės užsidaro patys, o po <code>{</code> paspaudus Enter eilutė atitraukiama.</p></div>
     <div class="crgrid">
       <div class="crcode">
+        <div class="crftabs" role="tablist" aria-label="Projekto failai"></div>
         <textarea class="crta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="C++ programos kodas"></textarea>
         <div class="crsym" role="toolbar" aria-label="Simboliai">${CPP_SYM.map(x => `<button type="button" data-crsym="${esc(x)}">${esc(x)}</button>`).join('')}</div>
         <div class="crstat"><span data-crpos>Eil. 1, stulp. 1</span><span data-crcnt></span><span data-crsaved></span><span class="crhint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> – paleisti</span></div>
@@ -21615,6 +21682,7 @@ function cppMount(host, opts) {
         <div class="crpane"><div class="crph"><span class="crl" data-crinl></span><button type="button" class="crib" data-crx="inopen" title="Įkelti duomenų failą iš kompiuterio" aria-label="Įkelti duomenų failą">${I('upload')}</button><button type="button" class="crib crtxt" data-crx="inclr" title="Išvalyti duomenis" aria-label="Išvalyti duomenis">✕</button></div>
           <textarea class="crin" spellcheck="false" rows="6" placeholder="Čia įrašyk duomenis, kuriuos programa skaitys"></textarea></div>
         <div class="crpane"><div class="crph"><span class="crl" data-croutl></span><button type="button" class="crib" data-crx="outcopy" title="Kopijuoti rezultatą" aria-label="Kopijuoti rezultatą">${I('copy')}</button><button type="button" class="crib" data-crx="outsave" title="Atsisiųsti rezultatą" aria-label="Atsisiųsti rezultatą">${I('download')}</button></div>
+          <div class="crotabs" role="tablist" aria-label="Programos sukurti failai" hidden></div>
           <pre class="crout empty" aria-live="polite">Paspausk „Paleisti“ – rezultatas atsiras čia.</pre></div>
       </div>
     </div>
@@ -21630,13 +21698,37 @@ function cppMount(host, opts) {
   setMode(mode);
   host.querySelectorAll('[data-crm]').forEach(b => b.onclick = () => setMode(b.dataset.crm));
   const flash = (t, el) => { el = el || savEl; el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1600); };
-  ta.addEventListener('input', () => { if (opts.onCode) { opts.onCode(ta.value); flash('✓ išsaugota'); } });
-  root.addEventListener('crsave', () => { opts.onCode && opts.onCode(ta.value); if (typeof save === 'function') try { save(); } catch (e) {} flash('✓ išsaugota'); });
+  // ---------- Projekto failai (kaip Code::Blocks) ----------
+  const isSrc = n => /\.(cpp|cc|cxx|h|hpp)$/i.test(n);
+  const files = [{ n: 'main.cpp', t: ta.value }, ...(opts.files || []).filter(f => f && f.n && f.n !== 'main.cpp').slice(0, 7).map(f => ({ n: String(f.n), t: cppTxt(f.t) }))];
+  let curF = 0, lastErr = {};
+  const tabsEl = $('.crftabs');
+  const commit = () => { files[curF].t = ta.value; };
+  const drawTabs = () => { tabsEl.innerHTML = files.map((f, i) => `<span class="crft${i === curF ? ' on' : ''}${lastErr[f.n] ? ' err' : ''}"><button type="button" role="tab" aria-selected="${i === curF}" data-crfi="${i}">${I(isSrc(f.n) ? 'code' : 'file')}${esc(f.n)}</button>${i ? `<button type="button" class="crftx" data-crfx="${i}" title="Pašalinti failą" aria-label="Pašalinti ${esc(f.n)}">×</button>` : ''}</span>`).join('') + (files.length < 8 ? `<button type="button" class="crfadd" data-crfadd title="Pridėti failą į projektą">+ Failas</button>` : ''); };
+  const markCur = () => ed.mark(lastErr[files[curF].n] || []);
+  const openF = i => { commit(); curF = i; ta.value = files[i].t; ta.dataset.plain = isSrc(files[i].n) ? '' : '1'; ta.setAttribute('aria-label', files[i].n); $('.crfile').textContent = files[i].n; ta.scrollTop = 0; ta.setSelectionRange(0, 0); markCur(); drawTabs(); };
+  const filesChanged = () => { opts.onFiles && opts.onFiles(files.slice(1).map(f => ({ n: f.n, t: f.t }))); };
+  const addFile = name => {
+    name = String(name || '').trim(); const err = $('[data-crferr]');
+    if (!/^[A-Za-z0-9_][\w.-]*\.(cpp|cc|h|hpp|txt|dat|in)$/.test(name)) { err.textContent = 'Failo vardas be tarpų ir lietuviškų raidžių, su plėtiniu: .cpp, .h arba .txt'; return; }
+    if (files.some(f => f.n.toLowerCase() === name.toLowerCase())) { err.textContent = 'Toks failas jau yra.'; return; }
+    const base = name.replace(/\.[^.]+$/, '');
+    const t = /\.(h|hpp)$/.test(name) ? `#pragma once\n\n// Funkcijų antraštės (prototipai)\nint suma(int a, int b);\n` : /\.(cpp|cc)$/.test(name) ? `#include "${files.some(f => f.n === base + '.h') ? base + '.h' : 'funkcijos.h'}"\n\nint suma(int a, int b) {\n    return a + b;\n}\n` : '';
+    files.push({ n: name, t }); err.textContent = ''; $('[data-crnewf]').value = ''; pop(null); openF(files.length - 1); filesChanged(); flash('✓ failas sukurtas');
+  };
+  tabsEl.addEventListener('click', e => {
+    const o = e.target.closest('[data-crfi]'), x = e.target.closest('[data-crfx]'), a = e.target.closest('[data-crfadd]');
+    if (o) openF(+o.dataset.crfi);
+    else if (x) { const i = +x.dataset.crfx; if (!confirm(`Pašalinti failą ${files[i].n}?`)) return; commit(); files.splice(i, 1); if (curF >= i) curF = Math.max(0, curF - (curF === i ? curF : 1)); ta.value = files[curF].t; openF(curF); filesChanged(); }
+    else if (a) { e.stopPropagation(); pop('addf'); setTimeout(() => $('[data-crnewf]').focus(), 30); }
+  });
+  ta.addEventListener('input', () => { files[curF].t = ta.value; if (curF === 0) { if (opts.onCode) { opts.onCode(ta.value); flash('✓ išsaugota'); } } else { filesChanged(); flash('✓ išsaugota'); } });
+  root.addEventListener('crsave', () => { commit(); opts.onCode && opts.onCode(files[0].t); filesChanged(); if (typeof save === 'function') try { save(); } catch (e) {} flash('✓ išsaugota'); });
   const dl = (name, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
   const copy = async (t, b) => { try { await navigator.clipboard.writeText(t); } catch (e) { const x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); } catch (er) {} x.remove(); } b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 1200); flash('✓ nukopijuota'); };
-  const pops = { tpl: $('.crtpl'), keys: $('.crkeyh') };
-  const pop = (k, on) => Object.entries(pops).forEach(([n, el]) => { const show = n === k ? (on ?? el.hidden) : false; el.hidden = !show; if (show) el.style.top = ($('.crbar').offsetHeight + 6) + 'px'; $(`[data-crx="${n}"]`).setAttribute('aria-expanded', show); });
-  const setCode = (c, i) => { ta.focus(); ta.select(); ed.ins(c); ta.setSelectionRange(0, 0); ta.scrollTop = 0; if (i != null) inp.value = i; ed.sync(); };
+  const pops = { tpl: $('.crtpl'), keys: $('.crkeyh'), addf: $('.craddf') };
+  const pop = (k, on) => Object.entries(pops).forEach(([n, el]) => { const show = n === k ? (on ?? el.hidden) : false; el.hidden = !show; if (show) el.style.top = ($('.crbar').offsetHeight + 6) + 'px'; $(`[data-crx="${n}"]`)?.setAttribute('aria-expanded', show); });
+  const setCode = (c, i) => { if (curF !== 0 && !$('.crtpl').hidden) openF(0); ta.focus(); ta.select(); ed.ins(c); ta.setSelectionRange(0, 0); ta.scrollTop = 0; if (i != null) inp.value = i; ed.sync(); };
   const full = on => { root.classList.toggle('crfull', on); document.body.classList.toggle('crlock', on); $('[data-crx="full"]').setAttribute('aria-pressed', on); ed.sync(); };
   const fileIn = (el, cb) => { el.onchange = () => { const f = el.files[0]; if (!f) return; if (f.size > 500000) { flash('Failas per didelis'); return; } const r = new FileReader(); r.onload = () => { cb(String(r.result), f.name); el.value = ''; }; r.readAsText(f); }; el.click(); };
   const act = {
@@ -21649,19 +21741,37 @@ function cppMount(host, opts) {
     inopen: () => fileIn($('[data-crf="in"]'), t => { inp.value = t.replace(/\r\n/g, '\n'); flash('✓ duomenys įkelti'); }),
     inclr: () => { inp.value = ''; inp.focus(); },
     outcopy: b => copy(out.classList.contains('empty') ? '' : out.textContent, b),
-    outsave: () => dl(mode === 'file' ? outName : 'isvestis.txt', out.classList.contains('empty') ? '' : out.textContent)
+    outsave: () => dl(osel && osel !== '@scr' ? osel : mode === 'file' ? outName : 'isvestis.txt', out.classList.contains('empty') ? '' : out.textContent)
   };
   host.querySelectorAll('[data-crx]').forEach(b => b.onclick = e => { e.stopPropagation(); act[b.dataset.crx](b); });
+  host.querySelectorAll('[data-crqf]').forEach(b => b.onclick = () => addFile(b.dataset.crqf));
+  $('[data-crmkf]').onclick = () => addFile($('[data-crnewf]').value);
+  $('[data-crnewf]').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); addFile(e.target.value); } };
   host.querySelectorAll('[data-crtpl]').forEach(b => b.onclick = () => { const x = CPP_TPL[+b.dataset.crtpl]; if (ta.value.trim() && ta.value.trim() !== x[3].trim() && !confirm('Pakeisti dabartinį kodą pavyzdžiu? (Grįžti galėsi su Ctrl + Z)')) return; pop(null); setMode(x[2]); setCode(x[3], x[4]); });
   host.querySelectorAll('[data-crsym]').forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => ed.ins(b.dataset.crsym === 'Tab' ? '    ' : b.dataset.crsym); });
   root.addEventListener('click', e => { if (!e.target.closest('.crpop')) pop(null); });
   root.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!pops.tpl.hidden || !pops.keys.hidden) pop(null); else if (root.classList.contains('crfull')) full(false); } });
-  st.addEventListener('click', e => { const li = e.target.closest('[data-ln]'); if (li) ed.goto(+li.dataset.ln); });
-  st.addEventListener('keydown', e => { const li = e.target.closest('[data-ln]'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ed.goto(+li.dataset.ln); } });
-  const errLines = t => [...String(t).matchAll(/main\.cpp:(\d+):\d+: (?:fatal )?error/g)].map(m => +m[1]);
-  const cerrHTML = t => { const L = errLines(t); ed.mark(L); return `<p class="badt"><b>Kompiliavimo klaidos</b> – programa nepaleista.${L.length ? ' Klaidos eilutės kode pažymėtos raudonai, paspausk klaidą – parodysiu, kur ji.' : ''}</p>${cppDiagHTML(t)}`; };
+  const gotoErr = li => { const fi = files.findIndex(f => f.n === (li.dataset.fn || 'main.cpp')); if (fi >= 0 && fi !== curF) openF(fi); ed.goto(+li.dataset.ln); };
+  st.addEventListener('click', e => { const li = e.target.closest('[data-ln]'); if (li) gotoErr(li); });
+  st.addEventListener('keydown', e => { const li = e.target.closest('[data-ln]'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); gotoErr(li); } });
+  const errLines = t => { const o = {}; for (const m of String(t).matchAll(/([\w.-]+\.(?:cpp|cc|cxx|h|hpp)):(\d+):\d+: (?:fatal )?error/g)) (o[m[1]] ||= []).push(+m[2]); return o; };
+  const cerrHTML = t => { lastErr = errLines(t); const L = Object.values(lastErr).flat(); markCur(); drawTabs(); return `<p class="badt"><b>Kompiliavimo klaidos</b> – programa nepaleista.${L.length ? ' Klaidos eilutės kode pažymėtos raudonai, paspausk klaidą – parodysiu, kur ji.' : ''}</p>${cppDiagHTML(t)}`; };
   const stage = (s, m) => { if (s === 'load') st.innerHTML = '<p class="crrun"><span class="crspin"></span> Kraunamas kompiliatorius…</p>'; else if (s === 'progress') { const p = Math.round(m.done / Math.max(1, m.total) * 100); st.innerHTML = `<p class="crrun"><span class="crspin"></span> Kraunamas kompiliatorius… ${p} %</p><i class="crbarp"><b style="width:${p}%"></b></i>`; } else if (s === 'compile') st.innerHTML = '<p class="crrun"><span class="crspin"></span> Kompiliuojama…</p>'; else if (s === 'run') st.innerHTML = `<p class="crrun"><span class="crspin"></span> Vykdoma${m.k ? ` (${m.k + 1} testas)` : ''}…</p>`; };
-  const mk = text => mode === 'file' ? { file: text, stdin: '', inName, outName } : { stdin: text, file: null, inName, outName };
+  const srcMap = () => { commit(); const o = {}; files.filter(f => isSrc(f.n)).forEach(f => { o[f.n] = f.t; }); return o; };
+  const extra = () => files.filter(f => !isSrc(f.n)).map(f => [f.n, f.t]);
+  const mk = text => mode === 'file' ? { file: text, stdin: '', inName, outName, extra: extra() } : { stdin: text, file: null, inName, outName, extra: extra() };
+  // ---------- Programos sukurti failai: skirtukai rezultatų skiltyje ----------
+  const otabs = $('.crotabs'); let OL = [], osel = null;
+  const showOut = k => { osel = k; const o = OL.find(x => x[0] === k) || OL[0]; otabs.querySelectorAll('[data-crot]').forEach(b => b.setAttribute('aria-selected', b.dataset.crot === k)); out.className = 'crout'; if (!o) return; out.textContent = o[2] || '(tuščia)'; if (!o[2]) out.classList.add('empty'); };
+  const setOuts = x => {
+    const made = x.made || {}; OL = [];
+    if (mode === 'file') { if (made[outName] != null) OL.push([outName, outName, made[outName]]); }
+    if (mode === 'con' || x.stdout) OL.push(['@scr', 'Ekranas (cout)', x.stdout || '']);
+    Object.entries(made).forEach(([n, t]) => { if (n !== outName || mode !== 'file') OL.push([n, n, t]); });
+    otabs.hidden = OL.length < 2; otabs.innerHTML = OL.map(([k, n]) => `<button type="button" role="tab" data-crot="${esc(k)}">${k === '@scr' ? I('monitor') : I('file')}${esc(n)}</button>`).join('');
+    otabs.querySelectorAll('[data-crot]').forEach(b => b.onclick = () => showOut(b.dataset.crot));
+    if (OL.length) showOut(OL[0][0]);
+  };
   const shown = r => mode === 'file' ? (r.fout != null ? r.fout : '') : r.stdout;
   const busy = on => { host.querySelectorAll('[data-crrun],[data-crtest]').forEach(b => { b.disabled = on; }); $('[data-crrun]').hidden = on; $('[data-crstop]').hidden = !on; root.classList.toggle('crbusy', on); };
   $('[data-crstop]').onclick = () => cppStop();
@@ -21669,14 +21779,17 @@ function cppMount(host, opts) {
   const failMsg = r => `<p class="badt">⚠ ${esc(r.fail)}</p><p class="muted small">Jei mokyklos tinklas blokuoja kompiliatoriaus atsisiuntimą, programą paleisk savo C++ aplinkoje ir rezultatą įklijuok rankiniu būdu.</p>`;
   const runOne = async () => {
     pop(null); busy(true); out.textContent = ''; out.className = 'crout'; ed.mark([]);
-    const r = await cppRun(ta.value, [mk(inp.value)], stage); busy(false);
+    otabs.hidden = true; OL = []; lastErr = {}; drawTabs();
+    const r = await cppRun(srcMap(), [mk(inp.value)], stage); busy(false);
     if (r.stopped) { st.innerHTML = stopped; return null; }
     if (r.fail) { st.innerHTML = failMsg(r); return null; }
     if (r.cerr) { st.innerHTML = cerrHTML(r.cerr); out.textContent = 'Programa nepaleista – pataisyk klaidas.'; out.classList.add('empty'); return null; }
     if (r.timeout) { st.innerHTML = `<p class="badt"><b>Programa vykdoma per ilgai</b> (daugiau nei ${CPP_RUN_MS / 1000} s) ir buvo sustabdyta. Galbūt ciklas niekada nesibaigia arba programa laukia duomenų, kurių nėra.</p>`; return null; }
     const x = r.res[0], txt = shown(x);
-    out.textContent = txt || '(programa nieko neišvedė)'; if (!txt) out.classList.add('empty'); else { out.classList.add('fresh'); setTimeout(() => out.classList.remove('fresh'), 700); }
+    setOuts(x); if (!OL.length) { out.textContent = '(programa nieko neišvedė)'; out.className = 'crout empty'; } else if (OL[0][2]) { out.classList.add('fresh'); setTimeout(() => out.classList.remove('fresh'), 700); }
+    const others = Object.keys(x.made || {}).filter(n => n !== outName);
     let msg = `<p class="okt">✓ Programa baigė darbą per ${x.ms} ms.</p>`;
+    if (others.length) msg += `<p class="muted small">Programa sukūrė ar pakeitė failus: ${others.map(n => `<code>${esc(n)}</code>`).join(', ')} – juos matysi rezultatų skiltyje.</p>`;
     if (x.crash) msg = `<p class="badt"><b>Programa nutrūko vykdymo metu</b> (pvz., išėjimas už masyvo ribų ar dalyba iš nulio).</p><code class="crraw">${esc(x.crash.slice(0, 200))}</code>`;
     else if (x.code) msg = `<p class="badt">Programa baigėsi su kodu ${x.code}.</p>`;
     if (mode === 'file' && x.fout == null) msg += `<p class="warnbox">Failas <code>${outName}</code> nesukurtas. Ar programoje yra <code>ofstream fout("${outName}");</code>?${x.stdout ? ' Programa rašė į ekraną – gal reikia pasirinkti „Klaviatūra“?' : ''}</p>`;
@@ -21692,7 +21805,8 @@ function cppMount(host, opts) {
   if (tb && T) tb.onclick = async () => {
     pop(null); busy(true); out.textContent = ''; ed.mark([]);
     const tests = opts.tests ? opts.tests.map(x => [x.name, x.input, x.exp, x.hidden]) : [['Pavyzdys', T.sample], ['Mažas testas', T.gen(false)], ['Mažas testas 2', T.gen(false)], ['Didelis testas', T.gen(true)]];
-    const r = await cppRun(ta.value, tests.map(x => mk(x[1])), stage); busy(false);
+    otabs.hidden = true; lastErr = {}; drawTabs();
+    const r = await cppRun(srcMap(), tests.map(x => mk(x[1])), stage); busy(false);
     if (r.stopped) { st.innerHTML = stopped; return; }
     if (r.fail) { st.innerHTML = failMsg(r); return; }
     if (r.cerr) { st.innerHTML = cerrHTML(r.cerr); return; }
@@ -21703,14 +21817,15 @@ function cppMount(host, opts) {
     out.textContent = rows[0].got || ''; out.className = 'crout' + (rows[0].got ? '' : ' empty');
     opts.onTests && opts.onTests(allOk, rows);
   };
-  return { get code() { return ta.value; }, set code(v) { ta.value = v; ta.dispatchEvent(new Event('input')); }, set input(v) { inp.value = cppTxt(v); }, get mode() { return mode; }, setMode, run: runOne };
+  drawTabs();
+  return { get code() { commit(); return files[0].t; }, set code(v) { if (curF !== 0) openF(0); ta.value = v; ta.dispatchEvent(new Event('input')); }, get files() { commit(); return files.map(f => ({ n: f.n, t: f.t })); }, set input(v) { inp.value = cppTxt(v); }, get mode() { return mode; }, setMode, run: runOne };
 }
 // ---------- Atskiras puslapis #kompiliatorius ----------
 function cppPage() {
   main.innerHTML = `<section class="thead"><p class="kicker">Programavimas</p><h1>C++ kompiliatorius naršyklėje</h1>
   <p class="lede">Rašyk ir paleisk C++ programas be jokios papildomos programos. Tinka ir failams (<code>Duomenys.txt</code> → <code>Rezultatai.txt</code>), ir klaviatūrai bei ekranui (<code>cin</code>, <code>cout</code>).</p></section><div id="crhost"></div>`;
   P.cppcode ||= ''; P.cppin ||= '';
-  const R = cppMount(document.getElementById('crhost'), { code: P.cppcode || CPP_START, input: P.cppin || '3 4', mode: P.cppmode || 'file', onCode: c => { P.cppcode = c.slice(0, 20000); clearTimeout(cppPage.t); cppPage.t = setTimeout(save, 800); if (typeof liveSync === 'function') liveSync('laisvas', 'Laisvas kompiliatorius', c); }, onMode: m => { P.cppmode = m; }, onResult: r => { P.cppin = r.input.slice(0, 20000); save(); } });
+  const R = cppMount(document.getElementById('crhost'), { code: P.cppcode || CPP_START, input: P.cppin || '3 4', mode: P.cppmode || 'file', files: P.cppx || [], onFiles: l => { P.cppx = l.slice(0, 7).map(f => ({ n: f.n, t: f.t.slice(0, 20000) })); clearTimeout(cppPage.t); cppPage.t = setTimeout(save, 800); }, onCode: c => { P.cppcode = c.slice(0, 20000); clearTimeout(cppPage.t); cppPage.t = setTimeout(save, 800); if (typeof liveSync === 'function') liveSync('laisvas', 'Laisvas kompiliatorius', c); }, onMode: m => { P.cppmode = m; }, onResult: r => { P.cppin = r.input.slice(0, 20000); save(); } });
   if (typeof liveHelpMount === 'function') liveHelpMount(document.getElementById('crhost'), 'laisvas', 'Laisvas kompiliatorius', R);
 }
 
@@ -22381,6 +22496,35 @@ function clsDone(m, close, c, prog, onDone) {
   m.querySelector('[data-cwprint]').onclick = () => { const w = window.open('', '_blank', 'width=700,height=800'); if (!w) return; w.document.write(`<!doctype html><meta charset="utf-8"><title>Kvietimas – ${esc(c.name)}</title><style>body{font:18px system-ui,sans-serif;margin:0;padding:30px}.c{border:3px dashed #4338ca;border-radius:22px;padding:30px 36px;max-width:620px;margin:auto;text-align:center}h1{margin:0 0 6px;font-size:32px}.code{font:800 54px monospace;letter-spacing:.18em;background:#fde047;border-radius:14px;padding:10px 18px;display:inline-block;margin:16px 0}ol{text-align:left;display:inline-block;line-height:1.8}</style><div class="c"><p>Informatika</p><h1>Prisijunk prie klasės ${esc(c.name)}</h1><div class="code">${esc(c.join_code)}</div><ol><li>Atsidaryk <b>${esc(url)}</b></li><li>Spausk <b>Prisijungti → Registruotis</b></li><li>Įrašyk klasės kodą <b>${esc(c.join_code)}</b></li></ol></div><script>print()<\/script>`); w.document.close(); };
   const fin = () => { close(); onDone && onDone(c); };
   m.querySelector('[data-cwopen]').onclick = fin; m.onclick = e => { if (e.target === m) fin(); };
+}
+
+// ===================== Spalvų deriniai šviesiai ir tamsiai temai =====================
+const PALS = {
+  pl: [['1', 'Klasikinis mėlynas', 'numatytasis', '#f3f5f8', '#fff', '#1d4ed8', 'linear-gradient(100deg,#1e1b4b,#312e81 38%,#1d4ed8 78%,#0e7490)', 'linear-gradient(135deg,#4f46e5,#2563eb 45%,#06b6d4)'],
+    ['2', 'Smaragdas', 'žalia ir žydra', '#f3f6f5', '#fff', '#047857', 'linear-gradient(100deg,#052e2b,#065f46 40%,#0f766e 75%,#0e7490)', 'linear-gradient(135deg,#059669,#0d9488 50%,#06b6d4)'],
+    ['3', 'Levanda', 'violetinė ir rožinė', '#f5f3f8', '#fff', '#7c3aed', 'linear-gradient(100deg,#2e1065,#5b21b6 40%,#7e22ce 75%,#be185d)', 'linear-gradient(135deg,#7c3aed,#a855f7 50%,#ec4899)'],
+    ['4', 'Jūra', 'žydra su gintaru', '#f2f6f8', '#fff', '#0369a1', 'linear-gradient(100deg,#082f49,#0c4a6e 40%,#0369a1 75%,#0891b2)', 'linear-gradient(135deg,#0284c7,#06b6d4 55%,#f59e0b)'],
+    ['5', 'Saulėlydis', 'šilta oranžinė', '#f8f5f2', '#fff', '#b45309', 'linear-gradient(100deg,#2a1608,#7c2d12 40%,#c2410c 75%,#d97706)', 'linear-gradient(135deg,#d97706,#ea580c 55%,#dc2626)']],
+  pd: [['1', 'Naktinis indigo', 'numatytasis', '#0a0f1e', '#141b2e', '#93b4ff', 'linear-gradient(100deg,#1b1748,#2f2a80 38%,#1e43b8 78%,#0b7594)', 'linear-gradient(135deg,#6366f1,#3b82f6 45%,#22d3ee)'],
+    ['2', 'Grafitas ir smaragdas', 'rami, akims lengva', '#0b0f0f', '#141a1a', '#5eead4', 'linear-gradient(100deg,#062a26,#0f4f47 45%,#0e7a6a 80%,#14967f)', 'linear-gradient(135deg,#10b981,#14b8a6 50%,#5eead4)'],
+    ['3', 'Violetinis vakaras', 'ryški ir moderni', '#100b1a', '#1a1328', '#d8b4fe', 'linear-gradient(100deg,#2a0f4a,#4c1d95 45%,#7e22ce 75%,#be185d)', 'linear-gradient(135deg,#a855f7,#d946ef 50%,#ec4899)'],
+    ['4', 'Vandenyno gelmė', 'gaivi ir švari', '#05131a', '#0c1e28', '#67e8f9', 'linear-gradient(100deg,#062538,#0b4a6b 45%,#0e7490 80%,#0891b2)', 'linear-gradient(135deg,#0ea5e9,#06b6d4 50%,#fbbf24)'],
+    ['5', 'Šiltas gintaras', 'jauki ir šilta', '#110e0c', '#1b1714', '#fbbf24', 'linear-gradient(100deg,#2a1608,#5a2d0c 45%,#9a3412 80%,#c2410c)', 'linear-gradient(135deg,#f59e0b,#f97316 55%,#ef4444)']]
+};
+const palGet = k => { try { return localStorage.getItem('vbe-' + k) || '1'; } catch (e) { return '1'; } };
+function palSet(k, v) { try { if (v === '1') localStorage.removeItem('vbe-' + k); else localStorage.setItem('vbe-' + k, v); } catch (e) {} if (v === '1') delete document.documentElement.dataset[k]; else document.documentElement.dataset[k] = v; }
+function palHTML() {
+  const row = (k, title, note) => `<h3 class="palh">${title}</h3><p class="muted small">${note}</p><div class="palrow" role="group" aria-label="${title}">${PALS[k].map(([v, n, d, pb, pc, pa, pt, pg]) => `<button type="button" class="palsw" data-pal="${k}" data-pval="${v}" aria-pressed="${palGet(k) === v}" style="--pb:${pb};--pc:${pc};--pa:${pa};--pt:${pt};--pg:${pg}"><span class="palprev" aria-hidden="true"><i></i><b></b><u></u><s></s></span><span>${n}<small>${d}</small></span></button>`).join('')}</div>`;
+  return `<section class="psec" id="spalvos"><h2>Spalvos</h2><p>Išsirinkite spalvų derinį šviesiai ir tamsiai temai atskirai. Pasirinkimas išsaugomas šioje naršyklėje, o temą perjungsite mėnulio arba saulės mygtuku viršuje.</p>
+    ${row('pl', 'Šviesi tema', 'Dienai ir šviesiai klasei.')}${row('pd', 'Tamsi tema', 'Vakarui ir tamsesnei aplinkai.')}</section>`;
+}
+function palBind(root) {
+  (root || document).querySelectorAll('[data-pal]').forEach(b => b.onclick = () => {
+    const k = b.dataset.pal; palSet(k, b.dataset.pval);
+    const dark = document.documentElement.dataset.theme === 'dark';
+    if ((k === 'pd') !== dark) document.getElementById('themebtn')?.click();
+    (root || document).querySelectorAll(`[data-pal="${k}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
 }
 
 function route() {
