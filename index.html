@@ -2028,6 +2028,13 @@ body.qzfs .qzpl span{font-size:clamp(18px,1.6vw,28px)}
 .cptbl tr.done td:nth-child(2){text-decoration:line-through;text-decoration-color:rgba(127,127,127,.6)}
 .cpa{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pri,#2f6fdf);color:#fff;font-weight:700;font-size:13px}
 .cphow{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:0 0 14px;background:var(--bg)}.cphow h3{margin:6px 0}.cphow ol{margin:6px 0 4px;padding-left:20px}.cphow li{margin:3px 0}
+.tour{position:fixed;inset:0;z-index:9999}
+.tourhole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,14,25,.62),0 0 0 3px #ffd400;transition:all .25s ease;pointer-events:none}
+.tour.center .tourhole{box-shadow:0 0 0 9999px rgba(10,14,25,.62)}
+.tourtip{position:fixed;background:var(--bg,#fff);color:var(--ink,#1c2030);border-radius:14px;padding:16px 18px 12px;box-shadow:0 12px 40px rgba(0,0,0,.35);max-width:calc(100vw - 24px);width:360px;transition:top .25s,left .25s}
+.tourtip h3{margin:2px 0 6px;font-size:19px}.tourtip .tourd{margin:0 0 12px;line-height:1.5}.tourtip .tourn{margin:0;font-size:12px;opacity:.65;font-weight:700;letter-spacing:.04em}
+.tourtip .row{gap:6px;align-items:center}
+@media (prefers-reduced-motion:reduce){.tourhole,.tourtip{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -24448,6 +24455,101 @@ function cpDash(cur) {
   }
 }
 { const _tp2 = teacherPage; teacherPage = async function () { await _tp2.apply(this, arguments); try { if (T2.isT() && TV.cur) cpDash(TV.cur); } catch (e) { console.error(e); } }; }
+
+// ===== Ekskursija pirmą kartą prisijungus: atskirai mokiniui ir mokytojui =====
+const TOUR = {
+  find(sel) { if (typeof sel === 'function') return sel(); const el = document.querySelector(sel); return el && el.offsetParent !== null ? el : null; },
+  txt: re => () => [...document.querySelectorAll('.top a, .top button, .top summary, .top [role=button]')].find(e => { if (e.offsetParent === null || !re.test(e.textContent.trim())) return false; const b = e.getBoundingClientRect(); return b.top < 64 && b.height > 0 && b.height < 56 && b.width < 220; }),
+  S: {
+    s: [
+      { t: 'Sveiki! 👋', d: 'Trumpa ekskursija parodys svarbiausias svetainės vietas. Ji užtruks mažiau nei minutę. Bet kada galite ją praleisti.' },
+      { el: () => TOUR.txt(/^Mokytis/)(), t: 'Mokytis', d: 'Čia rasite savo klasės temas: teoriją, klausimus ir užduotis. Pradėkite nuo pirmos neįveiktos temos – ji pažymėta „Toliau“.' },
+      { el: '.top .tdash', t: 'Užduotys', d: 'Čia – mokytojo skirti darbai, kontroliniai ir savitikra prieš kontrolinį. Atsiradus naujai užduočiai, šalia matysite ženklelį.' },
+      { el: '.top a[href="#klaidos"]', t: 'Kartoti', d: 'Klausimai, į kuriuos atsakėte neteisingai, surenkami čia. Pakartokite juos, kol neliks klaidų.' },
+      { el: '.top a[href="#pazanga"]', t: 'Pažanga', d: 'Čia matote, kiek kiekvienos temos jau mokate, ir gautus ženkliukus.' },
+      { el: '.top a[href="#ikelti"]', t: 'Darbai', d: 'Čia įkeliate atliktus darbus mokytojui ir matote jo įvertinimus bei komentarus.' },
+      { el: '.top a[href="#pagalba"]', t: 'Pagalba', d: 'Jei kas neaišku – čia rasite atsakymus. Ekskursiją galite pakartoti iš čia.' },
+      { el: '#themebtn', t: 'Išvaizda', d: 'Šviesi arba tamsi tema. Krumpliaratis šalia – šrifto dydis ir kiti nustatymai.' },
+      { t: 'Viskas! 🎉', d: 'Sėkmės mokantis. Pradėkite nuo skilties „Mokytis“.' }
+    ],
+    t: [
+      { t: 'Sveiki, mokytojau! 👋', d: 'Parodysime svarbiausias vietas. Tai užtruks apie minutę. Bet kada galite praleisti, o vėliau pakartoti iš skilties „Pagalba“.' },
+      { el: '.top .tdash', t: 'Mokytojo skydelis', d: 'Čia vyksta visas darbas su klasėmis. Spauskite „Toliau“ – atidarysime skydelį.', go: 'mokytojas' },
+      { el: () => document.querySelector('[data-newcls]')?.parentElement, t: 'Klasės', d: 'Viršuje perjungiate klases. Mygtuku „Nauja klasė“ sukuriate klasę – mokiniai prisijungia su jos kodu.', go: 'mokytojas' },
+      { el: '[data-tt="plan"]', t: 'Planas', d: 'Kiekvienai klasei pasirinkite dėstomas pasiekimų sritis ir laikotarpį – svetainė sudėlios pamokas pagal savaites.', go: 'mokytojas' },
+      { el: '[data-tt="prep"]', t: 'Pasiruošimas', d: 'Šios ir kitos savaitės pamokos visoms klasėms. Kiekvienai – 15 minučių pasiruošimas: atmintinė, dažnos klaidos ir savitikra.', go: 'mokytojas' },
+      { el: '.t2al', t: 'Kam reikia dėmesio', d: 'Kas nesijungė, kas atsilieka ar kartoja klaidas. Vienu mygtuku galite paskirti kartojimą.', go: 'mokytojas', tab: 'home' },
+      { el: '[data-tt="mok"]', t: 'Mokiniai', d: 'Kiekvieno mokinio pažanga, darbai ir specialiųjų poreikių pritaikymai (juos mato tik mokytojas).', go: 'mokytojas' },
+      { el: '.qact', t: 'Greiti veiksmai', d: 'Nauja užduotis, kontrolinis su peržiūra, viktorina klasei, darbalapis spausdinti ir pamokos įrankiai (laikmatis, grupės).', go: 'mokytojas', tab: 'home' },
+      { el: '[data-tt="paz"]', t: 'Pažymiai', d: 'Visi pažymiai vienoje lentelėje ir atsisiuntimas Excel failu – patogu perkelti į el. dienyną.', go: 'mokytojas' },
+      { t: 'Pasiruošę! 🎉', d: 'Pradėkite nuo klasės sukūrimo ir plano. Ekskursiją galite pakartoti skiltyje „Pagalba“.' }
+    ]
+  },
+  i: 0, role: null, el: null,
+  start(role) {
+    if (document.querySelector('.tour')) return;
+    this.role = role; this.i = 0;
+    document.body.insertAdjacentHTML('beforeend', `<div class="tour" role="dialog" aria-modal="true" aria-labelledby="tourh"><div class="tourhole"></div><div class="tourtip"><p class="tourn"></p><h3 id="tourh"></h3><p class="tourd"></p><div class="row"><button type="button" class="sm" data-tour="skip">Praleisti</button><span style="flex:1"></span><button type="button" class="sm" data-tour="back">← Atgal</button><button type="button" class="sm pri" data-tour="next">Toliau →</button></div></div></div>`);
+    const r = document.querySelector('.tour');
+    r.querySelector('[data-tour=skip]').onclick = () => this.end();
+    r.querySelector('[data-tour=back]').onclick = () => this.show(this.i - 1);
+    r.querySelector('[data-tour=next]').onclick = () => this.show(this.i + 1);
+    this.kh = e => { if (e.key === 'Escape') this.end(); else if (e.key === 'ArrowRight') this.show(this.i + 1); else if (e.key === 'ArrowLeft') this.show(this.i - 1); };
+    this.rh = () => this.place();
+    addEventListener('keydown', this.kh); addEventListener('resize', this.rh); addEventListener('scroll', this.rh, true);
+    this.show(0);
+  },
+  async show(i) {
+    const L = this.S[this.role]; if (i < 0) return; if (i >= L.length) return this.end();
+    this.i = i; const st = L[i];
+    if (st.go && location.hash.slice(1) !== st.go) { location.hash = st.go; }
+    if (st.tab) { const b = document.querySelector(`[data-tt="${st.tab}"]`); if (b && b.getAttribute('aria-current') !== 'true') b.click(); }
+    let el = null;
+    if (st.el) for (let k = 0; k < 40 && !(el = this.find(st.el)); k++) await new Promise(r => setTimeout(r, 100));
+    if (this.i !== i || !document.querySelector('.tour')) return;
+    this.el = el;
+    const r = document.querySelector('.tour');
+    r.querySelector('.tourn').textContent = `${i + 1} iš ${L.length}`;
+    r.querySelector('#tourh').textContent = st.t; r.querySelector('.tourd').textContent = st.d;
+    r.querySelector('[data-tour=back]').hidden = i === 0;
+    r.querySelector('[data-tour=next]').textContent = i === L.length - 1 ? 'Baigti' : 'Toliau →';
+    if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    this.place(); r.querySelector('[data-tour=next]').focus();
+  },
+  place() {
+    const r = document.querySelector('.tour'); if (!r) return;
+    const h = r.querySelector('.tourhole'), tip = r.querySelector('.tourtip'), el = this.el && document.contains(this.el) ? this.el : null;
+    if (!el) { h.style.cssText = 'left:50%;top:40%;width:0;height:0'; tip.style.cssText = 'left:50%;top:40%;transform:translate(-50%,-50%)'; r.classList.add('center'); return; }
+    r.classList.remove('center');
+    const b = el.getBoundingClientRect(), p = 6;
+    h.style.cssText = `left:${b.left - p}px;top:${b.top - p}px;width:${b.width + 2 * p}px;height:${b.height + 2 * p}px`;
+    const tw = Math.min(360, innerWidth - 24), below = b.bottom + 14 + 190 < innerHeight;
+    let x = Math.max(12, Math.min(innerWidth - tw - 12, b.left + b.width / 2 - tw / 2));
+    tip.style.cssText = `left:${x}px;width:${tw}px;${below ? `top:${b.bottom + 14}px` : `top:${Math.max(12, b.top - 14)}px;transform:translateY(-100%)`}`;
+  },
+  end() {
+    document.querySelector('.tour')?.remove();
+    removeEventListener('keydown', this.kh); removeEventListener('resize', this.rh); removeEventListener('scroll', this.rh, true);
+    if (this.role) { P.tour ||= {}; P.tour[this.role] = Date.now(); save(); }
+    this.role = null;
+  },
+  maybe() {
+    try { if (localStorage.getItem('vbe-notour')) return; } catch (e) {}
+    if (!ME || typeof PROF === 'undefined' || !PROF || document.querySelector('.tour') || document.body.classList.contains('qzfs')) return;
+    const role = PROF.role === 'teacher' ? 't' : 's';
+    if ((P.tour || {})[role]) return;
+    const h = location.hash.slice(1) || 'pradzia';
+    if (h === 'pradzia' || (role === 't' && h === 'mokytojas')) setTimeout(() => { if (!(P.tour || {})[role] && (location.hash.slice(1) || 'pradzia') === h) TOUR.start(role); }, 1200);
+  }
+};
+{ const _r3 = route; route = function () {
+    const out = _r3.apply(this, arguments);
+    try {
+      TOUR.maybe();
+      if (location.hash === '#pagalba' && ME) setTimeout(() => { const h = main.querySelector('.thead'); if (h && !h.querySelector('[data-tourgo]')) { h.insertAdjacentHTML('beforeend', '<p><button type="button" class="pri" data-tourgo>🧭 Pradėti ekskursiją iš naujo</button></p>'); h.querySelector('[data-tourgo]').onclick = () => TOUR.start(PROF?.role === 'teacher' ? 't' : 's'); } }, 300);
+    } catch (e) { console.error(e); }
+    return out;
+  }; }
 
 function route() {
   main.classList.remove('tdwide', 'idemain'); document.body.classList.remove('idepage');
