@@ -2015,6 +2015,19 @@ body.qzfs .qzctl .big{font-size:clamp(18px,1.5vw,28px);padding:1.4vh 2.4vw}
 body.qzfs .qzlobby,body.qzfs .qzend{flex:1;overflow:auto}
 body.qzfs .qzlobby .qzbig,body.qzfs .qzend .qzbig{font-size:clamp(40px,6vw,110px)}
 body.qzfs .qzpl span{font-size:clamp(18px,1.6vw,28px)}
+.cphome{margin:14px 0 18px}.cpw h3{margin:10px 0 6px;font-size:16px}
+.cpl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.cpl li{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--pri,#2f6fdf);border-radius:10px;background:var(--bg)}
+.cpl li.done{opacity:.7;border-left-color:#30a46c}.cpl li>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.cpl li span{font-size:14px}.cparea{opacity:.7;font-size:12px}
+.cpl button.on,.cptbl button.on{background:#30a46c;color:#fff;border-color:#30a46c}
+.cpareas{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 14px}
+.cpareas legend{font-weight:700;padding:0 6px}
+.cpbrl{display:flex;flex-wrap:wrap;gap:6px}
+.cptbl td{vertical-align:top}.cptbl td:first-child{white-space:nowrap}.cptbl tr.now td{background:rgba(47,111,223,.1);font-weight:600}.cptbl tr.past td{opacity:.7}.cptbl tr.brk td{background:rgba(127,127,127,.12);font-style:italic}
+.cptbl tr.done td:nth-child(2){text-decoration:line-through;text-decoration-color:rgba(127,127,127,.6)}
+.cpa{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pri,#2f6fdf);color:#fff;font-weight:700;font-size:13px}
+.cphow{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:0 0 14px;background:var(--bg)}.cphow h3{margin:6px 0}.cphow ol{margin:6px 0 4px;padding-left:20px}.cphow li{margin:3px 0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -24309,6 +24322,132 @@ const T2R = { darbalapis: worksheetPage, irankiai: toolsPage, aplankas: portfoli
   }; }
 // nuorodos mokiniui į aplanką ir planą
 if (typeof worksMinePage === 'function') { const _wm = worksMinePage; worksMinePage = async function () { await _wm.apply(this, arguments); const h = main.querySelector('.thead'); if (h && !h.querySelector('[href="#aplankas"]')) h.insertAdjacentHTML('beforeend', '<p><a class="btn" href="#aplankas">📁 Mano darbų aplankas</a></p>'); }; }
+
+// ===== Klasės pusmečio / metų planas pagal pasirinktas pasiekimų sritis ir mokytojo pasiruošimas pamokoms =====
+const CP_AREAS = { A: 'Skaitmeninio turinio kūrimas', B: 'Algoritmai ir programavimas', C: 'Duomenų tyryba ir informacija', D: 'Technologinių problemų sprendimas', E: 'Virtualioji komunikacija ir bendradarbiavimas', F: 'Saugus elgesys' };
+Object.assign(BP_AREAS, CP_AREAS);
+const CP = {
+  mon(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; },
+  key: d => T2.dkey(d),
+  fmt: d => d.toLocaleDateString('lt-LT', { month: 'short', day: 'numeric' }),
+  yr() { const n = new Date(); return n.getMonth() >= 7 ? n.getFullYear() : n.getFullYear() - 1; },
+  defs(per) { const y = CP.yr(); return per === 'II' ? [`${y + 1}-02-02`, `${y + 1}-06-19`] : per === 'I' ? [`${y}-09-01`, `${y + 1}-01-30`] : [`${y}-09-01`, `${y + 1}-06-19`]; },
+  get(cid) { P.cplan ||= {}; return P.cplan[cid] || null; },
+  lessonTitle(m, l, i) { return l.review ? 'Kartojimas ir apibendrinimas' : (l.secs.map(s => s.t).join(', ') || `${i + 1} pamoka`); },
+  lessons(part, areas) {
+    const out = [];
+    planMods(part).forEach(m => { const a = (PM[m.id] || {}).area; if (!areas.includes(a)) return; planLessons(m).forEach((l, i) => out.push({ id: `${m.id}-${i + 1}`, m, i, a, t: CP.lessonTitle(m, l, i) })); });
+    return out;
+  },
+  // savaitės nuo pradžios iki pabaigos, praleidžiant atostogų savaites
+  weeks(c) { const W = [], end = new Date(c.end + 'T00:00:00'), br = new Set(c.breaks || []); for (let d = CP.mon(c.start + 'T00:00:00'); d <= end; d = new Date(d.getTime() + 7 * 864e5)) { const k = CP.key(d); W.push({ k, d: new Date(d), brk: br.has(k) }); } return W; },
+  schedule(cid, part) {
+    const c = CP.get(cid); if (!c) return null;
+    const L = CP.lessons(part, c.areas), W = CP.weeks(c), per = Math.max(1, +c.per || 1), rows = []; let li = 0;
+    W.forEach(w => { if (w.brk) { rows.push({ w, brk: 1 }); return; } for (let s = 0; s < per; s++) { if (li < L.length) rows.push({ w, l: L[li++] }); else rows.push({ w, free: 1 }); } });
+    return { c, rows, L, left: L.length - li, slots: W.filter(w => !w.brk).length * per };
+  }
+};
+function cpWeekHTML(cid, part, wk, label) {
+  const S = CP.schedule(cid, part); if (!S) return '';
+  const R = S.rows.filter(r => r.w.k === wk && r.l);
+  if (!R.length) return '';
+  return `<div class="cpw"><h3>${esc(label)}</h3><ul class="cpl">${R.map(r => { const ps = prepState(r.l.id), done = (S.c.done || {})[r.l.id];
+    return `<li class="${done ? 'done' : ''}"><div><b>${esc(r.l.m.short || r.l.m.title)}</b><span>${esc(r.l.t)}</span><small class="cparea">${r.l.a} · ${esc(CP_AREAS[r.l.a])}</small></div>
+      <div class="row"><a class="btn sm ${ps.k === 'ok' ? '' : 'pri'}" href="#pasiruosk-${r.l.id}">${ps.k === 'ok' ? '✓ Pasiruošta' : '🎓 Pasiruošti'}</a><a class="btn sm" href="#planas-${r.l.m.id}-${r.l.i + 1}">📄 Pamokos planas</a><button type="button" class="sm${done ? ' on' : ''}" data-cpdone="${cid}|${r.l.id}" aria-pressed="${!!done}">${done ? '✓ Pravesta' : 'Pažymėti pravesta'}</button></div></li>`; }).join('')}</ul></div>`;
+}
+function cpBindDone(root, after) { root.querySelectorAll('[data-cpdone]').forEach(b => b.onclick = () => { const [cid, id] = b.dataset.cpdone.split('|'), c = CP.get(cid); if (!c) return; c.done ||= {}; if (c.done[id]) delete c.done[id]; else c.done[id] = Date.now(); save(); after(); }); }
+
+// ---------------------------------------------------------------- skydelio skiltis „Planas“
+function cpPane(cur, box) {
+  const part = clsPart(cur);
+  if (part == null) { box.innerHTML = '<div class="tdph"><h2>Pusmečio planas</h2></div><p class="muted">Šiai klasei nenurodyta, kurios klasės turinį ji mokosi. Pakeiskite tai klasės nustatymuose.</p>'; return; }
+  const c = CP.get(cur.id), all = CP.lessons(part, Object.keys(CP_AREAS)), cnt = a => all.filter(x => x.a === a).length;
+  const per = c?.period || 'I', [ds, de] = CP.defs(per);
+  box.innerHTML = `<div class="tdph"><h2>Pusmečio ar metų planas – ${esc(cur.name)}</h2></div>
+   <p class="muted">Pasirinkite bendrosios programos pasiekimų sritis, kurias šiai klasei dėstote, ir laikotarpį. Svetainė sudėlios pamokas pagal savaites, o pradžios skiltyje kas savaitę matysite, ką dėstyti ir kam pasiruošti.</p>
+   <form id="cpf" class="anf" novalidate>
+    <fieldset class="cpareas"><legend>Pasiekimų sritys (moduliai)</legend>${Object.entries(CP_AREAS).map(([k, n]) => `<label class="ck"><input type="checkbox" value="${k}" ${c ? (c.areas.includes(k) ? 'checked' : '') : (cnt(k) ? 'checked' : '')} ${cnt(k) ? '' : 'disabled'}><span><b>${k}</b> ${esc(n)} <small class="muted">${cnt(k)} pam.</small></span></label>`).join('')}</fieldset>
+    <div class="row"><label>Laikotarpis<select id="cpper"><option value="I" ${per === 'I' ? 'selected' : ''}>I pusmetis</option><option value="II" ${per === 'II' ? 'selected' : ''}>II pusmetis</option><option value="Y" ${per === 'Y' ? 'selected' : ''}>Visi mokslo metai</option></select></label>
+     <label>Pradžia<input type="date" id="cps" value="${esc(c?.start || ds)}"></label><label>Pabaiga<input type="date" id="cpe" value="${esc(c?.end || de)}"></label>
+     <label>Pamokų per savaitę<select id="cpn">${[1, 2, 3].map(n => `<option ${+(c?.per || 1) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
+    <div class="row"><label>Atostogų savaitė (pirmadienis)<input type="date" id="cpbr"></label><button type="button" id="cpbradd" class="sm">Pridėti atostogas</button><span id="cpbrl" class="cpbrl">${(c?.breaks || []).map(k => `<button type="button" class="sm" data-cpbrx="${k}" title="Pašalinti">${CP.fmt(new Date(k + 'T00:00:00'))} ✕</button>`).join('')}</span></div>
+    <div class="row"><button type="submit" class="pri">${c ? 'Atnaujinti planą' : 'Sudaryti planą'}</button><span id="cpmsg" class="muted" aria-live="polite"></span></div>
+   </form><div id="cpout"></div>`;
+  const $ = id => document.getElementById(id); let breaks = (c?.breaks || []).slice();
+  const drawBr = () => { $('cpbrl').innerHTML = breaks.sort().map(k => `<button type="button" class="sm" data-cpbrx="${k}" title="Pašalinti">${CP.fmt(new Date(k + 'T00:00:00'))} ✕</button>`).join(''); $('cpbrl').querySelectorAll('[data-cpbrx]').forEach(b => b.onclick = () => { breaks = breaks.filter(x => x !== b.dataset.cpbrx); drawBr(); }); };
+  drawBr();
+  $('cpper').onchange = () => { const [s, e] = CP.defs($('cpper').value); $('cps').value = s; $('cpe').value = e; };
+  $('cpbradd').onclick = () => { const v = $('cpbr').value; if (!v) return; const k = CP.key(CP.mon(v + 'T00:00:00')); if (!breaks.includes(k)) breaks.push(k); drawBr(); };
+  $('cpf').onsubmit = e => { e.preventDefault(); const areas = [...box.querySelectorAll('.cpareas input:checked')].map(x => x.value);
+    if (!areas.length) return $('cpmsg').textContent = 'Pažymėkite bent vieną sritį.';
+    if (!$('cps').value || !$('cpe').value || $('cpe').value <= $('cps').value) return $('cpmsg').textContent = 'Patikrinkite pradžios ir pabaigos datas.';
+    P.cplan ||= {}; P.cplan[cur.id] = { areas, period: $('cpper').value, start: $('cps').value, end: $('cpe').value, per: +$('cpn').value, breaks, done: c?.done || {} }; save(); cpPane(cur, box); };
+  if (c) cpTable(cur, part, $('cpout'));
+}
+function cpTable(cur, part, out) {
+  const S = CP.schedule(cur.id, part), now = CP.key(CP.mon(new Date()));
+  const dn = S.rows.filter(r => r.l && (S.c.done || {})[r.l.id]).length, tot = S.rows.filter(r => r.l).length, pr = S.rows.filter(r => r.l && prepState(r.l.id).k === 'ok').length;
+  out.innerHTML = `<div class="excard"><div><b>${tot} pamokų</b> per ${S.rows.filter(r => !r.brk).length / S.c.per} sav. · pravesta ${dn} · pasiruošta ${pr}
+     ${S.left > 0 ? `<p class="badt">Į laikotarpį netelpa ${S.left} ${plur(S.left, 'pamoka', 'pamokos', 'pamokų')}. Pasirinkite mažiau sričių, daugiau pamokų per savaitę arba ilgesnį laikotarpį.</p>` : S.rows.some(r => r.free) ? '<p class="muted">Laisvos pamokos pažymėtos „Kartojimas, projektai ar kontrolinis“.</p>' : ''}</div>
+     <div class="row"><button type="button" class="sm" id="cpxl">Atsisiųsti Excel</button><button type="button" class="sm" id="cppr">🖨 Spausdinti</button></div></div>
+   <div class="scroll"><table class="cptbl"><thead><tr><th>Savaitė</th><th>Tema ir pamoka</th><th>Sritis</th><th>Pasiruošimas</th><th>Pravesta</th></tr></thead><tbody>
+   ${S.rows.map(r => { const wk = `${CP.fmt(r.w.d)} – ${CP.fmt(new Date(r.w.d.getTime() + 4 * 864e5))}`, cls = r.w.k === now ? 'now' : r.w.k < now ? 'past' : '';
+     if (r.brk) return `<tr class="brk ${cls}"><td>${wk}</td><td colspan="4">Atostogos</td></tr>`;
+     if (r.free) return `<tr class="free ${cls}"><td>${wk}</td><td colspan="4" class="muted">Kartojimas, projektai ar kontrolinis</td></tr>`;
+     const ps = prepState(r.l.id), d = (S.c.done || {})[r.l.id];
+     return `<tr class="${cls}${d ? ' done' : ''}"><td>${wk}</td><td><b>${esc(r.l.m.short || r.l.m.title)}</b><br><a href="#planas-${r.l.m.id}-${r.l.i + 1}">${esc(r.l.t)}</a></td><td><span class="cpa" title="${esc(CP_AREAS[r.l.a])}">${r.l.a}</span></td>
+       <td><a href="#pasiruosk-${r.l.id}" class="${ps.k === 'ok' ? 'okt' : ''}">${ps.k === 'ok' ? '✓ Pasiruošta' : ps.k === 'none' ? 'Pasiruošti' : esc(ps.label)}</a></td>
+       <td><button type="button" class="sm${d ? ' on' : ''}" data-cpdone="${cur.id}|${r.l.id}" aria-pressed="${!!d}">${d ? '✓' : '○'}</button></td></tr>`; }).join('')}
+   </tbody></table></div>`;
+  cpBindDone(out, () => cpTable(cur, part, out));
+  document.getElementById('cppr').onclick = () => window.print();
+  document.getElementById('cpxl').onclick = () => xlsxDownload(`${cur.name}_planas.xlsx`, 'Planas', [['Savaitė', 'Tema', 'Pamoka', 'Sritis', 'Pasiruošta', 'Pravesta'],
+    ...S.rows.map(r => [r.w.d.toLocaleDateString('lt-LT'), r.brk ? 'Atostogos' : r.free ? 'Kartojimas, projektai ar kontrolinis' : r.l.m.title, r.l ? r.l.t : '', r.l ? `${r.l.a} ${CP_AREAS[r.l.a]}` : '', r.l && prepState(r.l.id).k === 'ok' ? 'taip' : '', r.l && (S.c.done || {})[r.l.id] ? 'taip' : ''])]);
+}
+
+// ---------------------------------------------------------------- skydelio skiltis „Pasiruošimas“
+function cpPrepPane(box) {
+  const cls = (TV.classes || []).filter(c => CP.get(c.id) && clsPart(c) != null), now = CP.mon(new Date()), nxt = new Date(now.getTime() + 7 * 864e5);
+  const wk = (d, lbl) => cls.map(c => cpWeekHTML(c.id, clsPart(c), CP.key(d), `${c.name} · ${lbl}`)).join('');
+  const thisW = wk(now, 'ši savaitė'), nextW = wk(nxt, 'kita savaitė');
+  box.innerHTML = `<div class="tdph"><h2>Pasiruošimas pamokoms</h2></div>
+   <div class="cphow"><h3>Kaip pasiruošti pamokai per 15 minučių</h3><ol>
+    <li><b>Atmintinė</b> (5 min.) – svarbiausios sąvokos ir pavyzdžiai paprastais žodžiais.</li>
+    <li><b>Dažnos mokinių klaidos</b> (3 min.) – ką mokiniai dažniausiai supranta neteisingai ir kaip tai paaiškinti.</li>
+    <li><b>Savitikra</b> (5 min.) – keli klausimai sau. Kai atsakote bent 80 % teisingai, pamoka pažymima „Pasiruošta“.</li>
+    <li><b>Pamokos planas</b> (2 min.) – eiga, veiklos ir klausimai mokiniams, kuriuos galima rodyti klasei.</li></ol></div>
+   ${cls.length ? (thisW || '<p class="muted">Šią savaitę pagal planus pamokų nėra (atostogos arba planas dar neprasidėjo).</p>') + nextW
+     : '<div class="excard"><div><b>Dar nėra klasių planų.</b><p class="muted">Skiltyje „Planas“ pasirinkite, kurias pasiekimų sritis kiekvienai klasei dėstote – tada čia kas savaitę matysite, kam pasiruošti.</p></div><button type="button" class="pri" data-cpgo>Sudaryti planą</button></div>'}
+   ${typeof tLearnHTML === 'function' ? tLearnHTML() : ''}`;
+  cpBindDone(box, () => cpPrepPane(box));
+  box.querySelector('[data-cpgo]')?.addEventListener('click', () => main.querySelector('[data-tt="plan"]')?.click());
+}
+
+// ---------------------------------------------------------------- prijungimas prie skydelio
+function cpDash(cur) {
+  const nav = main.querySelector('.tdnav'), body = main.querySelector('.tdbody'); if (!nav || !body) return;
+  const add = (k, ic, name, after, fill) => {
+    if (nav.querySelector(`[data-tt="${k}"]`)) return;
+    (nav.querySelector(`[data-tt="${after}"]`) || nav.lastElementChild).insertAdjacentHTML('afterend', `<button type="button" data-tt="${k}" aria-current="${TV.tab === k}"><span>${ic}</span><em>${name}</em></button>`);
+    body.insertAdjacentHTML('beforeend', `<div class="tpane" data-tp="${k}" ${TV.tab === k ? '' : 'hidden'}><div data-cpbox="${k}"></div></div>`);
+    const open = () => { TV.tab = k; main.querySelectorAll('[data-tt]').forEach(x => x.setAttribute('aria-current', x.dataset.tt === k)); main.querySelectorAll('[data-tp]').forEach(x => x.hidden = x.dataset.tp !== k); fill(main.querySelector(`[data-cpbox="${k}"]`)); };
+    nav.querySelector(`[data-tt="${k}"]`).onclick = open; if (TV.tab === k) open();
+  };
+  add('plan', '🗓', 'Planas', 'home', b => cpPane(cur, b));
+  add('prep', '🎓', 'Pasiruošimas', 'plan', b => cpPrepPane(b));
+  // pradžios skiltyje – šios savaitės pamokos
+  const home = main.querySelector('[data-tp="home"]'), part = clsPart(cur);
+  if (home && !home.querySelector('.cphome') && part != null) {
+    const wkH = CP.get(cur.id) ? cpWeekHTML(cur.id, part, CP.key(CP.mon(new Date())), 'Šią savaitę pagal planą') : '';
+    const html = CP.get(cur.id) ? (wkH || '<p class="muted">Šią savaitę pagal planą pamokų nėra.</p>') : `<p class="muted">Pasirinkite, kurias pasiekimų sritis šiai klasei dėstote, ir svetainė sudėlios pamokų planą pusmečiui.</p><button type="button" class="pri sm" data-cpgo2>Sudaryti planą</button>`;
+    const anchor = home.querySelector('.t2al') || home.querySelector('#tact') || home.firstElementChild;
+    anchor.insertAdjacentHTML('beforebegin', `<section class="cphome"><h2 class="tdh2">🗓 Šios savaitės pamokos – ${esc(cur.name)}</h2>${html}</section>`);
+    const ch = home.querySelector('.cphome'); cpBindDone(ch, () => { ch.remove(); cpDash(cur); });
+    ch.querySelector('[data-cpgo2]')?.addEventListener('click', () => main.querySelector('[data-tt="plan"]')?.click());
+  }
+}
+{ const _tp2 = teacherPage; teacherPage = async function () { await _tp2.apply(this, arguments); try { if (T2.isT() && TV.cur) cpDash(TV.cur); } catch (e) { console.error(e); } }; }
 
 function route() {
   main.classList.remove('tdwide', 'idemain'); document.body.classList.remove('idepage');
