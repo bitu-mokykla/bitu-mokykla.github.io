@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Informatikos VBE</title>
+<title>Bitų mokykla</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -2090,7 +2090,7 @@ body.gated { background: var(--page); }
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top"><button type="button" id="menubtn" class="menubtn" aria-expanded="false" aria-controls="nav">☰ <span>Meniu</span></button><a href="#pradzia" class="logo"><b>VBE</b><span>Informatika</span></a><nav id="topnav" class="topnav" aria-label="Pagrindinis meniu"></nav><button type="button" id="themebtn" class="themebtn" aria-label="Įjungti tamsią temą" title="Šviesi / tamsi tema">☾</button><a href="#nustatymai" class="themebtn gearbtn" aria-label="Sąranka" title="Sąranka: klasė, išvaizda, pritaikymai, įvadas">⚙</a><div id="userbox" class="userbox"></div></header>
+<header class="top"><button type="button" id="menubtn" class="menubtn" aria-expanded="false" aria-controls="nav">☰ <span>Meniu</span></button><a href="#pradzia" class="logo"><b>Bitų</b><span>mokykla</span></a><nav id="topnav" class="topnav" aria-label="Pagrindinis meniu"></nav><button type="button" id="themebtn" class="themebtn" aria-label="Įjungti tamsią temą" title="Šviesi / tamsi tema">☾</button><a href="#nustatymai" class="themebtn gearbtn" aria-label="Sąranka" title="Sąranka: klasė, išvaizda, pritaikymai, įvadas">⚙</a><div id="userbox" class="userbox"></div></header>
 <div class="layout" id="layout">
 <nav id="nav" aria-label="Turinys"></nav>
 <main id="main"><p>Kraunama…</p></main>
@@ -20844,7 +20844,7 @@ async function lessonPptx(x, btn) {
 
 // ---------- Tekstas e. dienynui ----------
 function lessonDiary(x) {
-  const { m, l, i, n } = x, tasks = mTasks(m), host = location.host || 'vbe-informatika-lt.github.io', secT = (t => t.length ? t : l.secs.map(s => s.t))(l.secs.map(s => s.t).filter(t => !/^Naudingi vaizdo įrašai/.test(t)));
+  const { m, l, i, n } = x, tasks = mTasks(m), host = location.host || 'bitu-mokykla.github.io', secT = (t => t.length ? t : l.secs.map(s => s.t))(l.secs.map(s => s.t).filter(t => !/^Naudingi vaizdo įrašai/.test(t)));
   const lc = s => s ? s[0].toLowerCase() + s.slice(1) : s;
   if (l.review) return {
     tema: `${m.title}: įtvirtinimas ir kontrolinis darbas`,
@@ -24405,7 +24405,7 @@ const T2R = { darbalapis: worksheetPage, irankiai: toolsPage, aplankas: portfoli
       if (typeof assignLeave === 'function') assignLeave(h);
       renderNav(h);
       if (typeof testLockBlocks === 'function' && testLockBlocks(h)) { testLockPage(); return; }
-      document.title = ({ darbalapis: 'Darbalapis', irankiai: 'Pamokos įrankiai', aplankas: 'Mano darbų aplankas', 'mano-planas': 'Pasiruošimo planas' })[h] + ' – Informatika';
+      document.title = ({ darbalapis: 'Darbalapis', irankiai: 'Pamokos įrankiai', aplankas: 'Mano darbų aplankas', 'mano-planas': 'Pasiruošimo planas' })[h] + ' – Bitų mokykla';
       return T2R[h]();
     }
     return _r.apply(this, arguments);
@@ -24748,9 +24748,9 @@ const GATE = {
   welcome() {
     const down = !SB;
     main.innerHTML = `<div class="gwrap"><section class="gcard" aria-labelledby="gh">
-      <div class="glogo" aria-hidden="true"><b>VBE</b><span>Informatika</span></div>
-      <h1 id="gh">Sveiki atvykę į VBE informatiką</h1>
-      <p class="glede">Mokymosi aplinka informatikos pamokoms ir pasiruošimui valstybiniam brandos egzaminui. Norėdami naudotis puslapiu, prisijunkite prie savo paskyros arba užsiregistruokite.</p>
+      <div class="glogo" aria-hidden="true"><b>Bitų</b><span>mokykla</span></div>
+      <h1 id="gh">Sveiki atvykę į Bitų mokyklą</h1>
+      <p class="glede">Informatikos mokymosi aplinka 5–12 klasėms: pamokos, užduotys, olimpiados ir pasiruošimas valstybiniam brandos egzaminui. Norėdami naudotis puslapiu, prisijunkite prie savo paskyros arba užsiregistruokite.</p>
       ${down ? '<p class="gwarn" role="alert">Prisijungimo paslauga šiuo metu nepasiekiama. Pabandykite po kelių minučių atnaujinti puslapį.</p>' : ''}
       <div class="gbtns"><a class="btn gprim" href="#prisijungti" data-gm="in">Prisijungti</a><a class="btn gsec" href="#prisijungti" data-gm="up">Registruotis</a></div>
       <ul class="gfeat">
@@ -24780,7 +24780,7 @@ const GATE = {
       if (GATE.open.test(h)) { const r = _r.apply(this, arguments); GATE.back(); return r; }
       if (h && h !== 'sveiki' && !/[=&]/.test(h)) try { sessionStorage.setItem('vbe-want', h); } catch (e) {}
       if (h !== 'sveiki') history.replaceState(null, '', '#sveiki');
-      document.title = 'VBE informatika – prisijungimas';
+      document.title = 'Bitų mokykla – prisijungimas';
       return GATE.welcome();
     }
     GATE.lock(false); main.classList.remove('gform');
@@ -24798,11 +24798,11 @@ function route() {
   if (EX && !EX.done && h !== PART[EX.p].ex) { clearInterval(TIMER); EX = null; }
   if (typeof assignLeave === 'function') assignLeave(h);
   renderNav(h);
-  if (typeof testLockBlocks === 'function' && testLockBlocks(h)) { document.title = 'Vyksta kontrolinis – Informatikos VBE'; testLockPage(); return; }
+  if (typeof testLockBlocks === 'function' && testLockBlocks(h)) { document.title = 'Vyksta kontrolinis – Bitų mokykla'; testLockPage(); return; }
   { const gp = m ? m.part : /^k(\d+)$/.test(h) ? (+h.slice(1) >= 11 ? +h.slice(1) - 10 : 'g' + h.slice(1)) : /^egz[12]$/.test(h) ? +h.slice(3) : /^pazanga-/.test(h) ? (/^\d$/.test(h.slice(8)) ? +h.slice(8) : h.slice(8)) : null; const g = gp != null && PART[gp] ? GNUM(gp) : 0; if (g) document.body.dataset.g = g; else delete document.body.dataset.g; }
   document.body.classList.toggle('present', /^rodyti-/.test(h));
   if (m) modPage(m); else if (h === 'zemesnes') gradesPage(); else if (/^k(5|6|7|8|9|10)$/.test(h)) partPage('g' + h.slice(1)); else if (h === 'olimpiados') olPage(); else if (h === 'kompiliatorius' && typeof cppPage === 'function') cppPage(); else if (h === 'viktorina' && typeof viktorinaPage === 'function') viktorinaPage(); else if (h === 'zenkliukai') badgesPage(); else if (h === 'mano-uzduotys' || /^mano-uzduotys-/.test(h)) { if (typeof needCloud === 'function' && !needCloud()) ctTeacherPage(h.slice(14) || null); } else if (h === 'mokytojo-uzduotys') { if (typeof needCloud === 'function' && !needCloud()) ctStudentList(); } else if (/^mu-/.test(h)) { if (typeof needCloud === 'function' && !needCloud()) ctStudentTask(h.slice(3)); } else if (h === 'klausimai') { if (typeof needCloud === 'function' && !needCloud()) sqStudentPage(); } else if (/^testas-g(5|6|7|8|9|10)$/.test(h)) gtIndex(h.slice(7)); else if (/^testas-g(5|6|7|8|9|10)-\d+$/.test(h)) { const mm = /^testas-(g\d+)-(\d+)$/.exec(h); gtPage(mm[1], +mm[2]); } else if (h === 'k11') partPage(1); else if (h === 'k12') partPage(2); else if (h === 'egz1') examIndex(1); else if (h === 'egz2') examIndex(2); else if (/^egz[12]-\d+$/.test(h)) examPage(+h[3], +h.slice(5)); else if (h === 'pazanga') progress(); else if (/^pazanga-/.test(h)) progress(h.slice(8)); else if (h === 'paieska') searchPage(); else if (h === 'ikelti') reviewPage(); else if (h === 'ikelti-failas' && typeof worksFilePage === 'function') worksFilePage(); else if (h === 'ikelti-mano' && typeof worksMinePage === 'function') worksMinePage(); else if (h === 'darbai' && typeof worksTeacherPage === 'function') worksTeacherPage(); else if (h.startsWith('darbas-') && typeof workReviewPage === 'function') workReviewPage(h.slice(7)); else if (h === 'prisijungti') { if (!route.fromLogin) loginPage.mode = loginPage.mode || 'in'; loginPage(); } else if (h === 'paskyra') accountPage(); else if (h === 'mokytojas') teacherPage(); else if (h === 'admin') adminPage(); else if (h === 'nustatymai') settingsPage(); else if (/^pagalba(-mokiniams|-mokytojams)?$/.test(h)) helpPage(); else if (h === 'privatumas') privacyPage(); else if (h === 'uzduotys') assignListPage(); else if (h === 'klaidos') mistakesPage(); else if (h === 'pasiruosk') prepPage(''); else if (/^pasiruosk-/.test(h)) prepPage(h.slice(10)); else if (/^pamoka-/.test(h)) lessonPage(h.slice(7)); else if (/^rodyti-/.test(h)) presentPage(h.slice(7)); else if (h === 'planai') planIndex(); else if (/^planai-(g?\d+)$/.test(h)) planPart(h.slice(7)); else if (/^planas-/.test(h)) planModule(h.slice(7)); else if (h === 'treniruoklis') trainerPage(); else if (/^treniruoklis-g?[0-9a-z]+$/.test(h)) trainerPage(h.slice(13)); else if (h === 'bankas') bankPage(); else if (h === 'uzd-naujas') assignNewPage(); else if (h === 'uzd-generuoti') assignGenPage(); else if (/^spausdinti-[0-9a-z-]+$/i.test(h)) printPage(h.slice(11)); else if (/^uzd-[0-9a-z-]+$/i.test(h)) assignPage(h.slice(4)); else home();
-  document.title = m ? `${m.short} – Informatikos VBE` : 'Informatikos VBE';
+  document.title = m ? `${m.short} – Bitų mokykla` : 'Bitų mokykla';
   if (typeof navRefresh === 'function') { navRefresh(); applyA11y(); tourMaybe(); }
 }
 addEventListener('hashchange', () => vt(() => { route(); scrollTo(0, 0); }));
