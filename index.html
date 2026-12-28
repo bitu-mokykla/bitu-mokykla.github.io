@@ -2040,6 +2040,52 @@ body.qzfs .qzpl span{font-size:clamp(18px,1.6vw,28px)}
 .cpwarm>div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:240px}.cpwarm span{font-size:13.5px}
 .qzwarm{font-size:clamp(18px,1.8vw,30px);text-align:center;margin:12px 0}
 .wksum{border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:16px 0;background:var(--bg)}.wksum h2{margin:4px 0 8px}.wksum.wkend{border-left:5px solid #30a46c}
+.folfab{position:fixed;right:18px;bottom:84px;z-index:60;border-radius:999px;padding:10px 16px;font-weight:700;background:var(--pri,#2f6fdf);color:#fff;border:0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.folpop{position:fixed;right:18px;bottom:136px;z-index:61;width:min(340px,calc(100vw - 36px));background:var(--bg,#fff);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.3)}
+.folpop h3{margin:0 0 6px}.folpop label{display:block;margin:8px 0}.folpop select{width:100%}
+.folnote{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:70;background:#2f6fdf;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25)}.folnote a{color:#fff}
+@media print{.folfab,.folpop,.folnote{display:none!important}}
+
+/* Užraktas – įvadinis ekranas */
+body.gated #nav, body.gated #topnav, body.gated #menubtn, body.gated .gearbtn, body.gated #userbox, body.gated footer, body.gated #folfab, body.gated .axfab, body.gated #botfab, body.gated #botpan { display: none !important; }
+body.gated .layout { display: block; max-width: none; padding: 0; }
+body.gated main { max-width: none; margin: 0; padding: 0; }
+body.gated main.gform { max-width: 480px; margin: 40px auto 60px; padding: 28px 30px; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 40px rgba(0,0,0,.08); }
+body.gated main.gform .thead { border: 0; padding-top: 4px; }
+.gback { display: inline-block; font-size: .92rem; text-decoration: none; margin-bottom: 6px; opacity: .8; }
+.gback:hover { opacity: 1; text-decoration: underline; }
+body.gated { background: var(--page); }
+.gwrap { min-height: calc(100vh - 70px); display: flex; align-items: center; justify-content: center; padding: 32px 18px;
+  background: radial-gradient(1000px 500px at 10% 0%, transparent, transparent 60%),
+              radial-gradient(800px 500px at 100% 100%, transparent, transparent 60%);
+  background: radial-gradient(1000px 500px at 10% 0%, color-mix(in srgb, var(--pri) 14%, transparent), transparent 60%),
+              radial-gradient(800px 500px at 100% 100%, color-mix(in srgb, var(--pri) 10%, transparent), transparent 60%)}
+.gcard { width: 100%; max-width: 700px; background: var(--bg); border: 1px solid var(--line); border-radius: 22px; padding: 40px 42px 30px; box-shadow: 0 18px 60px rgba(0,0,0,.10); text-align: center; animation: gin .45s ease both; }
+@keyframes gin { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gcard { animation: none; } .gspin { animation: none !important; } }
+.glogo { display: inline-flex; align-items: baseline; gap: 6px; font-size: 1.05rem; padding: 6px 14px; border-radius: 999px; background: transparent; background: color-mix(in srgb, var(--pri) 12%, transparent); margin-bottom: 18px}
+.glogo b { color: var(--pri); letter-spacing: .04em; }
+.gcard h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin: 0 0 12px; line-height: 1.2; }
+.glede { font-size: 1.06rem; line-height: 1.6; margin: 0 auto 26px; max-width: 480px; opacity: .85; }
+.gbtns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+.gbtns .btn { min-width: 170px; padding: 13px 22px; font-size: 1.05rem; border-radius: 12px; text-decoration: none; font-weight: 600; text-align: center; }
+.gprim { background: var(--pri); color: #fff; border: 2px solid var(--pri); }
+.gprim:hover { filter: brightness(1.08); }
+.gsec { background: transparent; color: var(--pri); border: 2px solid var(--pri); }
+.gsec:hover { background: transparent; background: color-mix(in srgb, var(--pri) 10%, transparent)}
+.gfeat { list-style: none; padding: 22px 0 0; margin: 0 0 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: left; }
+.gfeat li { display: flex; gap: 10px; align-items: flex-start; }
+.gfeat li > span { flex: 0 0 26px; width: 26px; font-size: 1.4rem; line-height: 1; display: flex; justify-content: center; }
+.gfeat li > span svg { width: 22px; height: 22px; }
+.gfeat li > div { min-width: 0; }
+.gfeat b { display: block; font-size: .95rem; margin-bottom: 2px; }
+.gfeat small { display: block; font-size: .84rem; opacity: .72; line-height: 1.4; }
+.gnote { font-size: .86rem; opacity: .75; margin: 6px 0 0; }
+.gwarn { background: #fff4e5; color: #7a4a00; border: 1px solid #f0c36d; border-radius: 10px; padding: 10px 14px; margin: -8px 0 22px; }
+.gload { max-width: 360px; padding: 34px; }
+.gspin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid transparent; border: 3px solid color-mix(in srgb, var(--pri) 25%, transparent); border-top-color: var(--pri); margin: 0 auto 12px; animation: gsp 0.8s linear infinite}
+@keyframes gsp { to { transform: rotate(360deg); } }
+@media (max-width: 640px) { .gcard { padding: 28px 20px 22px; } .gfeat { grid-template-columns: 1fr; } .gbtns .btn { flex: 1 1 100%; } }
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -24637,6 +24683,114 @@ const TOUR = {
     } catch (e) { console.error(e); }
     return out;
   }; }
+
+// ===== „Visi čia“: mokytojas atidaro puslapį visiems klasės mokiniams (arba vienam) =====
+const FOL = {
+  bad: /^(mokytojas|bankas|darbai|uzd-naujas|uzd-generuoti|spausdinti|darbalapis|irankiai|pasiruosk|planai|planas-|mano-uzduotys|admin|prisijungti|paskyra|nustatymai)/,
+  seen: 0, t: null, start: Date.now(),
+  ok: () => typeof SB !== 'undefined' && SB && ME && typeof PROF !== 'undefined' && PROF,
+  title(h) { const m = MODS.find(x => x.id === h); if (m) return m.title; const t = typeof TASKS !== 'undefined' && TASKS.find(x => x.id === h); return t ? t.title : (document.querySelector('main h1')?.textContent || h).trim().slice(0, 80); },
+  // ---------- mokytojas
+  fab() {
+    const on = this.ok() && PROF.role === 'teacher', h = location.hash.slice(1) || 'pradzia', show = on && !this.bad.test(h) && !document.body.classList.contains('qzfs');
+    let b = document.getElementById('folfab');
+    if (!show) { if (b) b.remove(); document.getElementById('folpop')?.remove(); return; }
+    if (!b) { document.body.insertAdjacentHTML('beforeend', '<button type="button" id="folfab" class="folfab" title="Atidaryti šį puslapį visiems klasės mokiniams">📣 Visi čia</button>'); b = document.getElementById('folfab'); b.onclick = () => this.pop(); }
+  },
+  async pop() {
+    if (document.getElementById('folpop')) { document.getElementById('folpop').remove(); return; }
+    let cls = TV.classes; if (!cls) { const { data } = await SB.from('classes').select('*').eq('teacher_id', ME.id).order('created_at'); cls = TV.classes = data || []; }
+    if (!cls.length) { alert('Pirmiausia sukurkite klasę.'); return; }
+    const cid = TV.cls && cls.find(c => c.id === TV.cls) ? TV.cls : cls[0].id, h = location.hash.slice(1) || 'pradzia';
+    document.body.insertAdjacentHTML('beforeend', `<div id="folpop" class="folpop" role="dialog" aria-label="Visi čia"><h3>📣 Atidaryti mokiniams</h3><p class="muted">„${esc(this.title(h))}“ atsidarys mokinių kompiuteriuose, kurie dabar prisijungę svetainėje.</p>
+      <label>Klasė<select id="folc">${cls.map(c => `<option value="${c.id}" ${c.id === cid ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+      <label>Kam<select id="folw"><option value="">Visai klasei</option></select></label>
+      <div class="row"><button type="button" class="pri" id="folgo">Atidaryti</button><button type="button" id="folx">Atšaukti</button></div><p id="folmsg" class="muted" aria-live="polite"></p></div>`);
+    const fill = async () => { const { data } = await SB.from('profiles').select('id, display_name').eq('class_id', document.getElementById('folc').value).order('display_name'); document.getElementById('folw').innerHTML = '<option value="">Visai klasei</option>' + (data || []).map(s => `<option value="${s.id}">${esc(s.display_name)}</option>`).join(''); };
+    fill(); document.getElementById('folc').onchange = fill;
+    document.getElementById('folx').onclick = () => document.getElementById('folpop').remove();
+    document.getElementById('folgo').onclick = async () => {
+      const msg = document.getElementById('folmsg'), only = document.getElementById('folw').value || null;
+      const { error } = await SB.from('class_nav').upsert({ class_id: document.getElementById('folc').value, teacher_id: ME.id, hash: h, to_student: only, at: new Date().toISOString() }, { onConflict: 'class_id' });
+      if (error) { msg.textContent = /class_nav/.test(error.message || '') ? 'Supabase paleiskite atnaujinimas11.sql.' : 'Nepavyko: ' + ERRLT(error.message); msg.className = 'badt'; return; }
+      msg.className = 'okt'; msg.textContent = only ? 'Atidaryta pasirinktam mokiniui ✓' : 'Atidaryta visai klasei ✓ (per kelias sekundes)';
+      setTimeout(() => document.getElementById('folpop')?.remove(), 1800);
+    };
+  },
+  // ---------- mokinys
+  async poll() {
+    if (this.dead || !this.ok() || PROF.role === 'teacher' || document.hidden) return;
+    const { data, error } = await SB.from('class_nav').select('hash, to_student, at').limit(1);
+    if (error) { if (/class_nav|does not exist|42P01|schema cache/i.test((error.message || '') + (error.code || ''))) this.dead = 1; return; }
+    if (!data || !data[0]) return;
+    const r = data[0], at = new Date(r.at).getTime();
+    let last = 0; try { last = +localStorage.getItem('vbe-fol-' + ME.id) || 0; } catch (e) { }
+    if (at <= last || at < this.start - 120000 || Date.now() - at > 10 * 60000) return;
+    if (r.to_student && r.to_student !== ME.id) return;
+    try { localStorage.setItem('vbe-fol-' + ME.id, String(at)); } catch (e) { }
+    if (typeof testLockBlocks === 'function' && testLockBlocks(r.hash)) return;
+    if (/^uzd-/.test(location.hash.slice(1))) { this.note(`Mokytojas kviečia atidaryti: <a href="#${esc(r.hash)}">${esc(this.title(r.hash))}</a>`); return; }
+    if (location.hash.slice(1) !== r.hash) location.hash = r.hash;
+    this.note('📣 Mokytojas atidarė šį puslapį visai klasei');
+  },
+  note(html) { document.getElementById('folnote')?.remove(); document.body.insertAdjacentHTML('beforeend', `<div id="folnote" class="folnote" role="status">${html}</div>`); setTimeout(() => document.getElementById('folnote')?.remove(), 6000); }
+};
+{ const _r5 = route; route = function () { const out = _r5.apply(this, arguments); try { FOL.fab(); } catch (e) { } return out; }; }
+setInterval(() => { try { FOL.fab(); } catch (e) { } FOL.poll().catch(() => { }); }, 7000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) FOL.poll().catch(() => { }); });
+
+// ---------- Užraktas: visas puslapis tik prisijungus ----------
+const GATE = {
+  open: /^(prisijungti|privatumas)$/,
+  on() { return typeof CLOUD_ON !== 'undefined' && CLOUD_ON && !(typeof SECRET_KEY !== 'undefined' && SECRET_KEY); },
+  lock(v) { document.body.classList.toggle('gated', v); },
+  wait() { main.innerHTML = '<div class="gwrap"><div class="gcard gload"><div class="gspin" aria-hidden="true"></div><p>Tikrinamas prisijungimas…</p></div></div>'; clearTimeout(GATE.t); GATE.t = setTimeout(() => route(), 200); },
+  welcome() {
+    const down = !SB;
+    main.innerHTML = `<div class="gwrap"><section class="gcard" aria-labelledby="gh">
+      <div class="glogo" aria-hidden="true"><b>VBE</b><span>Informatika</span></div>
+      <h1 id="gh">Sveiki atvykę į VBE informatiką</h1>
+      <p class="glede">Mokymosi aplinka informatikos pamokoms ir pasiruošimui valstybiniam brandos egzaminui. Norėdami naudotis puslapiu, prisijunkite prie savo paskyros arba užsiregistruokite.</p>
+      ${down ? '<p class="gwarn" role="alert">Prisijungimo paslauga šiuo metu nepasiekiama. Pabandykite po kelių minučių atnaujinti puslapį.</p>' : ''}
+      <div class="gbtns"><a class="btn gprim" href="#prisijungti" data-gm="in">Prisijungti</a><a class="btn gsec" href="#prisijungti" data-gm="up">Registruotis</a></div>
+      <ul class="gfeat">
+        <li><span aria-hidden="true">📘</span><div><b>Teorija ir užduotys</b><small>Visos temos nuo 5 iki 12 klasės ir VBE užduotys</small></div></li>
+        <li><span aria-hidden="true">💻</span><div><b>C++ kompiliatorius</b><small>Rašykite ir paleiskite programas naršyklėje</small></div></li>
+        <li><span aria-hidden="true">📈</span><div><b>Pažanga ir darbai</b><small>Rezultatai išsaugomi, mokytojas mato klasės pažangą</small></div></li>
+      </ul>
+      <p class="gnote">Registruojantis mokiniui reikės klasės kodo – jį duoda mokytojas. <a href="#privatumas">Privatumo pranešimas</a></p>
+    </section></div>`;
+    main.querySelectorAll('[data-gm]').forEach(a => a.onclick = () => { loginPage.mode = a.dataset.gm; if (location.hash === '#prisijungti') route(); });
+  },
+  back() {
+    if (main.querySelector('.gback')) return;
+    const s = main.querySelector('.thead') || main.firstElementChild; if (!s) return;
+    s.insertAdjacentHTML('beforebegin', '<a class="gback" href="#sveiki">← Atgal į pradžią</a>');
+    main.classList.add('gform');
+  }
+};
+{
+  const _r = route;
+  route = function () {
+    const h = location.hash.slice(1);
+    if (!GATE.on()) { GATE.lock(false); return _r.apply(this, arguments); }
+    if (!CLOUD_READY && !ME) { GATE.lock(true); return GATE.wait(); }
+    if (!ME) {
+      GATE.lock(true); main.classList.remove('gform');
+      if (GATE.open.test(h)) { const r = _r.apply(this, arguments); GATE.back(); return r; }
+      if (h && h !== 'sveiki' && !/[=&]/.test(h)) try { sessionStorage.setItem('vbe-want', h); } catch (e) {}
+      if (h !== 'sveiki') history.replaceState(null, '', '#sveiki');
+      document.title = 'VBE informatika – prisijungimas';
+      return GATE.welcome();
+    }
+    GATE.lock(false); main.classList.remove('gform');
+    if (h === 'sveiki' || h === '') { location.hash = 'pradzia'; return; }
+    if (h === 'pradzia') { let w = null; try { w = sessionStorage.getItem('vbe-want'); sessionStorage.removeItem('vbe-want'); } catch (e) {} if (w && w !== 'pradzia' && !GATE.open.test(w)) { location.hash = w; return; } }
+    return _r.apply(this, arguments);
+  };
+}
+{ const _t = tourMaybe; tourMaybe = function () { if (GATE.on() && !ME) return; return _t.apply(this, arguments); }; }
+{ const _o = afterLogout; afterLogout = function () { const r = _o.apply(this, arguments); if (GATE.on()) { location.hash = 'sveiki'; route(); } return r; }; }
 
 function route() {
   main.classList.remove('tdwide', 'idemain'); document.body.classList.remove('idepage');
