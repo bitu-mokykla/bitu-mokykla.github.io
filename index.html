@@ -2028,13 +2028,18 @@ body.qzfs .qzpl span{font-size:clamp(18px,1.6vw,28px)}
 .cptbl tr.done td:nth-child(2){text-decoration:line-through;text-decoration-color:rgba(127,127,127,.6)}
 .cpa{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pri,#2f6fdf);color:#fff;font-weight:700;font-size:13px}
 .cphow{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:0 0 14px;background:var(--bg)}.cphow h3{margin:6px 0}.cphow ol{margin:6px 0 4px;padding-left:20px}.cphow li{margin:3px 0}
-.tour{position:fixed;inset:0;z-index:9999}
-.tourhole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,14,25,.62),0 0 0 3px #ffd400;transition:all .25s ease;pointer-events:none}
-.tour.center .tourhole{box-shadow:0 0 0 9999px rgba(10,14,25,.62)}
-.tourtip{position:fixed;background:var(--bg,#fff);color:var(--ink,#1c2030);border-radius:14px;padding:16px 18px 12px;box-shadow:0 12px 40px rgba(0,0,0,.35);max-width:calc(100vw - 24px);width:360px;transition:top .25s,left .25s}
-.tourtip h3{margin:2px 0 6px;font-size:19px}.tourtip .tourd{margin:0 0 12px;line-height:1.5}.tourtip .tourn{margin:0;font-size:12px;opacity:.65;font-weight:700;letter-spacing:.04em}
-.tourtip .row{gap:6px;align-items:center}
-@media (prefers-reduced-motion:reduce){.tourhole,.tourtip{transition:none}}
+.xtour{position:fixed;inset:0;z-index:9999}
+.xtourhole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,14,25,.62),0 0 0 3px #ffd400;transition:all .25s ease;pointer-events:none}
+.xtour.center .xtourhole{box-shadow:0 0 0 9999px rgba(10,14,25,.62)}
+.xtourtip{position:fixed;background:var(--bg,#fff);color:var(--ink,#1c2030);border-radius:14px;padding:16px 18px 12px;box-shadow:0 12px 40px rgba(0,0,0,.35);max-width:calc(100vw - 24px);width:360px;transition:top .25s,left .25s}
+.xtourtip h3{margin:2px 0 6px;font-size:19px}.xtourtip .xtourd{margin:0 0 12px;line-height:1.5}.xtourtip .xtourn{margin:0;font-size:12px;opacity:.65;font-weight:700;letter-spacing:.04em}
+.xtourtip .row{gap:6px;align-items:center}
+@media (prefers-reduced-motion:reduce){.xtourhole,.xtourtip{transition:none}}
+.axtask{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.cpwarm{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px}
+.cpwarm>div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:240px}.cpwarm span{font-size:13.5px}
+.qzwarm{font-size:clamp(18px,1.8vw,30px);text-align:center;margin:12px 0}
+.wksum{border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:16px 0;background:var(--bg)}.wksum h2{margin:4px 0 8px}.wksum.wkend{border-left:5px solid #30a46c}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -17588,6 +17593,8 @@ const mTasks = m => (typeof axTaskFilter === 'function' ? axTaskFilter : x => x)
 // visos temos užduotys: C++, blokinio programavimo (5–6 kl.) ir Excel
 const mAllT = m => mTasks(m).concat(typeof mBT === 'function' ? mBT(m) : [], typeof ETASKS !== 'undefined' ? ETASKS.filter(t => t.mod === m.id) : []);
 const qOk = m => m.qs.filter((q, i) => P.q[m.id]?.[i]?.ok).length;
+// savaitės santraukai: kiek atsakyta ir kiek teisingai kiekvieną dieną (pagal temas)
+function wkLog(mid, ok) { try { const d = new Date(), k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; P.wk ||= {}; const e = (P.wk[k] ||= { a: 0, ok: 0, m: {} }); e.a++; if (ok) e.ok++; const mm = (e.m[mid] ||= [0, 0]); mm[0]++; if (ok) mm[1]++; const ks = Object.keys(P.wk).sort(); while (ks.length > 35) delete P.wk[ks.shift()]; } catch (e) { } }
 const tOk = m => mAllT(m).filter(t => P.tk[t.id]).length;
 function mastery(m) {
   const th = P.th[m.id] ? 1 : 0, nq = m.qs.length, nt = mAllT(m).length;
@@ -18023,7 +18030,7 @@ function modPage(m) {
     const mk = (d, fresh) => { const i = +d.dataset.qi, q = m.qs[i];
       renderQ(d, q, cards.indexOf(d) + 1, { mode: 'practice', shuffle: true, hideAns: true, tries: run.w[i] || 0, saved: fresh || !sv(i)?.ok ? undefined : sv(i),
         onRetry() { requeue(d); }, onTheory() { P.tab[m.id] = 'th'; save(); modPage(m); scrollTo(0, 0); },
-        onResult(ok, v) { (P.q[m.id] ||= {})[i] = { ok, v }; if (run.f[i] === undefined) run.f[i] = ok; sinceBreak++; if (!ok && q.t !== 'open') { run.w[i] = (run.w[i] || 0) + 1; d.dataset.wrong = 1; rvAdd(q); } else delete d.dataset.wrong; save(); upd(); paint(); } }); };
+        onResult(ok, v) { (P.q[m.id] ||= {})[i] = { ok, v }; wkLog(m.id, ok); if (run.f[i] === undefined) run.f[i] = ok; sinceBreak++; if (!ok && q.t !== 'open') { run.w[i] = (run.w[i] || 0) + 1; d.dataset.wrong = 1; rvAdd(q); } else delete d.dataset.wrong; save(); upd(); paint(); } }); };
     newI.concat(badI, okI).forEach(i => { const d = document.createElement('div'); d.className = 'qcard'; d.dataset.qi = i; list.appendChild(d); cards.push(d); });
     cards.forEach(d => mk(d, false));
     // suklystas klausimas keliauja į galą ir pateikiamas iš naujo (variantai sumaišomi)
@@ -18191,7 +18198,7 @@ function bindTask(t, m) {
     const r = compareOut(exp, got);
     if (!r.ok) { P.ta = P.ta || {}; P.ta[t.id] = (P.ta[t.id] || 0) + 1; save(); }
     setTimeout(() => { const sb = el.querySelector('.solbox'); if (sb && t.sol) sb.innerHTML = solHTML(t); }, 0);
-    if (r.ok) { v.innerHTML = '<p class="okt"><b>Teisingai!</b> Rezultatai sutampa.</p>'; if (!P.tk[t.id]) { P.tk[t.id] = true; save(); if (typeof celebrate === 'function') celebrate(v); renderNav(m.id); const dd = el.closest('details'), h = dd ? dd.querySelector('summary') : el.querySelector('header'); if (dd) dd.classList.add('done'); if (h && !h.querySelector('.btok, .solved')) h.insertAdjacentHTML('beforeend', '<span class="btok">✓ Išspręsta</span>'); const sm = main.querySelector('[data-k=tk] small'); if (sm) sm.textContent = `${tOk(m)}/${mTasks(m).length}`; } }
+    if (r.ok) { v.innerHTML = '<p class="okt"><b>Teisingai!</b> Rezultatai sutampa.</p>'; if (!P.tk[t.id]) { P.tk[t.id] = true; wkLog('__task', true); save(); if (typeof celebrate === 'function') celebrate(v); renderNav(m.id); const dd = el.closest('details'), h = dd ? dd.querySelector('summary') : el.querySelector('header'); if (dd) dd.classList.add('done'); if (h && !h.querySelector('.btok, .solved')) h.insertAdjacentHTML('beforeend', '<span class="btok">✓ Išspręsta</span>'); const sm = main.querySelector('[data-k=tk] small'); if (sm) sm.textContent = `${tOk(m)}/${mTasks(m).length}`; } }
     else v.innerHTML = `<p class="badt"><b>Yra skirtumų.</b> Sutampa ${r.same} iš ${r.total} eilučių. ${r.first + 1}-oje eilutėje laukta <b>${esc(r.a[r.first] ?? '(nieko)')}</b>, gauta <b>${esc(r.b[r.first] ?? '(nieko)')}</b>.</p><details><summary>Rodyti laukiamą rezultatą</summary><pre class="tall">${esc(exp)}</pre></details>`;
   };
 }
@@ -19082,6 +19089,14 @@ function matL(L, BQ) {
 }
 // auto – svetainės klausimų ir užduočių taškai (juos siunčia naršyklė); bank – banko klausimų taškai (žinomi, tik kai yra raktai);
 // open – mokytojo įvertinti atvirieji; pend – dar neįvertintų atvirųjų skaičius
+function ansLabel(q, v) {
+  if (v === undefined || v === null || v === '') return 'neatsakė';
+  if (q.t === 'mc') return q.a?.[v] != null ? String(q.a[v]) : String(v);
+  if (q.t === 'multi' && Array.isArray(v)) return v.map(k => q.a?.[k]).filter(x => x != null).join('; ') || 'nieko nepažymėjo';
+  if (q.t === 'in') return String(v).trim() || 'neatsakė';
+  if (q.t === 'ord') return 'neteisinga tvarka'; if (q.t === 'match') return 'neteisingos poros';
+  return 'kitas atsakymas';
+}
 function scoreL(L, A, ext) {
   ext = ext || {}; const M = matL(L, ext.BQ), tg = ext.tg || {};
   let auto = 0, bank = 0, open = 0, max = 0, pend = 0; const per = [], tper = [];
@@ -19407,8 +19422,10 @@ async function assignTeacherPage(id) {
   const avgG = done.length ? done.reduce((t, r) => t + gradeOf(r.sc.got, r.sc.max, o.scale, r.sc.prog), 0) / done.length : null;
   const avgP = done.length ? done.reduce((t, r) => t + r.sc.got / r.sc.max, 0) / done.length : null;
   // Klausimų sunkumas (pagal visus pateiktus darbus)
-  const qstat = new Map(); done.forEach(r => r.sc.M.qs.forEach((x, i) => { if (!x) return; if (x.missing || r.sc.per[i] == null) return; const z = qstat.get(x.id) || { q: x.q, n: 0, ok: 0 }; z.n++; if (r.sc.per[i]) z.ok++; qstat.set(x.id, z); }));
-  const hard = [...qstat.values()].filter(z => z.n).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 5);
+  const qstat = new Map(); done.forEach(r => r.sc.M.qs.forEach((x, i) => { if (!x) return; if (x.missing || r.sc.per[i] == null) return; const z = qstat.get(x.id) || { q: x.q, n: 0, ok: 0, wr: {}, who: new Set(), m: (QBYID.get(x.q.qid) || {}).m }; z.n++; if (r.sc.per[i]) z.ok++; else { z.who.add(r.p.id); const lb = ansLabel(x.q, r.s.answers?.a?.[i]); z.wr[lb] = (z.wr[lb] || 0) + 1; } qstat.set(x.id, z); }));
+  const hard = [...qstat.values()].filter(z => z.n && z.ok / z.n < 0.7).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 10);
+  const weakM = new Map(); [...qstat.values()].forEach(z => { if (!z.m) return; const w = weakM.get(z.m.id) || { m: z.m, n: 0, ok: 0, who: new Set() }; w.n += z.n; w.ok += z.ok; z.who.forEach(x => w.who.add(x)); weakM.set(z.m.id, w); });
+  const weak = [...weakM.values()].filter(w => w.n && w.ok / w.n < 0.7 && w.who.size).sort((a, b) => a.ok / a.n - b.ok / b.n);
   const status = r => !r.s ? '<span class="muted">Nepradėjo</span>' : !r.s.submitted_at ? 'Sprendžia' : r.sc && r.sc.pend ? '<span class="badt">Reikia įvertinti</span>' : '<span class="okt">Pateikė</span>';
   main.innerHTML = `<section class="thead"><p class="kicker"><a href="#mokytojas">Mokytojo skydelis</a>${cls ? ' · ' + esc(cls.name) : ''}</p>${kindTag(asg.kind)}<h1>${esc(asg.title)}</h1>
   <p class="lede">${(+o.variants || 0) > 1 ? `${o.variants} variantai · ` : ''}Matoma nuo ${fmtDT(asg.starts_at)} · terminas ${fmtDT(asg.due_at)}${asg.time_limit ? ` · ${asg.time_limit} min.` : ''}${asg.single_attempt ? ' · vienas bandymas' : ''}${o.shuffle ? ' · sumaišyta tvarka' : ''}${o.only ? ` · skirta ${o.only.length} ${plur(o.only.length, 'mokiniui', 'mokiniams', 'mokinių')}` : ''}</p></section>
@@ -19423,7 +19440,10 @@ async function assignTeacherPage(id) {
    <td class="num">${r.sc ? pctOf(r.sc.got, r.sc.max) + ' %' : '–'}</td><td class="num"><b>${r.sc ? gradeOf(r.sc.got, r.sc.max, o.scale, r.sc.prog) : '–'}</b>${r.sc?.prog ? ` <span class="progtag" title="${r.sc.prog === 'i' ? 'Individualizuota programa: lengvesni klausimai, individuali vertinimo skalė' : 'Pritaikyta programa: lengvesni klausimai, švelnesnė vertinimo skalė'}">${r.sc.prog === 'i' ? 'IUP' : 'PUP'}</span>` : ''}</td>
    <td>${r.sc ? `<button type="button" class="sm" data-v="${i}">${AV.open === r.p.id ? 'Slėpti' : 'Atsakymai'}</button>` : ''}${r.s ? ` <button type="button" class="sm" data-rt="${i}">Leisti perlaikyti</button>` : ''}</td></tr>
    ${AV.open === r.p.id && r.sc ? `<tr class="detrow"><td colspan="7"><div id="adet"></div><div class="st gradebox"><h3>Įvertinimas ir komentaras mokiniui</h3>${r.sc.M.qs.some(x => x && !x.bank && x.q.t === 'open') ? '<p class="note">Atvirųjų klausimų taškai skaičiuojami pagal pažymėtus kriterijus aukščiau.</p>' : ''}<label>Komentaras (mokinys jį matys prie rezultato)<textarea id="tcm" rows="3" maxlength="3000" style="font-family:inherit;font-size:16px">${esc(r.s.comment || '')}</textarea></label><div class="row"><button type="button" class="pri" id="tgs">Išsaugoti įvertinimą</button><span id="tgm" aria-live="polite"></span></div></div></td></tr>` : ''}`).join('')}</tbody></table></div>` : '<p class="muted">Klasėje dar nėra mokinių.</p>'}
-  ${hard.length ? `<h2>Sunkiausi klausimai</h2><div class="scroll"><table class="hist"><thead><tr><th>Klausimas</th><th>Atsakė teisingai</th></tr></thead><tbody>${hard.map(z => `<tr><td>${esc(z.q.q)}${z.q.code ? ` <code>${esc(z.q.code.split('\n')[0])}…</code>` : ''}</td><td class="num">${z.ok} / ${z.n}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  ${done.length ? `<h2>Klaidų analizė</h2>${hard.length ? `<p class="muted">Klausimai, į kuriuos teisingai atsakė mažiau nei 70 % mokinių, ir dažniausiai pasirinkti klaidingi atsakymai – iš jų matyti, ką klasė suprato klaidingai.</p>
+   <div class="scroll"><table class="hist eatbl"><thead><tr><th>Klausimas</th><th>Teisingai</th><th>Dažniausias klaidingas atsakymas</th><th>Tema</th></tr></thead><tbody>${hard.map(z => { const top = Object.entries(z.wr).sort((a, b) => b[1] - a[1])[0];
+     return `<tr><td>${esc(z.q.q)}${z.q.code ? ` <code>${esc(z.q.code.split('\n')[0])}…</code>` : ''}</td><td class="num"><b class="${z.ok / z.n < 0.4 ? 'badt' : ''}">${z.ok} / ${z.n}</b></td><td>${top ? `${esc(top[0])} <small class="muted">(${top[1]} mok.)</small>` : '–'}</td><td>${z.m ? `<a href="#${z.m.id}">${esc(z.m.short || z.m.title)}</a>` : '<span class="muted">klausimų bankas</span>'}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="okt">Visus klausimus dauguma mokinių atsakė teisingai.</p>'}
+   ${weak.length ? `<h3>Ką pakartoti</h3><ul class="t2all">${weak.map((w, k) => `<li><div><b>${esc(w.m.title)}</b><span>teisingai ${Math.round(w.ok / w.n * 100)} % atsakymų · suklydo ${w.who.size} ${plur(w.who.size, 'mokinys', 'mokiniai', 'mokinių')}</span></div><button type="button" class="sm pri" data-earv="${k}">Skirti kartojimą suklydusiems</button></li>`).join('')}</ul>` : ''}` : ''}
   <div id="simbox"></div>
   <div id="ppbox"></div>
   <h2>Nustatymai</h2><div class="row"><label>Terminas<input type="datetime-local" id="adue" value="${toLocalInput(asg.due_at)}"></label><button type="button" id="adues">Pakeisti terminą</button></div>
@@ -19437,6 +19457,10 @@ async function assignTeacherPage(id) {
   main.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const r = rows[+b.dataset.v]; AV.open = AV.open === r.p.id ? null : r.p.id; assignTeacherPage(id); });
   main.querySelectorAll('[data-rt]').forEach(b => { let armed = false; b.onclick = async () => { if (!armed) { armed = true; b.textContent = 'Ištrinti sprendimą? Spauskite dar kartą'; return; } const r = rows[+b.dataset.rt]; const { error } = await SB.from('submissions').delete().eq('assignment_id', id).eq('student_id', r.p.id); if (error) return msg(ERRLT(error.message)); assignTeacherPage(id); }; });
   const rv = document.getElementById('arv'); if (rv) rv.onclick = async () => { const { error } = await SB.from('assignments').update({ revealed: !asg.revealed }).eq('id', id); if (error) return msg(ERRLT(error.message)); assignTeacherPage(id); };
+  main.querySelectorAll('[data-earv]').forEach(b => b.onclick = async () => { const w = weak[+b.dataset.earv]; b.disabled = true; b.textContent = 'Kuriama…';
+    const d = new Date(Date.now() + 7 * 864e5); d.setHours(23, 59, 0, 0);
+    const { error } = await SB.from('assignments').insert({ class_id: asg.class_id, teacher_id: ME.id, kind: 'namu', title: `Kartojimas po „${asg.title}“: ${w.m.short || w.m.title}`.slice(0, 120), items: [{ t: 'r', m: w.m.id, n: 8 }], opts: { shuffle: true, hide: false, scale: DEF_SCALE, variants: 0, only: [...w.who] }, starts_at: new Date().toISOString(), due_at: d.toISOString(), time_limit: null, single_attempt: false });
+    b.textContent = error ? 'Nepavyko: ' + ERRLT(error.message) : `Paskirta ${w.who.size} ${plur(w.who.size, 'mokiniui', 'mokiniams', 'mokinių')} ✓`; if (error) b.disabled = false; });
   document.getElementById('adues').onclick = async () => { const d = new Date(document.getElementById('adue').value); if (isNaN(d) || d <= new Date(asg.starts_at)) return msg('Terminas turi būti vėliau nei pradžia.'); const { error } = await SB.from('assignments').update({ due_at: d.toISOString() }).eq('id', id); if (error) return msg(ERRLT(error.message)); msg('Terminas pakeistas.', true); };
   let armedD = false; const del = document.getElementById('adel');
   del.onclick = async () => { if (!armedD) { armedD = true; del.textContent = 'Paspauskite dar kartą – užduotis bus ištrinta'; return; } const { error } = await SB.from('assignments').delete().eq('id', id); if (error) return msg(ERRLT(error.message)); location.hash = 'mokytojas'; };
@@ -21515,7 +21539,7 @@ function axStop() {
   if (AXC.au) { try { AXC.au.onended = AXC.au.onerror = null; AXC.au.pause(); } catch (e) { } AXC.au = null; }
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   AXT.q = []; if (AXT.el) AXT.el.classList.remove('axread'); AXT.el = null;
-  document.querySelectorAll('.axtts[data-on]').forEach(b => { delete b.dataset.on; b.textContent = '🔊 Skaityti'; });
+  document.querySelectorAll('.axtts[data-on]').forEach(b => { delete b.dataset.on; b.textContent = b.closest('.axtask') ? '🔊 Skaityti sąlygą' : '🔊 Skaityti'; });
   AXT.btn = null;
 }
 async function axNext() {
@@ -21584,7 +21608,16 @@ function axTTSDecorate() {
   });
 }
 window.addEventListener('hashchange', () => axStop());
-new MutationObserver(() => axTTSDecorate()).observe(main, { childList: true, subtree: true });
+// Užduočių sąlygos – skaitymo balsu mygtukas visiems (ne tik mokiniams su pritaikymu)
+function axTaskTTS() {
+  main.querySelectorAll('.task > .tcond:not([data-tts]), .task > .prose:not([data-tts]), details.btk > summary + *:not([data-tts])').forEach(el => {
+    el.dataset.tts = 1;
+    const w = axTTSBtn(b => axRead(axParts(el), b)); w.classList.add('axtask'); w.dataset.tts = 1;
+    w.querySelector('.axtts').textContent = '🔊 Skaityti sąlygą';
+    el.parentNode.insertBefore(w, el);
+  });
+}
+new MutationObserver(() => { axTTSDecorate(); axTaskTTS(); }).observe(main, { childList: true, subtree: true });
 
 // ---------- Mokinio pritaikymų įkėlimas po prisijungimo ----------
 async function loadSupport() {
@@ -21743,6 +21776,7 @@ function tourSteps() {
     S('Prisijunk', '<p>Prisijungus (su mokytojo duotu klasės kodu), pažanga matoma bet kuriame kompiuteryje, o mokytojas – tavo rezultatus ir užduotis. Mokytojo paskyrai registruojantis pasirenkama „Mokytojas“.</p>'), set] };
 }
 function tourStart(force) {
+  if (ME && typeof TOUR !== 'undefined') { if (force) TOUR.start(PROF?.role === 'teacher' ? 't' : 's'); return; }
   const { role, steps } = tourSteps(); P.onb ||= {};
   if (!force && tourSeen(role)) return; if (document.getElementById('tour')) return;
   let i = 0; const ov = document.createElement('div'); ov.id = 'tour'; ov.className = 'tour'; document.body.appendChild(ov);
@@ -23292,28 +23326,30 @@ async function qzHost(S) {
       const pl = main.querySelector('[data-qzpl]'); if (pl) pl.innerHTML = players.map(x => `<span>${esc(x.name)}</span>`).join('');
       return; }
     lastState = key;
-    const board = qzBoard(S, players, answers);
+    const board = qzBoard(S, players, answers), warm = /^Pamokos pradžia/.test(S.title || '');
     let body = '';
     if (S.state === 'lobby') body = `<div class="qzlobby"><p class="qzbig">Prisijunkite!</p><p class="lede">Atidarykite svetainę telefone → <b>🎮 Viktorina</b></p><p class="qzcount"><b data-qzn>${players.length}</b> mokinių prisijungė</p><div class="qzpl" data-qzpl>${players.map(x => `<span>${esc(x.name)}</span>`).join('')}</div><div class="row qzctl"><button type="button" class="pri big" data-qzstart ${S.qids.length ? '' : 'disabled'}>▶ Pradėti</button><button type="button" class="btn" data-qzend>Atšaukti</button></div></div>`;
     else if (S.state === 'q' && q) body = `<div class="qzbar"><span>Klausimas ${S.cur + 1} / ${S.qids.length}</span><span class="qztimer" data-qzt></span><span>Atsakė <b data-qzcnt>${answers.filter(x => x.qi === S.cur).length} / ${players.length}</b></span></div>${qzQHTML(q, true)}<div class="qztiles">${q.a.map((t, i) => `<div class="qztile" style="--qc:${QZ_COL[i][0]}"><i>${QZ_COL[i][1]}</i>${esc(t)}</div>`).join('')}</div><div class="row qzctl"><button type="button" class="btn" data-qzrev>Rodyti atsakymą</button></div>`;
     else if (S.state === 'reveal' && q) { const cnt = q.a.map((_, i) => answers.filter(x => x.qi === S.cur && x.ans === i).length), mx = Math.max(1, ...cnt);
       body = `<div class="qzbar"><span>Klausimas ${S.cur + 1} / ${S.qids.length}</span><span>Teisingai atsakė ${cnt[q.c]} iš ${players.length}</span></div>${qzQHTML(q, true)}<div class="qztiles rev">${q.a.map((t, i) => `<div class="qztile${i === q.c ? ' ok' : ' no'}" style="--qc:${QZ_COL[i][0]}"><i>${i === q.c ? '✓' : QZ_COL[i][1]}</i>${esc(t)}<b class="qzcntb"><span style="width:${cnt[i] / mx * 100}%"></span>${cnt[i]}</b></div>`).join('')}</div>${q.e ? `<p class="qzexp">💡 ${esc(q.e)}</p>` : ''}
-      <h2>Lyderiai</h2><ol class="qzlead">${board.slice(0, 5).map((x, i) => `<li><span class="qzr">${i + 1}</span><b>${esc(x.name)}</b>${x.last ? `<small>+${x.last}</small>` : ''}<span class="qzp">${x.pts}</span></li>`).join('')}</ol>
+      ${warm ? `<p class="qzwarm">Teisingai atsakė <b>${cnt[q.c]} iš ${players.length}</b>${players.length ? ` (${Math.round(cnt[q.c] / players.length * 100)} %)` : ''}${players.length && cnt[q.c] / players.length < 0.6 ? ' – verta trumpai pakartoti šią vietą.' : ''}</p>` : `<h2>Lyderiai</h2><ol class="qzlead">${board.slice(0, 5).map((x, i) => `<li><span class="qzr">${i + 1}</span><b>${esc(x.name)}</b>${x.last ? `<small>+${x.last}</small>` : ''}<span class="qzp">${x.pts}</span></li>`).join('')}</ol>`}
       <div class="row qzctl"><button type="button" class="pri big" data-qznext>${S.cur + 1 < S.qids.length ? 'Kitas klausimas →' : '🏆 Rezultatai'}</button></div>`; }
+    else if (S.state === 'end' && warm) { const tot = board.reduce((a, x) => a + x.ok, 0), mx = Math.max(1, players.length * S.qids.length), pc = Math.round(tot / mx * 100);
+      body = `<div class="qzend"><p class="qzbig">${pc >= 70 ? '✓ Klasė prisimena!' : '↺ Verta pakartoti'}</p><p class="lede">Teisingų atsakymų – <b>${pc} %</b> (${tot} iš ${players.length * S.qids.length}).</p><p class="muted">${pc >= 70 ? 'Galima drąsiai pradėti naują temą.' : 'Pamokos pradžioje trumpai prisiminkite praėjusios pamokos esmę.'}</p><div class="row qzctl"><a class="btn pri" href="#mokytojas">Į skydelį</a></div></div>`; }
     else if (S.state === 'end') body = `<div class="qzend"><p class="qzbig">🏆 Rezultatai</p><div class="qzpod">${[1, 0, 2].map(i => board[i] ? `<div class="qzpd p${i + 1}"><span>${['🥇', '🥈', '🥉'][i]}</span><b>${esc(board[i].name)}</b><small>${board[i].pts} tšk.</small><i></i></div>` : '').join('')}</div>
       <table class="hist"><thead><tr><th>Vieta</th><th>Mokinys</th><th>Teisingai</th><th>Taškai</th></tr></thead><tbody>${board.map((x, i) => `<tr><td class="num">${i + 1}</td><td>${esc(x.name)}</td><td class="num">${x.ok} / ${S.qids.length}</td><td class="num"><b>${x.pts}</b></td></tr>`).join('')}</tbody></table>
       <div class="row qzctl"><a class="btn pri" href="#viktorina" data-qznew>Nauja viktorina</a><a class="btn" href="#mokytojas">Į skydelį</a></div></div>`;
     main.innerHTML = `<div class="qzhost qzs-${S.state}"><div class="qzhead"><span class="qzlogo sm">🎮</span><b>${esc(S.title)}</b><button type="button" class="btn sm" data-qzmus aria-pressed="${QZM.on}">${QZM.on ? '🔊 Muzika' : '🔇 Muzika'}</button><button type="button" class="btn sm" data-qzfs>${document.fullscreenElement ? '✕ Išeiti iš viso ekrano' : '⛶ Visas ekranas'}</button></div><div class="qzbody">${body}</div></div>`;
     main.querySelector('[data-qzfs]').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); };
     main.querySelector('[data-qzmus]').onclick = e => { QZM.toggle(); e.currentTarget.textContent = QZM.on ? '🔊 Muzika' : '🔇 Muzika'; e.currentTarget.setAttribute('aria-pressed', QZM.on); if (QZM.on) QZM.set(S.state, true); };
-    QZM.set(S.state); if (typeof qzFsCheck === 'function') qzFsCheck();
+    if (!warm) QZM.set(S.state); else QZM.stop(); if (typeof qzFsCheck === 'function') qzFsCheck();
     const b = s => main.querySelector(s);
     if (b('[data-qzstart]')) b('[data-qzstart]').onclick = () => set({ state: 'q', cur: 0, q_started: new Date().toISOString() });
     if (b('[data-qzend]')) b('[data-qzend]').onclick = async () => { await set({ state: 'end' }); qzStop(); location.hash = 'mokytojas'; };
     if (b('[data-qzrev]')) b('[data-qzrev]').onclick = () => set({ state: 'reveal' });
     if (b('[data-qznext]')) b('[data-qznext]').onclick = () => S.cur + 1 < S.qids.length ? set({ state: 'q', cur: S.cur + 1, q_started: new Date().toISOString() }) : set({ state: 'end' });
     if (b('[data-qznew]')) b('[data-qznew]').onclick = e => { e.preventDefault(); qzTeacher(); };
-    if (S.state === 'end') { qzStop(); if (force && typeof celebrate === 'function') setTimeout(() => celebrate(main.querySelector('.qzpd.p1') || main), 300); }
+    if (S.state === 'end') { qzStop(); if (force && !warm && typeof celebrate === 'function') setTimeout(() => celebrate(main.querySelector('.qzpd.p1') || main), 300); }
   };
   const tick = () => { const t = main.querySelector('[data-qzt]'); if (t && S.state === 'q') { const left = Math.max(0, Math.ceil((S.secs * 1000 - (Date.now() - new Date(S.q_started).getTime())) / 1000)); t.textContent = left; t.classList.toggle('low', left <= 5); QZM.fast = left <= 5; } };
   QZ.sig = ''; render(true); await load();
@@ -24192,7 +24228,7 @@ async function toolsPage() {
   const { cur, rows } = await t2Students();
   const cp = cur ? String(clsPart(cur)) : '';
   main.innerHTML = `<section class="thead"><p class="kicker"><a href="#mokytojas">Mokytojo skydelis</a></p><h1>Pamokos įrankiai</h1><p class="lede">Rodykite per projektorių: mygtukas „Visas ekranas“ padidina vaizdą.${cur ? ` Klasė: <b>${esc(cur.name)}</b> (${rows.length} mokin.).` : ''}</p>
-   ${(TV.classes || []).length > 1 ? `<div class="cls clsbar">${TV.classes.map(c => `<button type="button" class="${c.id === TV.cls ? 'on' : ''}" data-tcls="${c.id}">${esc(c.name)}</button>`).join('')}</div>` : ''}</section>
+   ${cur ? '<p><button type="button" class="pri" data-ltwarm>🌅 Pamokos pradžios klausimas</button> <span class="muted">3 klausimai apie praėjusią pamoką, be taškų</span></p>' : ''}${(TV.classes || []).length > 1 ? `<div class="cls clsbar">${TV.classes.map(c => `<button type="button" class="${c.id === TV.cls ? 'on' : ''}" data-tcls="${c.id}">${esc(c.name)}</button>`).join('')}</div>` : ''}</section>
    <div class="ltgrid">
     <section class="ltbox" id="ltT"><h2>⏱ Laikmatis</h2><div class="ltclock" id="ltclk" aria-live="off">05:00</div>
      <div class="row ltpre">${[1, 3, 5, 10, 15, 20].map(m => `<button type="button" class="sm" data-ltm="${m}">${m} min.</button>`).join('')}<label class="ltcus">Kita<input type="number" id="ltmin" min="1" max="180" value="5"> min.</label></div>
@@ -24206,6 +24242,7 @@ async function toolsPage() {
    <section class="psec"><h2>Grupinių darbų užduotys</h2><p>Paruoštos užduotys darbui grupėmis su vaidmenimis, eiga ir vertinimo kriterijais. Sudarykite grupes aukščiau ir paskirstykite vaidmenis.</p>
     <div class="row"><label>Klasė<select id="gwf"><option value="">Visos</option>${[...GRADES, 1, 2].map(p => `<option value="${p}" ${String(p) === cp ? 'selected' : ''}>${PART[p].name}</option>`).join('')}</select></label></div><div id="gwl"></div></section>`;
   const $ = id => document.getElementById(id);
+  main.querySelector('[data-ltwarm]')?.addEventListener('click', e => cpWarm(cur, e.currentTarget));
   main.querySelectorAll('[data-tcls]').forEach(b => b.onclick = () => { TV.cls = b.dataset.tcls; TV.rows = null; TV.cur = null; LT.groups = null; LT.pool = null; toolsPage(); });
   // laikmatis
   const show = () => { const s = Math.max(0, Math.ceil(LT.left / 1000)); $('ltclk').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; $('ltclk').classList.toggle('end', LT.left <= 0 && LT.done); $('ltclk').classList.toggle('warn', LT.left > 0 && LT.left <= 30000); };
@@ -24330,6 +24367,31 @@ const T2R = { darbalapis: worksheetPage, irankiai: toolsPage, aplankas: portfoli
 // nuorodos mokiniui į aplanką ir planą
 if (typeof worksMinePage === 'function') { const _wm = worksMinePage; worksMinePage = async function () { await _wm.apply(this, arguments); const h = main.querySelector('.thead'); if (h && !h.querySelector('[href="#aplankas"]')) h.insertAdjacentHTML('beforeend', '<p><a class="btn" href="#aplankas">📁 Mano darbų aplankas</a></p>'); }; }
 
+// ---------------------------------------------------------------- Mokinio savaitės santrauka
+function wkSummaryHTML() {
+  const W = P.wk || {}, mon = new Date(); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+  const sumW = st => { const o = { a: 0, ok: 0, t: 0, m: {}, days: 0 }; for (let k = 0; k < 7; k++) { const d = new Date(st.getTime() + k * 864e5), e = W[T2.dkey(d)]; if (!e) continue; o.days++; Object.entries(e.m || {}).forEach(([mid, [a, ok]]) => { if (mid === '__task') { o.t += a; return; } o.a += a; o.ok += ok; const x = (o.m[mid] ||= [0, 0]); x[0] += a; x[1] += ok; }); } return o; };
+  const cur = sumW(mon), prev = sumW(new Date(mon.getTime() - 7 * 864e5)), wd = new Date().getDay(), end = wd === 5 || wd === 6 || wd === 0;
+  const M = id => MODS.find(m => m.id === id), ms = Object.entries(cur.m).map(([id, [a, ok]]) => ({ m: M(id), a, ok })).filter(x => x.m);
+  const good = ms.filter(x => x.ok / x.a >= 0.7).sort((a, b) => b.ok - a.ok).slice(0, 3), stuck = ms.filter(x => x.a >= 3 && x.ok / x.a < 0.6).sort((a, b) => a.ok / a.a - b.ok / b.a).slice(0, 3);
+  const due = Object.values(P.rv || {}).filter(r => r.due <= Date.now()).length;
+  if (!cur.a && !cur.t && !end) return '';
+  const pct = cur.a ? Math.round(cur.ok / cur.a * 100) : 0, diff = cur.a - prev.a;
+  return `<section class="wksum${end ? ' wkend' : ''}"><h2>${end ? '📅 Mano savaitės santrauka' : '📅 Ši savaitė iki šiol'}</h2>
+   ${cur.a || cur.t ? `<div class="pfkpi"><div><b>${cur.a}</b><small>atsakyti klausimai</small></div><div><b>${pct} %</b><small>teisingai</small></div><div><b>${cur.t}</b><small>išspręstos užduotys</small></div><div><b>${cur.days}</b><small>${plur(cur.days, 'diena', 'dienos', 'dienų')} mokytasi</small></div></div>
+   ${prev.a ? `<p class="muted">${diff > 0 ? `Atsakei ${diff} klausimais daugiau nei praėjusią savaitę – puiku!` : diff < 0 ? `Praėjusią savaitę atsakei ${prev.a} klausimų – pabandyk pasivyti.` : 'Tiek pat, kiek praėjusią savaitę.'}</p>` : ''}
+   ${good.length ? `<p>✓ <b>Sekėsi:</b> ${good.map(x => `<a href="#${x.m.id}">${esc(x.m.short || x.m.title)}</a> (${x.ok} iš ${x.a})`).join(', ')}.</p>` : ''}
+   ${stuck.length ? `<p>↺ <b>Dar stringa:</b> ${stuck.map(x => `<a href="#${x.m.id}">${esc(x.m.short || x.m.title)}</a> (${x.ok} iš ${x.a})`).join(', ')}. Perskaityk teoriją dar kartą ir pabandyk klausimus iš naujo.</p>` : ''}
+   ${due ? `<p><a class="btn sm" href="#klaidos">Pakartoti ${due} ${plur(due, 'klausimą', 'klausimus', 'klausimų')} →</a></p>` : ''}`
+   : '<p class="muted">Šią savaitę dar nesimokei. Užtenka ir 15 minučių – pradėk nuo kitos temos skiltyje „Mokytis“.</p>'}</section>`;
+}
+function wkMaybe() {
+  try { const h = location.hash.slice(1) || 'pradzia'; if (!ME || T2.isT() || (h !== 'pradzia' && h !== 'pazanga') || main.querySelector('.wksum')) return;
+    const anchor = h === 'pradzia' ? [...main.querySelectorAll('h2')].find(x => /Ką daryti toliau/.test(x.textContent)) : main.querySelector('.thead'); if (!anchor) return;
+    const html = wkSummaryHTML(); if (html) anchor.insertAdjacentHTML(h === 'pradzia' ? 'beforebegin' : 'afterend', html); } catch (e) { console.error(e); }
+}
+new MutationObserver(() => wkMaybe()).observe(main, { childList: true, subtree: true });
+
 // ===== Klasės pusmečio / metų planas pagal pasirinktas pasiekimų sritis ir mokytojo pasiruošimas pamokoms =====
 const CP_AREAS = { A: 'Skaitmeninio turinio kūrimas', B: 'Algoritmai ir programavimas', C: 'Duomenų tyryba ir informacija', D: 'Technologinių problemų sprendimas', E: 'Virtualioji komunikacija ir bendradarbiavimas', F: 'Saugus elgesys' };
 Object.assign(BP_AREAS, CP_AREAS);
@@ -24431,6 +24493,28 @@ function cpPrepPane(box) {
   box.querySelector('[data-cpgo]')?.addEventListener('click', () => main.querySelector('[data-tt="plan"]')?.click());
 }
 
+// ---------------------------------------------------------------- pamokos pradžios klausimas (apie praėjusią pamoką)
+function cpLastLesson(cur) {
+  const part = clsPart(cur); if (part == null) return null;
+  const c = CP.get(cur.id);
+  if (c) {
+    const S = CP.schedule(cur.id, part), done = Object.entries(c.done || {}).sort((a, b) => b[1] - a[1])[0];
+    if (done) { const r = S.rows.find(x => x.l && x.l.id === done[0]); if (r) return r.l; }
+    const now = CP.key(CP.mon(new Date())), past = S.rows.filter(x => x.l && x.w.k < now); if (past.length) return past[past.length - 1].l;
+  }
+  const m = planMods(part)[0]; return m ? { m, i: 0, id: m.id + '-1', t: '' } : null;
+}
+async function cpWarm(cur, btn) {
+  const L = cpLastLesson(cur); if (!L) return;
+  const ok = q => q.t === 'mc' && q.a.length <= 4 && q.qid, ls = planLessons(L.m)[L.i] || { qs: [] };
+  let pool = ls.qs.filter(ok); if (pool.length < 3) pool = pool.concat(L.m.qs.filter(q => ok(q) && !pool.includes(q)));
+  const qids = pool.sort(() => Math.random() - .5).slice(0, 3).map(q => q.qid);
+  if (!qids.length) { if (btn) btn.textContent = 'Šiai temai klausimų nėra'; return; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Kuriama…'; }
+  const { error } = await SB.from('quiz_sessions').insert({ class_id: cur.id, teacher_id: ME.id, title: `Pamokos pradžia: ${L.m.short || L.m.title}`.slice(0, 120), qids, secs: 30, state: 'lobby', cur: -1 }).select('*').single();
+  if (error) { if (btn) { btn.disabled = false; btn.textContent = 'Nepavyko: ' + ERRLT(error.message); } return; }
+  location.hash = 'viktorina';
+}
 // ---------------------------------------------------------------- prijungimas prie skydelio
 function cpDash(cur) {
   const nav = main.querySelector('.tdnav'), body = main.querySelector('.tdbody'); if (!nav || !body) return;
@@ -24449,8 +24533,11 @@ function cpDash(cur) {
     const wkH = CP.get(cur.id) ? cpWeekHTML(cur.id, part, CP.key(CP.mon(new Date())), 'Šią savaitę pagal planą') : '';
     const html = CP.get(cur.id) ? (wkH || '<p class="muted">Šią savaitę pagal planą pamokų nėra.</p>') : `<p class="muted">Pasirinkite, kurias pasiekimų sritis šiai klasei dėstote, ir svetainė sudėlios pamokų planą pusmečiui.</p><button type="button" class="pri sm" data-cpgo2>Sudaryti planą</button>`;
     const anchor = home.querySelector('.t2al') || home.querySelector('#tact') || home.firstElementChild;
-    anchor.insertAdjacentHTML('beforebegin', `<section class="cphome"><h2 class="tdh2">🗓 Šios savaitės pamokos – ${esc(cur.name)}</h2>${html}</section>`);
+    const wl = cpLastLesson(cur);
+    anchor.insertAdjacentHTML('beforebegin', `<section class="cphome"><h2 class="tdh2">🗓 Šios savaitės pamokos – ${esc(cur.name)}</h2>${html}
+      ${wl ? `<div class="cpwarm"><div><b>🌅 Pamokos pradžios klausimas</b><span class="muted">3 trumpi klausimai apie praėjusią pamoką („${esc(wl.m.short || wl.m.title)}“). Mokiniai atsako telefonais, o jūs per minutę matote, kiek klasė prisimena – be taškų ir lyderių lentelės.</span></div><button type="button" class="pri sm" data-cpwarm>Pradėti</button></div>` : ''}</section>`);
     const ch = home.querySelector('.cphome'); cpBindDone(ch, () => { ch.remove(); cpDash(cur); });
+    ch.querySelector('[data-cpwarm]')?.addEventListener('click', e => cpWarm(cur, e.currentTarget));
     ch.querySelector('[data-cpgo2]')?.addEventListener('click', () => main.querySelector('[data-tt="plan"]')?.click());
   }
 }
@@ -24487,10 +24574,10 @@ const TOUR = {
   },
   i: 0, role: null, el: null,
   start(role) {
-    if (document.querySelector('.tour')) return;
+    if (document.querySelector('.xtour')) return;
     this.role = role; this.i = 0;
-    document.body.insertAdjacentHTML('beforeend', `<div class="tour" role="dialog" aria-modal="true" aria-labelledby="tourh"><div class="tourhole"></div><div class="tourtip"><p class="tourn"></p><h3 id="tourh"></h3><p class="tourd"></p><div class="row"><button type="button" class="sm" data-tour="skip">Praleisti</button><span style="flex:1"></span><button type="button" class="sm" data-tour="back">← Atgal</button><button type="button" class="sm pri" data-tour="next">Toliau →</button></div></div></div>`);
-    const r = document.querySelector('.tour');
+    document.body.insertAdjacentHTML('beforeend', `<div class="xtour" role="dialog" aria-modal="true" aria-labelledby="xtourh"><div class="xtourhole"></div><div class="xtourtip"><p class="xtourn"></p><h3 id="xtourh"></h3><p class="xtourd"></p><div class="row"><button type="button" class="sm" data-tour="skip">Praleisti</button><span style="flex:1"></span><button type="button" class="sm" data-tour="back">← Atgal</button><button type="button" class="sm pri" data-tour="next">Toliau →</button></div></div></div>`);
+    const r = document.querySelector('.xtour');
     r.querySelector('[data-tour=skip]').onclick = () => this.end();
     r.querySelector('[data-tour=back]').onclick = () => this.show(this.i - 1);
     r.querySelector('[data-tour=next]').onclick = () => this.show(this.i + 1);
@@ -24506,19 +24593,19 @@ const TOUR = {
     if (st.tab) { const b = document.querySelector(`[data-tt="${st.tab}"]`); if (b && b.getAttribute('aria-current') !== 'true') b.click(); }
     let el = null;
     if (st.el) for (let k = 0; k < 40 && !(el = this.find(st.el)); k++) await new Promise(r => setTimeout(r, 100));
-    if (this.i !== i || !document.querySelector('.tour')) return;
+    if (this.i !== i || !document.querySelector('.xtour')) return;
     this.el = el;
-    const r = document.querySelector('.tour');
-    r.querySelector('.tourn').textContent = `${i + 1} iš ${L.length}`;
-    r.querySelector('#tourh').textContent = st.t; r.querySelector('.tourd').textContent = st.d;
+    const r = document.querySelector('.xtour');
+    r.querySelector('.xtourn').textContent = `${i + 1} iš ${L.length}`;
+    r.querySelector('#xtourh').textContent = st.t; r.querySelector('.xtourd').textContent = st.d;
     r.querySelector('[data-tour=back]').hidden = i === 0;
     r.querySelector('[data-tour=next]').textContent = i === L.length - 1 ? 'Baigti' : 'Toliau →';
     if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' });
     this.place(); r.querySelector('[data-tour=next]').focus();
   },
   place() {
-    const r = document.querySelector('.tour'); if (!r) return;
-    const h = r.querySelector('.tourhole'), tip = r.querySelector('.tourtip'), el = this.el && document.contains(this.el) ? this.el : null;
+    const r = document.querySelector('.xtour'); if (!r) return;
+    const h = r.querySelector('.xtourhole'), tip = r.querySelector('.xtourtip'), el = this.el && document.contains(this.el) ? this.el : null;
     if (!el) { h.style.cssText = 'left:50%;top:40%;width:0;height:0'; tip.style.cssText = 'left:50%;top:40%;transform:translate(-50%,-50%)'; r.classList.add('center'); return; }
     r.classList.remove('center');
     const b = el.getBoundingClientRect(), p = 6;
@@ -24528,14 +24615,14 @@ const TOUR = {
     tip.style.cssText = `left:${x}px;width:${tw}px;${below ? `top:${b.bottom + 14}px` : `top:${Math.max(12, b.top - 14)}px;transform:translateY(-100%)`}`;
   },
   end() {
-    document.querySelector('.tour')?.remove();
+    document.querySelector('.xtour')?.remove();
     removeEventListener('keydown', this.kh); removeEventListener('resize', this.rh); removeEventListener('scroll', this.rh, true);
     if (this.role) { P.tour ||= {}; P.tour[this.role] = Date.now(); save(); }
     this.role = null;
   },
   maybe() {
     try { if (localStorage.getItem('vbe-notour')) return; } catch (e) {}
-    if (!ME || typeof PROF === 'undefined' || !PROF || document.querySelector('.tour') || document.body.classList.contains('qzfs')) return;
+    if (!ME || typeof PROF === 'undefined' || !PROF || document.querySelector('.xtour') || document.getElementById('tour') || document.body.classList.contains('qzfs')) return;
     const role = PROF.role === 'teacher' ? 't' : 's';
     if ((P.tour || {})[role]) return;
     const h = location.hash.slice(1) || 'pradzia';
