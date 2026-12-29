@@ -2375,6 +2375,18 @@ html[data-gt] main.gauth .rolepick label.ck:has(input:checked) .ric svg{stroke:#
 html[data-gt] main.gauth .rolepick label.ck:has(input:checked) .ric svg .f{fill:rgba(255,255,255,.25)}
 html[data-gt] main.gauth .rolepick label.ck:has(input:checked){color:var(--g2)}
 html[data-gt] main.gauth .gback,html[data-gt] main.gauth a{color:var(--g2)}
+
+/* ===== Vienodumas: bendros pataisos visiems puslapiams ===== */
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body>header.top,body>footer{flex:none}
+body>.layout{flex:1 0 auto;width:100%;box-sizing:border-box}
+footer{background:transparent!important;border-top:1px solid var(--line);padding:22px 200px!important}
+@media (max-width:900px){footer{padding:18px 16px 84px!important}}
+.t2path li.next,.t2path li{display:block;margin:0;grid-template-columns:none;gap:0}
+.t2path a{width:100%}
+.wktabs a{flex:none}
+.folfab{background:var(--grad,var(--pribg,#2f6fdf))!important;color:#fff!important;box-shadow:var(--glow,0 6px 18px rgba(0,0,0,.25)),0 6px 16px rgba(0,0,0,.15)!important;transition:transform .15s}
+.folfab:hover{transform:translateY(-2px)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -25351,7 +25363,7 @@ function t2SheetHTML(s, title, sub, key) {
 }
 const WS = { p: null };
 function worksheetPage() {
-  if (!T2.isT()) { main.innerHTML = '<section class="thead"><h1>Darbalapis</h1><p class="lede">Darbalapius su atsakymais gali sudaryti tik prisijungęs mokytojas.</p><p><a class="btn" href="#prisijungti">Prisijungti</a></p></section>'; return; }
+  if (!T2.isT()) { main.innerHTML = '<section class="thead"><h1>Darbalapis</h1><p class="lede">Darbalapius su atsakymais sudaro mokytojas – mokiniams šis puslapis neprieinamas.</p><p><a class="btn" href="#pradzia">Į pradžią</a></p></section>'; return; }
   const parts = [...GRADES, 1, 2, 'dm'], cp = TV.cur ? clsPart(TV.cur) : null;
   WS.p = WS.p || (cp != null ? String(cp) : String(parts[0]));
   main.innerHTML = `<section class="thead noprint"><p class="kicker"><a href="#mokytojas">Mokytojo skydelis</a></p><h1>Spausdinamas darbalapis</h1>
@@ -25503,7 +25515,7 @@ async function t2Students() {
   TV.cur = cur; TV.rows = rows; return { cur, rows };
 }
 async function toolsPage() {
-  if (!T2.isT()) { main.innerHTML = '<section class="thead"><h1>Pamokos įrankiai</h1><p class="lede">Šie įrankiai skirti prisijungusiam mokytojui.</p><p><a class="btn" href="#prisijungti">Prisijungti</a></p></section>'; return; }
+  if (!T2.isT()) { main.innerHTML = '<section class="thead"><h1>Pamokos įrankiai</h1><p class="lede">Šie įrankiai skirti mokytojui – juos jis rodo klasei ekrane.</p><p><a class="btn" href="#pradzia">Į pradžią</a></p></section>'; return; }
   main.innerHTML = '<section class="thead"><h1>Pamokos įrankiai</h1><p class="lede">Kraunama…</p></section>';
   const { cur, rows } = await t2Students();
   const cp = cur ? String(clsPart(cur)) : '';
