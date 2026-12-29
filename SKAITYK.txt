@@ -1,0 +1,45 @@
+BITŲ MOKYKLA – INFORMATIKOS SVETAINĖ SU PRISIJUNGIMU
+===================================================
+Adresas: https://bitu-mokykla.github.io/
+
+Failai:
+  index.html    – svetainė (įkelkite į GitHub)
+  config.js     – nustatymai: įrašykite savo Supabase adresą ir viešąjį raktą (įkelkite į GitHub)
+  supabase.sql  – duomenų bazė ir saugumo taisyklės (paleiskite Supabase SQL Editor; į GitHub nekelti)
+
+Išsami diegimo instrukcija – atskirame dokumente „Diegimo instrukcija“.
+
+SVARBU:
+  * Į config.js rašykite TIK viešąjį (anon / publishable) raktą.
+    Niekada nerašykite „service_role“ ar „secret“ rakto – svetainė jo nenaudos ir parodys įspėjimą.
+  * Supabase nustatymuose išjunkite „Confirm email“, kol neprijungėte savo pašto (SMTP) serverio.
+
+
+MOKINIO PRISIJUNGIMO ATKŪRIMAS (laikinas slaptažodis)
+-----------------------------------------------------
+1. Supabase → SQL Editor: paleiskite atnaujinimas9.sql.
+2. Supabase → Edge Functions → Deploy a new function → Via Editor.
+   Pavadinimas: mokinio-paskyra. Ištrinkite pavyzdinį kodą ir įklijuokite
+   failo mokinio-paskyra-funkcija.ts turinį. Spauskite Deploy.
+3. Funkcijos nustatymuose (Details) išjunkite „Verify JWT“ – prisijungimas tikrinamas pačioje funkcijoje.
+Jokių raktų įrašyti nereikia: administratoriaus raktą funkcijai suteikia pati Supabase,
+jis lieka serveryje ir į svetainę nepatenka.
+Naudojimas: Mokytojo skydelis → Mokiniai → mokinys → „Paskyra ir veiksmai“ → „Prisijungimas ir slaptažodis“.
+
+
+DUOMENŲ BAZĖS ATNAUJINIMAI (paleiskite iš eilės, kiekvieną vieną kartą)
+--------------------------------------------------------------------
+Supabase → SQL Editor. Visus failus galima paleisti ir pakartotinai – nieko nesugadins.
+  atnaujinimas10.sql – saugumo pataisos (funkcijų teisės)
+  atnaujinimas11.sql – „📣 Visi čia“: puslapio atidarymas visai klasei
+                        (patikra: 2 eilutės class_nav_student, class_nav_teacher)
+  atnaujinimas12.sql – Projektai (patikra: 2 eilutės projects_student, projects_teacher)
+  atnaujinimas13.sql – Klaviatūros lenktynės (patikra: 5 eilutės)
+  atnaujinimas14.sql – Pamokos refleksija ir klasės kodo patikra registruojantis (patikra: 6 eilutės)
+Rezultatų lentelėje nieko spausti nereikia – ji tik parodo, kad viskas sukurta.
+
+ADRESO KEITIMAS (jei kada keisite)
+---------------------------------
+1. GitHub: organizacijos nustatymuose pervadinkite organizaciją, o saugyklą – tuo pačiu vardu su .github.io gale.
+2. Supabase → Authentication → URL Configuration: „Site URL“ ir „Redirect URLs“ įrašykite naują adresą su https://.
+Senoji nuoroda nustoja veikti – mokiniams duokite naują. Paskyros ir pažanga lieka.
