@@ -2238,6 +2238,46 @@ body.gated { background: var(--page); }
 .rfthx{font-size:72px;margin:10px 0 0}
 .noclass{margin:14px 0;padding:14px 16px;border-radius:14px;border:2px solid #f0c36d;background:#fff8eb;color:#5c3b00}.noclass input{max-width:180px}
 @media (max-width:700px){.rfstats{grid-template-columns:1fr}.rfscale button span{font-size:32px}.rfscale button small{font-size:11px}}
+
+/* Prisijungimo langas */
+body.gated main.gform.gauth{max-width:980px;margin:40px auto 60px;padding:0;display:grid;grid-template-columns:400px 1fr;overflow:hidden;border-radius:24px;box-shadow:0 24px 70px rgba(15,23,42,.16);border:1px solid var(--line);background:var(--bg);animation:gin .45s ease both}
+main.gauth>*:not(.gbrand){grid-column:2;margin-left:40px;margin-right:40px}
+main.gauth>.gback{margin-top:26px}
+main.gauth .thead{padding:4px 0 0;border:0}
+main.gauth .thead h1{font-size:30px;margin:6px 0 4px}
+main.gauth .gsub{color:var(--mut);margin:0 0 14px;font-size:16px}
+main.gauth .tabs{display:flex;width:100%;background:var(--plane);border-radius:14px;padding:5px;margin:6px 0 4px}
+main.gauth .tabs button{flex:1;min-height:42px;border-radius:10px;font-size:13.5px;padding:6px 8px;white-space:normal;line-height:1.15}
+main.gauth .tabs button[aria-selected=true]{background:var(--bg);color:var(--pri);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+main.gauth #af{max-width:none;margin:14px 40px 34px;gap:14px}
+main.gauth #af label:not(.ck){display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+main.gauth #af input:not([type=checkbox]):not([type=radio]){width:100%;height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;font-weight:500;transition:border-color .15s,box-shadow .15s}
+main.gauth #af input:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px transparent;box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 18%,transparent)}
+main.gauth #ago{width:100%;height:52px;font-size:17px;border-radius:14px}
+main.gauth #af .row{margin-top:4px}
+main.gauth #af .note{font-size:13px;color:var(--mut)}
+main.gauth .rolepick{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+main.gauth .rolepick legend{font-weight:700;font-size:14px;margin-bottom:6px}
+main.gauth .rolepick label.ck{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;border:2px solid var(--line);border-radius:14px;cursor:pointer;font-weight:700;transition:border-color .15s,background .15s}
+main.gauth .rolepick label.ck input{position:absolute;opacity:0;pointer-events:none}
+main.gauth .rolepick label.ck:has(input:checked){border-color:var(--pri);background:var(--bg);background:color-mix(in srgb,var(--pri) 8%,var(--bg));color:var(--pri)}
+main.gauth .rolepick label.ck:has(input:focus-visible){outline:3px solid var(--pri);outline-offset:2px}
+main.gauth .ric{font-size:30px}
+.pww{position:relative;display:block}.pww input{padding-right:50px!important}
+.pweye{position:absolute;z-index:3;right:6px;top:5px;transform:none!important;width:38px;height:38px;border:0!important;background:transparent!important;box-shadow:none!important;min-height:0;border-radius:9px;font-size:18px;opacity:.55;cursor:pointer;padding:0}
+.pweye:hover,.pweye.on{opacity:1}
+.gbrand{grid-column:1;grid-row:1/span 6;position:relative;overflow:hidden;color:#fff;padding:44px 36px;background:linear-gradient(150deg,#312e81 0%,#1d4ed8 55%,#0891b2 100%);display:flex;flex-direction:column}
+.gbrand .gblogo{width:76px;height:76px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.35))}.gbrand .gblogo svg{width:100%;height:100%}
+.gbrand h2{font-size:30px;margin:18px 0 6px;color:#fff}.gbrand>p{opacity:.85;margin:0 0 26px;font-size:16px}
+.gbrand ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.gbrand li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.gbrand li span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:18px;flex:0 0 38px}
+.gbits{position:absolute;inset:0;pointer-events:none}
+.gbits i{position:absolute;left:var(--x);top:var(--y);font:700 14px ui-monospace,monospace;font-style:normal;color:rgba(255,255,255,.12);animation:gbit 4s ease-in-out var(--d) infinite}
+@keyframes gbit{0%,100%{opacity:.15;transform:translateY(0)}50%{opacity:.6;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.gbits i{animation:none}}
+#ac::placeholder{text-transform:none}
+@media (max-width:860px){body.gated main.gform.gauth{grid-template-columns:minmax(0,1fr);margin:16px auto 40px;width:calc(100vw - 24px);max-width:560px;box-sizing:border-box}main.gauth .tabs{min-width:0}main.gauth>*:not(.gbrand){grid-column:1;margin-left:20px;margin-right:20px}main.gauth #af{margin:14px 20px 26px}.gbrand{grid-row:auto;padding:22px 20px;flex-direction:row;align-items:center;gap:14px}.gbrand .gblogo{width:48px;height:48px;flex:0 0 48px}.gbrand h2{font-size:22px;margin:0}.gbrand>p,.gbrand ul{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -25849,6 +25889,7 @@ const FOL = {
 setInterval(() => { try { FOL.fab(); } catch (e) { } FOL.poll().catch(() => { }); }, 7000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) FOL.poll().catch(() => { }); });
 
+const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset=".55" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg3)"/><g fill="#fff"><rect x="13" y="7.5" width="6" height="6" rx="1.4"/><rect x="20" y="7.5" width="6" height="6" rx="1.4"/><rect x="27" y="7.5" width="6" height="6" rx="1.4"/><rect x="34" y="7.5" width="6" height="6" rx="1.4"/><rect x="13" y="14.5" width="6" height="6" rx="1.4"/><rect x="41" y="14.5" width="6" height="6" rx="1.4"/><rect x="13" y="21.5" width="6" height="6" rx="1.4"/><rect x="41" y="21.5" width="6" height="6" rx="1.4"/><rect x="13" y="28.5" width="6" height="6" rx="1.4"/><rect x="20" y="28.5" width="6" height="6" rx="1.4"/><rect x="27" y="28.5" width="6" height="6" rx="1.4"/><rect x="34" y="28.5" width="6" height="6" rx="1.4"/><rect x="13" y="35.5" width="6" height="6" rx="1.4"/><rect x="41" y="35.5" width="6" height="6" rx="1.4"/><rect x="13" y="42.5" width="6" height="6" rx="1.4"/><rect x="41" y="42.5" width="6" height="6" rx="1.4"/><rect x="13" y="49.5" width="6" height="6" rx="1.4"/><rect x="20" y="49.5" width="6" height="6" rx="1.4"/><rect x="27" y="49.5" width="6" height="6" rx="1.4"/><rect x="34" y="49.5" width="6" height="6" rx="1.4"/></g><rect x="50" y="49.5" width="6" height="6" rx="1.4" fill="#ffd400"/></svg>`;
 // ---------- Užraktas: visas puslapis tik prisijungus ----------
 const GATE = {
   open: /^(prisijungti|privatumas)$/,
@@ -25873,10 +25914,19 @@ const GATE = {
     main.querySelectorAll('[data-gm]').forEach(a => a.onclick = () => { loginPage.mode = a.dataset.gm; if (location.hash === '#prisijungti') route(); });
   },
   back() {
-    if (main.querySelector('.gback')) return;
-    const s = main.querySelector('.thead') || main.firstElementChild; if (!s) return;
-    s.insertAdjacentHTML('beforebegin', '<a class="gback" href="#sveiki">← Atgal į pradžią</a>');
+    const auth = location.hash === '#prisijungti';
+    main.classList.toggle('gauth', auth);
+    if (!main.querySelector('.gback')) { const s = main.querySelector('.thead') || main.firstElementChild; if (!s) return; s.insertAdjacentHTML('beforebegin', '<a class="gback" href="#sveiki">← Atgal į pradžią</a>'); }
     main.classList.add('gform');
+    if (!auth) return;
+    // Prisijungimo langas: šoninis prekės ženklo skydelis, rolės kortelės, slaptažodžio rodymas
+    if (!main.querySelector('.gbrand')) main.insertAdjacentHTML('afterbegin', `<aside class="gbrand" aria-hidden="true"><div class="gblogo">${typeof LOGO_SVG !== 'undefined' ? LOGO_SVG : ''}</div><h2>Bitų mokykla</h2><p>Informatika 5–12 klasėms ir pasiruošimas VBE</p>
+      <ul><li><span>📘</span>Teorija, klausimai ir užduotys</li><li><span>💻</span>C++ kompiliatorius naršyklėje</li><li><span>🎮</span>Viktorinos ir lenktynės klasėje</li><li><span>📈</span>Pažanga, kurią mato mokytojas</li></ul>
+      <div class="gbits">${Array.from({ length: 24 }, (_, i) => `<i style="--d:${(i * 0.37) % 4}s;--x:${(i * 37) % 100}%;--y:${(i * 53) % 100}%">${i % 3 ? '1' : '0'}</i>`).join('')}</div></aside>`);
+    const h1 = main.querySelector('.thead h1'); if (h1 && !main.querySelector('.thead .gsub')) { const m = loginPage.mode || 'in'; h1.textContent = m === 'up' ? 'Sukurk paskyrą' : m === 'fg' ? 'Pamiršai slaptažodį?' : h1.textContent === 'Naujas slaptažodis' ? h1.textContent : 'Sveiki sugrįžę!'; const l = main.querySelector('.thead .lede'); if (l) l.outerHTML = `<p class="gsub">${m === 'up' ? 'Užtruks mažiau nei minutę.' : m === 'fg' ? 'Padėsime atgauti prieigą.' : 'Prisijunk ir tęsk ten, kur baigei.'}</p>`; }
+    main.querySelectorAll('.rolepick label.ck').forEach(l => { if (l.querySelector('.ric')) return; const v = l.querySelector('input').value; l.insertAdjacentHTML('afterbegin', `<span class="ric">${v === 'teacher' ? '🧑‍🏫' : '🎒'}</span>`); });
+    main.querySelectorAll('#af input[type=password]').forEach(p => { if (p.parentElement.classList.contains('pww')) return; const w = document.createElement('span'); w.className = 'pww'; p.replaceWith(w); w.append(p); const b = document.createElement('button'); b.type = 'button'; b.className = 'pweye'; b.setAttribute('aria-label', 'Rodyti slaptažodį'); b.textContent = '👁'; b.onclick = () => { const sh = p.type === 'password'; p.type = sh ? 'text' : 'password'; b.setAttribute('aria-label', sh ? 'Slėpti slaptažodį' : 'Rodyti slaptažodį'); b.classList.toggle('on', sh); p.focus(); }; w.append(b); });
+    const ae = document.getElementById('ae'); if (ae && !ae.placeholder) ae.placeholder = 'vardas@pavyzdys.lt'; const ac = document.getElementById('ac'); if (ac && !ac.placeholder) ac.placeholder = '8 simboliai, pvz., AB12CD34';
   }
 };
 {
@@ -25899,6 +25949,7 @@ const GATE = {
     return _r.apply(this, arguments);
   };
 }
+{ const _l = loginPage; const w = function () { const r = _l.apply(this, arguments); if (GATE.on() && !ME) GATE.back(); return r; }; w.mode = _l.mode; w.role = _l.role; loginPage = w; }
 { const _t = tourMaybe; tourMaybe = function () { if (GATE.on() && !ME) return; return _t.apply(this, arguments); }; }
 { const _o = afterLogout; afterLogout = function () { const r = _o.apply(this, arguments); if (GATE.on()) { location.hash = 'sveiki'; route(); } return r; }; }
 
