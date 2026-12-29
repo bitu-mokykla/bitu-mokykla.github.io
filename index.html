@@ -2278,6 +2278,51 @@ main.gauth .ric{font-size:30px}
 @media (prefers-reduced-motion:reduce){.gbits i{animation:none}}
 #ac::placeholder{text-transform:none}
 @media (max-width:860px){body.gated main.gform.gauth{grid-template-columns:minmax(0,1fr);margin:16px auto 40px;width:calc(100vw - 24px);max-width:560px;box-sizing:border-box}main.gauth .tabs{min-width:0}main.gauth>*:not(.gbrand){grid-column:1;margin-left:20px;margin-right:20px}main.gauth #af{margin:14px 20px 26px}.gbrand{grid-row:auto;padding:22px 20px;flex-direction:row;align-items:center;gap:14px}.gbrand .gblogo{width:48px;height:48px;flex:0 0 48px}.gbrand h2{font-size:22px;margin:0}.gbrand>p,.gbrand ul{display:none}}
+
+/* Įvadinis ekranas – tamsus „hero“ su duomenų tinklo animacija */
+body.gated:has(.ghero){background:#070b1f}
+.gwrap.ghero{position:relative;overflow:hidden;min-height:calc(100vh - 64px);flex-direction:column;gap:18px;padding:48px 20px 36px;background:radial-gradient(900px 600px at 15% 10%,rgba(79,70,229,.45),transparent 60%),radial-gradient(800px 600px at 90% 90%,rgba(8,145,178,.40),transparent 60%),linear-gradient(160deg,#0a0f2c,#0b1338 55%,#06202e)}
+.ghero .gfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ghero .gcard{position:relative;z-index:1;max-width:1080px;width:100%;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;text-align:left;padding:44px 46px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#e8edff}
+.ghero .glogo2{margin:0 0 18px;width:64px;height:64px}
+.ghero .gkick{text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;font-weight:800;color:#7dd3fc;margin:0 0 8px}
+.ghero h1{color:#fff;font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+.ggrad{background:linear-gradient(90deg,#60a5fa,#22d3ee 50%,#facc15);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ghero .glede{color:rgba(232,237,255,.82);margin:0 0 26px;max-width:520px;font-size:17px}
+.ghero .gbtns{justify-content:flex-start;margin-bottom:28px}
+.ghero .gprim{background:linear-gradient(90deg,#3b82f6,#06b6d4);border:0;color:#fff;box-shadow:0 10px 30px rgba(59,130,246,.45)}
+.ghero .gprim:hover{filter:brightness(1.1)}
+.ghero .gsec{color:#fff;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.04)}
+.ghero .gsec:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.ghero .gfeat{border-top:1px solid rgba(255,255,255,.14);grid-template-columns:1fr;gap:12px;padding-top:20px;margin:0}
+.ghero .gfeat li>span{flex:0 0 38px;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center}
+.ghero .gfeat svg{width:20px;height:20px;fill:none;stroke:#7dd3fc;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ghero .gfeat b{color:#fff}.ghero .gfeat small{color:rgba(232,237,255,.65)}
+.ghero .gnote{position:relative;z-index:1;color:rgba(232,237,255,.65)}.ghero .gnote a{color:#7dd3fc}
+.gcode{background:#0b1020;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(96,165,250,.08);font:500 14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transform:perspective(1200px) rotateY(-6deg) rotateX(2deg);transition:transform .5s}
+.gcode:hover{transform:none}
+.gcbar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08)}
+.gcbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.gcbar i:nth-child(2){background:#febc2e}.gcbar i:nth-child(3){background:#28c840}
+.gcfile{margin-left:10px;color:rgba(232,237,255,.55);font-size:12.5px}
+.gcsrc{margin:0;padding:16px 18px;min-height:210px;color:#dbe4ff;white-space:pre;overflow:hidden;background:none;border:0}
+.gcsrc code{font:inherit;background:none;color:inherit;padding:0}
+.gcsrc .k{color:#c4b5fd;font-style:normal}.gcsrc .s{color:#86efac;font-style:normal}.gcsrc .n{color:#fbbf24;font-style:normal}
+.gcur{display:inline-block;width:8px;height:17px;background:#60a5fa;vertical-align:-3px;animation:gblink 1s steps(1) infinite}
+@keyframes gblink{50%{opacity:0}}
+.gcout{border-top:1px solid rgba(255,255,255,.08);padding:10px 18px 14px;min-height:88px;background:rgba(34,211,238,.04)}
+.gcprompt{font-size:12px;color:rgba(232,237,255,.45);letter-spacing:.06em}
+.gcout pre{margin:4px 0 0;color:#5eead4;background:none;border:0;padding:0;font:inherit;white-space:pre}
+.gcode.ran .gcout pre{animation:gout .4s ease both}
+@keyframes gout{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.ghero .gcard{grid-template-columns:1fr;padding:30px 22px;gap:26px}.gcode{transform:none}.gcsrc{min-height:170px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.gcur{animation:none}.gcode{transform:none}}
+/* Rolių ikonos registracijoje */
+main.gauth .ric{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--bg);background:color-mix(in srgb,var(--pri) 9%,var(--bg));border:1px solid var(--line);border:1px solid color-mix(in srgb,var(--pri) 18%,var(--line));transition:background .15s,transform .15s}
+main.gauth .ric svg{width:32px;height:32px;fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main.gauth .ric svg .f{fill:transparent;fill:color-mix(in srgb,var(--pri) 22%,transparent)}
+main.gauth .rolepick label.ck:has(input:checked) .ric{background:var(--pri);transform:scale(1.05)}
+main.gauth .rolepick label.ck:has(input:checked) .ric svg{stroke:#fff}
+main.gauth .rolepick label.ck:has(input:checked) .ric svg .f{fill:rgba(255,255,255,.25)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -22928,6 +22973,24 @@ const HLP = (() => {
           'Juose parodyta programa, kuri veikia neteisingai. Rask, kurioje eilutėje klaida, arba pasirink, kaip ją pataisyti.',
           '5–6 klasėse programos rodomos Scratch blokais – tų pačių spalvų kaip Scratch, todėl lengva rasti, kurioje kategorijoje blokas.'
         ]),
+        T('path', '🛤', 'Mano kelias ir savaitės santrauka', [
+          'Savo klasės puslapyje skiltis <b>Mano kelias</b> rodo, kurias temas jau įveikei, o kuri – kita. Tema įveikta, kai pažanga bent 70 %.',
+          'Pradžios puslapyje matysi <b>📅 savaitės santrauką</b>: kiek dienų mokeisi, kiek atsakei ir kiek teisingai.'
+        ]),
+        T('selfc', '🧪', 'Savitikra prieš kontrolinį', [
+          'Kai mokytojas suplanuoja kontrolinį, prieš jį atsiras kortelė <b>🧪 Pasitikrink prieš kontrolinį</b>.',
+          'Tai trumpas bandomasis variantas tomis pačiomis temomis. Teisingas atsakymas ir paaiškinimas rodomi iškart.',
+          'Savitikra į pažymį nesiskaičiuoja – ji tam, kad žinotum, ką pakartoti.'
+        ]),
+        T('folio', '📁', 'Darbų aplankas ir pasiruošimo egzaminui planas', [
+          '<b>📁 Mano darbų aplankas</b> (skiltyje <b>Darbai</b>) – pažymėk žvaigždute geriausius darbus, ir jie atsidurs viename puslapyje, kurį galima atsispausdinti.',
+          '11–12 klasėje: <b>📅 Mano pasiruošimo egzaminui planas</b> – įrašyk egzamino datą, ir svetainė pagal tavo silpniausias temas sudarys kasdienį planą.'
+        ], '', L('aplankas', 'Darbų aplankas')),
+        T('read', '🔊', 'Skaitymas balsu, išvaizda ir ekskursija', [
+          'Prie užduočių sąlygų yra mygtukas <b>🔊 Skaityti sąlygą</b> – sąlyga perskaitoma balsu.',
+          'Viršuje esančiame nustatymų mygtuke gali pasirinkti tamsią temą, didesnį šriftą ir ramesnes spalvas.',
+          'Įvadinę ekskursiją po svetainę gali paleisti iš naujo puslapyje <b>Pagalba</b> → <b>Pradėti ekskursiją iš naujo</b>.'
+        ]),
         T('net', '📶', 'Jei dingsta internetas', [
           'Atliekant užduotį ar kontrolinį, atsakymai saugomi ir pačiame kompiuteryje.',
           'Dingus ryšiui, pamatysi perspėjimą – atsakymai neprarasti. Neuždaryk puslapio.',
@@ -23004,6 +23067,21 @@ const HLP = (() => {
           '<b>🔊 Skaityti</b> – teorijos ir klausimų įgarsinimas lietuviškai. Galima rinktis moters arba vyro balsą.',
           '<b>▶ Paleisti įvadą</b> šiame puslapyje – trumpas apžvalginis turas.'
         ], '', L('nustatymai', 'Sąranka')),
+        T('attn', '🔔', 'Kam reikia dėmesio ir pažymių suvestinė', [
+          'Skydelio <b>Apžvalgoje</b> – sąrašas <b>Kam reikia dėmesio</b>: kas ilgai nesijungė ar daug klysta kurioje nors temoje, su mygtuku iškart skirti kartojimą.',
+          'Skiltyje <b>Pažymiai</b> – visos klasės pažymių suvestinė, kurią galima atsisiųsti Excel failu.'
+        ]),
+        T('kont2', '🔎', 'Kontrolinio peržiūra, savitikra ir klaidų analizė', [
+          'Kurdami kontrolinį, paspauskite <b>Peržiūrėti</b> – pamatysite, kaip jis atrodys mokiniui.',
+          'Mokiniai prieš kontrolinį automatiškai gauna <b>savitikrą</b> – bandomąjį variantą, kuris į pažymį nesiskaičiuoja. Kiek mokinių ją atliko, matysite kontrolinio rezultatuose.',
+          'Po kontrolinio – <b>Klaidų analizė</b>: kurie klausimai sunkiausi, kokius atsakymus mokiniai rinkosi ir kas suklydo. Mygtuku <b>Ką pakartoti</b> kartojimas skiriamas tik suklydusiems.'
+        ]),
+        T('tools', '⏱', 'Pamokos įrankiai, darbalapis ir mokymosi planas', [
+          '<b>⏱ Pamokos įrankiai</b> – laikmatis, atsitiktinis mokinio parinkimas, grupių sudarymas ir 13 paruoštų grupinių darbų.',
+          'Ten pat – <b>🌅 Pamokos pradžios klausimas</b>: trumpa viktorina apie praėjusią pamoką, be taškų lentelės.',
+          '<b>🖨 Darbalapis</b> – spausdinamas lapas iš pasirinktų temų su atsakymų lapu mokytojui.',
+          '<b>🎓 Mano mokymosi planas</b> – visas svetainės turinys rekomenduojama tvarka, jei norite patys jį peržiūrėti.'
+        ], '', L('irankiai', 'Pamokos įrankiai')),
         T('fol', '📣', '„Visi čia“ – atidaryti puslapį visai klasei', [
           'Atsidarykite bet kurį mokiniams skirtą puslapį (temą, užduotį, viktoriną, lenktynes).',
           'Apačioje dešinėje paspauskite <b>📣 Visi čia</b>, pasirinkite klasę ir visus mokinius arba vieną.',
@@ -23576,7 +23654,7 @@ const BOT_STOP = new Set('kaip kur ar yra man as aš kas ka ką galiu noriu reik
 const botFold = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const botToks = s => botFold(String(s).replace(/<[^>]+>/g, ' ')).split(/[^a-z0-9+]+/).filter(w => w.length > 1 && !BOT_STOP.has(w));
 const botStem = w => w.length >= 5 ? w.slice(0, 4) : w;
-const BOT_KEYS = { cls: 'sukurti nauja klase klasės kodas kodą prisijungimo mokinių sąrašas', les: 'pamoka pamokos vesti rodyti pristatymas ekranas', prep: 'planas planai metų pasiruošti pamokai teminis', tasg: 'skirti paskirti užduotį namų darbai kontrolinis terminas', twk: 'vertinti darbai įkelti mokinių darbus komentuoti', tprog: 'pažanga rezultatai silpnos vietos statistika mokinių', sen: 'specialieji poreikiai sutrikimas disleksija pritaikymas', tacc: 'sąranka nustatymai tema', learn: 'mokytis tema teorija klausimai', asg: 'užduotys mokytojo paskirtos pateikti', works: 'įkelti pateikti darbą mokytojui failas', prog: 'pažanga klaidos kartoti kartojimas', vbe: 'egzaminas vbe pasiruošti', acc: 'įgarsinimas skaityti balsas garsas patogumas', acct: 'paskyra slaptažodis privatumas duomenys' };
+const BOT_KEYS = { proj: 'projektas projektai etapas etapai terminas pateikti etapą', tproj: 'projektas projektai skirti projektą etapai terminai', kbd: 'klaviatūra rašymas greitis pirštai lenktynės treniruoklis', tkbd: 'klaviatūra lenktynės treniruoklis rašymo greitis', refl: 'refleksija pamokos pabaiga supratau neaišku', trefl: 'refleksija pamokos pabaiga paleisti supratimas', bug: 'rask klaidą klaida derinti scratch blokai spalvos', net: 'internetas ryšys dingo nutrūko išsaugoti', fol: 'visi čia nukreipti atidaryti puslapį visai klasei', tplan: 'planas atostogos kontroliniai pusmetis netelpa sutraukti', tdm: 'modulis 11 12 duomenų tyryba saugus elgesys', path: 'kelias temos įveikta savaitės santrauka', selfc: 'savitikra prieš kontrolinį bandomasis pasitikrinti', folio: 'aplankas portfelis geriausi darbai egzamino planas data', read: 'skaityti balsu sąlyga šriftas spalvos tamsi tema ekskursija', attn: 'dėmesio atsilieka nesijungė pažymiai suvestinė excel', kont2: 'kontrolinis peržiūrėti peržiūra savitikra klaidų analizė pakartoti', tools: 'įrankiai laikmatis grupės grupiniai darbai darbalapis pradžios klausimas mokymosi planas', cls: 'sukurti nauja klase klasės kodas kodą prisijungimo mokinių sąrašas', les: 'pamoka pamokos vesti rodyti pristatymas ekranas', prep: 'planas planai metų pasiruošti pamokai teminis', tasg: 'skirti paskirti užduotį namų darbai kontrolinis terminas', twk: 'vertinti darbai įkelti mokinių darbus komentuoti', tprog: 'pažanga rezultatai silpnos vietos statistika mokinių', sen: 'specialieji poreikiai sutrikimas disleksija pritaikymas', tacc: 'sąranka nustatymai tema', learn: 'mokytis tema teorija klausimai', asg: 'užduotys mokytojo paskirtos pateikti', works: 'įkelti pateikti darbą mokytojui failas', prog: 'pažanga klaidos kartoti kartojimas', vbe: 'egzaminas vbe pasiruošti', acc: 'įgarsinimas skaityti balsas garsas patogumas', acct: 'paskyra slaptažodis privatumas duomenys' };
 let BOT_KB = null;
 function botKB() {
   if (BOT_KB) return BOT_KB;
@@ -23599,7 +23677,8 @@ function botAnswer(text) {
   if (/^(kas tu|kas esi|tu kas)/.test(f)) return { small: 'Esu paprastas pagalbininkas: ieškau atsakymų šios svetainės instrukcijose. Jūsų klausimai niekur nesiunčiami.' };
   const q = [...new Set(botToks(text).map(botStem))]; if (!q.length) return { none: true };
   const role = botRole();
-  const sc = botKB().map(e => { let s = 0; q.forEach(w => { let best = e.idx[w] || 0; if (!best && w.length >= 4) for (const k in e.idx) if (k.length >= 4 && (k.startsWith(w.slice(0, 4)) || w.startsWith(k.slice(0, 4)))) best = Math.max(best, e.idx[k] * 0.5); s += best; }); if (s && (e.r === role || e.r === 'all')) s += 1.2; return { e, s }; }).filter(x => x.s >= 2.5).sort((a, b) => b.s - a.s);
+  const qt = botToks(text).map(botFold).filter(x => x.length >= 5);
+  const sc = botKB().filter(e => !(role === 'mok' && e.r === 'mkt')).map(e => { let s = 0; const ft = botFold(e.t); qt.forEach(w => { if (ft.includes(w.slice(0, -1))) s += 1.5; }); q.forEach(w => { let best = e.idx[w] || 0; if (!best && w.length >= 4) for (const k in e.idx) if (k.length >= 4 && (k.startsWith(w.slice(0, 4)) || w.startsWith(k.slice(0, 4)))) best = Math.max(best, e.idx[k] * 0.5); s += best; }); if (s > 1.5 && (e.r === role || e.r === 'all')) s += 1.2; return { e, s }; }).filter(x => x.s >= 2.5).sort((a, b) => b.s - a.s);
   const seen = new Set(), top = sc.filter(x => !seen.has(x.e.t) && seen.add(x.e.t));
   return top.length ? { hit: top[0].e, more: top.slice(1, 4).map(x => x.e) } : { none: true };
 }
@@ -23620,7 +23699,7 @@ function botInit() {
     log.innerHTML = '';
     const r = botRole();
     say(`<p>Labas! Padėsiu susigaudyti svetainėje. ${r === 'mkt' ? 'Klauskite apie klases, užduotis, kontrolinius ar mokinių pažangą.' : 'Klausk, kaip mokytis, spręsti užduotis ar pasiruošti egzaminui.'}</p>`);
-    chips(r === 'mkt' ? ['Kaip sukurti klasę?', 'Kaip skirti kontrolinį?', 'Pritaikyta programa', 'Olimpiadų uždaviniai', 'Mokinių pažanga'] : ['Kaip mokytis temos?', 'Kaip patikrinti programą?', 'Bandomieji egzaminai', 'Olimpiados', 'Klaidų kartojimas']);
+    chips(r === 'mkt' ? ['Kaip sukurti klasę?', 'Kaip skirti kontrolinį?', 'Pamokos refleksija', 'Projektai', 'Visi čia'] : ['Kaip mokytis temos?', 'Kaip pateikti darbą?', 'Mano projektai', 'Klaviatūros treniruoklis', 'Bandomieji egzaminai']);
   };
   const ask = text => {
     text = String(text).trim(); if (!text) return;
@@ -25892,26 +25971,82 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) FOL.
 const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset=".55" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg3)"/><g fill="#fff"><rect x="13" y="7.5" width="6" height="6" rx="1.4"/><rect x="20" y="7.5" width="6" height="6" rx="1.4"/><rect x="27" y="7.5" width="6" height="6" rx="1.4"/><rect x="34" y="7.5" width="6" height="6" rx="1.4"/><rect x="13" y="14.5" width="6" height="6" rx="1.4"/><rect x="41" y="14.5" width="6" height="6" rx="1.4"/><rect x="13" y="21.5" width="6" height="6" rx="1.4"/><rect x="41" y="21.5" width="6" height="6" rx="1.4"/><rect x="13" y="28.5" width="6" height="6" rx="1.4"/><rect x="20" y="28.5" width="6" height="6" rx="1.4"/><rect x="27" y="28.5" width="6" height="6" rx="1.4"/><rect x="34" y="28.5" width="6" height="6" rx="1.4"/><rect x="13" y="35.5" width="6" height="6" rx="1.4"/><rect x="41" y="35.5" width="6" height="6" rx="1.4"/><rect x="13" y="42.5" width="6" height="6" rx="1.4"/><rect x="41" y="42.5" width="6" height="6" rx="1.4"/><rect x="13" y="49.5" width="6" height="6" rx="1.4"/><rect x="20" y="49.5" width="6" height="6" rx="1.4"/><rect x="27" y="49.5" width="6" height="6" rx="1.4"/><rect x="34" y="49.5" width="6" height="6" rx="1.4"/></g><rect x="50" y="49.5" width="6" height="6" rx="1.4" fill="#ffd400"/></svg>`;
 // ---------- Užraktas: visas puslapis tik prisijungus ----------
 const GATE = {
+  // Rolių ikonos: mokinys – nešiojamasis kompiuteris su absolvento kepure, mokytojas – lenta su diagrama ir rodykle
+  ICS: '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M24 6 6 13l18 7 18-7z"/><path d="M13 16.5v5.5c0 2.2 5 4.5 11 4.5s11-2.3 11-4.5v-5.5"/><path d="M42 13v8"/><rect x="11" y="30" width="26" height="12" rx="2"/><path d="M6 45h36"/><path d="M20 36l-3 2 3 2M28 36l3 2-3 2"/></svg>',
+  ICT: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="6" width="31" height="22" rx="2"/><path d="M17 23l6-6 5 4 9-9"/><path class="dot" d="M37 12h0"/><path d="M27.5 28v5M22 39l5.5-6 5.5 6"/><circle cx="8" cy="22" r="3.5"/><path d="M3 40v-7a5 5 0 0 1 10 0v7"/><path d="M11 29l7-4"/></svg>',
   open: /^(prisijungti|privatumas)$/,
   on() { return typeof CLOUD_ON !== 'undefined' && CLOUD_ON && !(typeof SECRET_KEY !== 'undefined' && SECRET_KEY); },
   lock(v) { document.body.classList.toggle('gated', v); },
   wait() { main.innerHTML = '<div class="gwrap"><div class="gcard gload"><div class="gspin" aria-hidden="true"></div><p>Tikrinamas prisijungimas…</p></div></div>'; clearTimeout(GATE.t); GATE.t = setTimeout(() => route(), 200); },
   welcome() {
     const down = !SB;
-    main.innerHTML = `<div class="gwrap"><section class="gcard" aria-labelledby="gh">
-      <div class="glogo2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset=".55" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg2)"/><g fill="#fff"><rect x="13" y="7.5" width="6" height="6" rx="1.4"/><rect x="20" y="7.5" width="6" height="6" rx="1.4"/><rect x="27" y="7.5" width="6" height="6" rx="1.4"/><rect x="34" y="7.5" width="6" height="6" rx="1.4"/><rect x="13" y="14.5" width="6" height="6" rx="1.4"/><rect x="41" y="14.5" width="6" height="6" rx="1.4"/><rect x="13" y="21.5" width="6" height="6" rx="1.4"/><rect x="41" y="21.5" width="6" height="6" rx="1.4"/><rect x="13" y="28.5" width="6" height="6" rx="1.4"/><rect x="20" y="28.5" width="6" height="6" rx="1.4"/><rect x="27" y="28.5" width="6" height="6" rx="1.4"/><rect x="34" y="28.5" width="6" height="6" rx="1.4"/><rect x="13" y="35.5" width="6" height="6" rx="1.4"/><rect x="41" y="35.5" width="6" height="6" rx="1.4"/><rect x="13" y="42.5" width="6" height="6" rx="1.4"/><rect x="41" y="42.5" width="6" height="6" rx="1.4"/><rect x="13" y="49.5" width="6" height="6" rx="1.4"/><rect x="20" y="49.5" width="6" height="6" rx="1.4"/><rect x="27" y="49.5" width="6" height="6" rx="1.4"/><rect x="34" y="49.5" width="6" height="6" rx="1.4"/></g><rect x="50" y="49.5" width="6" height="6" rx="1.4" fill="#ffd400"/></svg></div>
-      <h1 id="gh">Sveiki atvykę į Bitų mokyklą</h1>
-      <p class="glede">Informatikos mokymosi aplinka 5–12 klasėms: pamokos, užduotys, olimpiados ir pasiruošimas valstybiniam brandos egzaminui. Norėdami naudotis puslapiu, prisijunkite prie savo paskyros arba užsiregistruokite.</p>
+    const ic = { th: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"/><path d="M8 20l4-4 4 4"/><path d="M8 9h5M8 12h8"/></svg>', cpp: '<svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>', pr: '<svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg>' };
+    main.innerHTML = `<div class="gwrap ghero"><canvas class="gfx" aria-hidden="true"></canvas><section class="gcard" aria-labelledby="gh">
+      <div class="gleft">
+      <div class="glogo2">${LOGO_SVG}</div>
+      <p class="gkick">Informatika · 5–12 klasės · VBE</p>
+      <h1 id="gh">Sveiki atvykę į <span class="ggrad">Bitų mokyklą</span></h1>
+      <p class="glede">Mokykis programuoti, tirti duomenis ir saugiai elgtis skaitmeniniame pasaulyje. Norėdami naudotis svetaine, prisijunkite arba užsiregistruokite.</p>
       ${down ? '<p class="gwarn" role="alert">Prisijungimo paslauga šiuo metu nepasiekiama. Pabandykite po kelių minučių atnaujinti puslapį.</p>' : ''}
       <div class="gbtns"><a class="btn gprim" href="#prisijungti" data-gm="in">Prisijungti</a><a class="btn gsec" href="#prisijungti" data-gm="up">Registruotis</a></div>
       <ul class="gfeat">
-        <li><span aria-hidden="true">📘</span><div><b>Teorija ir užduotys</b><small>Visos temos nuo 5 iki 12 klasės ir VBE užduotys</small></div></li>
-        <li><span aria-hidden="true">💻</span><div><b>C++ kompiliatorius</b><small>Rašykite ir paleiskite programas naršyklėje</small></div></li>
-        <li><span aria-hidden="true">📈</span><div><b>Pažanga ir darbai</b><small>Rezultatai išsaugomi, mokytojas mato klasės pažangą</small></div></li>
-      </ul>
-      <p class="gnote">Registruojantis mokiniui reikės klasės kodo – jį duoda mokytojas. <a href="#privatumas">Privatumo pranešimas</a></p>
-    </section></div>`;
+        <li><span>${ic.th}</span><div><b>Teorija ir užduotys</b><small>Visos temos nuo 5 iki 12 klasės</small></div></li>
+        <li><span>${ic.cpp}</span><div><b>C++ kompiliatorius</b><small>Programos paleidžiamos naršyklėje</small></div></li>
+        <li><span>${ic.pr}</span><div><b>Pažanga ir darbai</b><small>Mokytojas mato klasės pažangą</small></div></li>
+      </ul></div>
+      <div class="gcode" aria-hidden="true"><div class="gcbar"><i></i><i></i><i></i><span class="gcfile">main.cpp</span></div><pre class="gcsrc"><code></code><b class="gcur"></b></pre><div class="gcout"><span class="gcprompt">▶ Rezultatas</span><pre></pre></div></div>
+      </section>
+      <p class="gnote">Registruojantis mokiniui reikės klasės kodo – jį duoda mokytojas. <a href="#privatumas">Privatumo pranešimas</a></p></div>`;
     main.querySelectorAll('[data-gm]').forEach(a => a.onclick = () => { loginPage.mode = a.dataset.gm; if (location.hash === '#prisijungti') route(); });
+    GATE.net(main.querySelector('.gfx')); GATE.type(main.querySelector('.gcode'));
+  },
+  // Fono animacija: duomenų tinklas – mazgai, jungtys ir jomis keliaujantys duomenų paketai (bitai)
+  net(cv) {
+    if (!cv) return; const cx = cv.getContext('2d'), red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, N = [], P = [], last = 0, run = true;
+    const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); const n = Math.round(Math.min(90, Math.max(28, W * H / 16000))); while (N.length < n) N.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: 1.2 + Math.random() * 1.8 }); N.length = n; };
+    size(); addEventListener('resize', size);
+    const D = 150;
+    const frame = t => {
+      if (!cv.isConnected) { removeEventListener('resize', size); return; }
+      if (document.hidden) { requestAnimationFrame(frame); return; }
+      const dt = Math.min(50, t - (last || t)); last = t;
+      cx.clearRect(0, 0, W, H);
+      N.forEach(n => { if (!red) { n.x += n.vx * dt / 16; n.y += n.vy * dt / 16; } if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20; });
+      const E = [];
+      for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) { const a = N[i], b = N[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < D) { E.push([i, j]); cx.strokeStyle = `rgba(125,170,255,${(1 - d / D) * .32})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); } }
+      N.forEach(n => { cx.fillStyle = 'rgba(170,200,255,.75)'; cx.beginPath(); cx.arc(n.x, n.y, n.r, 0, 7); cx.fill(); });
+      if (!red && E.length && P.length < 14 && Math.random() < .08) { const e = E[Math.floor(Math.random() * E.length)]; P.push({ a: e[0], b: e[1], p: 0, s: .006 + Math.random() * .01, c: Math.random() < .3 ? '250,204,21' : '56,226,255', bit: Math.random() < .5 ? '0' : '1' }); }
+      P = P.filter(k => { k.p += k.s * dt / 16; const a = N[k.a], b = N[k.b]; if (!a || !b || k.p >= 1 || Math.hypot(a.x - b.x, a.y - b.y) > D) return false;
+        const x = a.x + (b.x - a.x) * k.p, y = a.y + (b.y - a.y) * k.p, g = cx.createRadialGradient(x, y, 0, x, y, 10);
+        g.addColorStop(0, `rgba(${k.c},.95)`); g.addColorStop(1, `rgba(${k.c},0)`); cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, 10, 0, 7); cx.fill();
+        cx.fillStyle = `rgba(${k.c},.9)`; cx.font = '600 10px ui-monospace,monospace'; cx.fillText(k.bit, x + 7, y - 7); return true; });
+      if (run && !red) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  },
+  // Kodo langas: programa „rašoma“ simbolis po simbolio, tada parodomas rezultatas
+  type(box) {
+    if (!box) return; const src = box.querySelector('.gcsrc code'), out = box.querySelector('.gcout pre'), file = box.querySelector('.gcfile');
+    const S = [
+      { f: 'main.cpp', c: '#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 3; i++)\n        cout << "Bitas " << i << endl;\n}', o: 'Bitas 1\nBitas 2\nBitas 3' },
+      { f: 'dvejetaine.cpp', c: 'int n = 45;\nstring b = "";\nwhile (n > 0) {\n    b = char(\'0\' + n % 2) + b;\n    n /= 2;\n}\ncout << b;', o: '101101' },
+      { f: 'vidurkis.cpp', c: 'int pazymiai[] = {9, 10, 8, 7, 10};\nint s = 0;\nfor (int p : pazymiai) s += p;\ncout << fixed << setprecision(1)\n     << (double)s / 5;', o: '8.8' }
+    ];
+    const KW = /\b(int|double|string|char|for|while|if|return|using|namespace|include|fixed|setprecision|cout|endl)\b/g;
+    const hl = t => esc(t).replace(/(&quot;[^&]*&quot;|&#39;.&#39;)/g, '<i class="s">$1</i>').replace(KW, '<i class="k">$1</i>').replace(/\b(\d+)\b/g, '<i class="n">$1</i>');
+    let k = 0, i = 0, wait = 0;
+    const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick = () => {
+      if (!box.isConnected) return;
+      const s = S[k % S.length];
+      if (red) { file.textContent = s.f; src.innerHTML = hl(s.c); out.textContent = s.o; return; }
+      if (i === 0) { file.textContent = s.f; out.textContent = ''; box.classList.remove('ran'); }
+      if (i <= s.c.length) { src.innerHTML = hl(s.c.slice(0, i)); i += s.c[i] === ' ' ? 2 : 1; setTimeout(tick, 28 + Math.random() * 40); return; }
+      if (!wait) { box.classList.add('ran'); out.textContent = s.o; wait = 1; setTimeout(tick, 3200); return; }
+      wait = 0; i = 0; k++; setTimeout(tick, 300);
+    };
+    tick();
   },
   back() {
     const auth = location.hash === '#prisijungti';
@@ -25924,7 +26059,7 @@ const GATE = {
       <ul><li><span>📘</span>Teorija, klausimai ir užduotys</li><li><span>💻</span>C++ kompiliatorius naršyklėje</li><li><span>🎮</span>Viktorinos ir lenktynės klasėje</li><li><span>📈</span>Pažanga, kurią mato mokytojas</li></ul>
       <div class="gbits">${Array.from({ length: 24 }, (_, i) => `<i style="--d:${(i * 0.37) % 4}s;--x:${(i * 37) % 100}%;--y:${(i * 53) % 100}%">${i % 3 ? '1' : '0'}</i>`).join('')}</div></aside>`);
     const h1 = main.querySelector('.thead h1'); if (h1 && !main.querySelector('.thead .gsub')) { const m = loginPage.mode || 'in'; h1.textContent = m === 'up' ? 'Sukurk paskyrą' : m === 'fg' ? 'Pamiršai slaptažodį?' : h1.textContent === 'Naujas slaptažodis' ? h1.textContent : 'Sveiki sugrįžę!'; const l = main.querySelector('.thead .lede'); if (l) l.outerHTML = `<p class="gsub">${m === 'up' ? 'Užtruks mažiau nei minutę.' : m === 'fg' ? 'Padėsime atgauti prieigą.' : 'Prisijunk ir tęsk ten, kur baigei.'}</p>`; }
-    main.querySelectorAll('.rolepick label.ck').forEach(l => { if (l.querySelector('.ric')) return; const v = l.querySelector('input').value; l.insertAdjacentHTML('afterbegin', `<span class="ric">${v === 'teacher' ? '🧑‍🏫' : '🎒'}</span>`); });
+    main.querySelectorAll('.rolepick label.ck').forEach(l => { if (l.querySelector('.ric')) return; const v = l.querySelector('input').value; l.insertAdjacentHTML('afterbegin', `<span class="ric">${v === 'teacher' ? GATE.ICT : GATE.ICS}</span>`); });
     main.querySelectorAll('#af input[type=password]').forEach(p => { if (p.parentElement.classList.contains('pww')) return; const w = document.createElement('span'); w.className = 'pww'; p.replaceWith(w); w.append(p); const b = document.createElement('button'); b.type = 'button'; b.className = 'pweye'; b.setAttribute('aria-label', 'Rodyti slaptažodį'); b.textContent = '👁'; b.onclick = () => { const sh = p.type === 'password'; p.type = sh ? 'text' : 'password'; b.setAttribute('aria-label', sh ? 'Slėpti slaptažodį' : 'Rodyti slaptažodį'); b.classList.toggle('on', sh); p.focus(); }; w.append(b); });
     const ae = document.getElementById('ae'); if (ae && !ae.placeholder) ae.placeholder = 'vardas@pavyzdys.lt'; const ac = document.getElementById('ac'); if (ac && !ac.placeholder) ac.placeholder = '8 simboliai, pvz., AB12CD34';
   }
