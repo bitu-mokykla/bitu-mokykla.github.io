@@ -26141,14 +26141,14 @@ const GATE = {
     if (!GATE.on()) { GATE.lock(false); return _r.apply(this, arguments); }
     if (!CLOUD_READY && !ME) { GATE.lock(true); return GATE.wait(); }
     if (!ME) {
-      GATE.lock(true); main.classList.remove('gform');
+      GATE.lock(true); main.classList.remove('gform', 'gauth');
       if (GATE.open.test(h)) { const r = _r.apply(this, arguments); GATE.back(); return r; }
       if (h && h !== 'sveiki' && !/[=&]/.test(h)) try { sessionStorage.setItem('vbe-want', h); } catch (e) {}
       if (h !== 'sveiki') history.replaceState(null, '', '#sveiki');
       document.title = 'Bitų mokykla – prisijungimas';
       return GATE.welcome();
     }
-    GATE.lock(false); main.classList.remove('gform');
+    GATE.lock(false); main.classList.remove('gform', 'gauth');
     if (h === 'sveiki' || h === '') { location.hash = 'pradzia'; return; }
     if (h === 'pradzia') { let w = null; try { w = sessionStorage.getItem('vbe-want'); sessionStorage.removeItem('vbe-want'); } catch (e) {} if (w && w !== 'pradzia' && !GATE.open.test(w)) { location.hash = w; return; } }
     return _r.apply(this, arguments);
