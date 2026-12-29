@@ -479,21 +479,28 @@ details.howto summary{font-size:17px}
 .gcard{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;background:var(--bg);box-shadow:var(--sh);text-decoration:none}
 .gcard:hover{border-color:var(--pri)}.gcard>b{font-size:28px;line-height:1}.gcard>span{font-size:13px;color:var(--mut)}
 .gcard .hb{width:80%;background:var(--plane)}.gcard .hb b{background:var(--pri)}.gcard small{font-size:12.5px;color:var(--mut)}
-/* blokai */
-.blocks{margin:10px 0;padding:12px 14px;background:var(--plane);border-radius:10px;font:600 14.5px/1.3 "Hanken Grotesk",system-ui,sans-serif;overflow-x:auto}
-.blk{display:block;width:max-content;max-width:100%}
-.blk>span{display:inline-block;padding:6px 12px;border-radius:7px;color:#fff;margin:2px 0;white-space:pre-wrap}
-.blk.wrap{border-left:12px solid;border-radius:7px;padding:0 0 10px 0;margin:2px 0}
-.blk.wrap>span{border-radius:0 7px 7px 0;margin:0}
-.blk .kids{padding:4px 0 0 10px}
-.b-ev>span{background:#c88330}.b-ev.wrap{border-color:#c88330}
-.b-ctl>span{background:#cf8b17}.b-ctl.wrap{border-color:#cf8b17}
-.b-mot>span{background:#4c78d6}.b-mot.wrap{border-color:#4c78d6}
-.b-look>span{background:#8158d6}.b-look.wrap{border-color:#8158d6}
-.b-snd>span{background:#b44fc2}.b-pen>span{background:#0f9c7a}
-.b-var>span{background:#e06a1b}.b-var.wrap{border-color:#e06a1b}
-.b-my>span{background:#d6466e}.b-my.wrap{border-color:#d6466e}
-.b-sens>span{background:#2994c9}
+/* blokai – Scratch 3 spalvos ir formos */
+.blocks{margin:10px 0;padding:14px 16px;background:#f9f9f9;border:1px solid #e3e6ea;border-radius:10px;font:700 13.5px/1.25 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;overflow-x:auto;color:#fff}
+[data-theme=dark] .blocks,.dark .blocks{background:#1f2430;border-color:#323a4a}
+.blk{--c:#FFAB19;--d:#CF8B17;display:block;width:max-content;max-width:100%;position:relative}
+.blk>span,.blk .bmid{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:40px;padding:6px 12px;background:var(--c);border:1px solid var(--d);border-radius:4px;color:#fff;white-space:pre-wrap;box-sizing:border-box;min-width:64px;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.blk>span::after{content:'';position:absolute;left:14px;bottom:-6px;width:16px;height:6px;background:var(--c);border:1px solid var(--d);border-top:0;border-radius:0 0 4px 4px;z-index:1}
+.blk.hat>span{border-radius:22px 22px 4px 4px/16px 16px 4px 4px;padding-top:14px;min-width:170px}
+.blk.wrap{border-left:16px solid var(--c);border-bottom:22px solid var(--c);border-radius:4px 4px 4px 6px;box-shadow:-1px 1px 0 var(--d) inset,0 1px 0 var(--d);margin:0 0 4px}
+.blk.wrap>span{margin-left:-16px;border-radius:4px 4px 4px 0;min-width:180px}
+.blk.wrap>span::after{left:30px}
+.blk .bmid{margin-left:-16px;min-height:28px;border-radius:0 4px 4px 0;border-left:0}
+.blk .kids{padding:6px 0 6px 2px;min-height:18px}
+.blk+.blk{margin-top:2px}
+.bin{display:inline-block;font-style:normal;background:#fff;color:#575e75;border-radius:999px;padding:2px 10px;min-width:12px;text-align:center;font-weight:600;text-shadow:none;border:1px solid rgba(0,0,0,.15)}
+.brp{display:inline-flex;align-items:center;gap:4px;font-style:normal;border-radius:999px;padding:3px 10px;border:1px solid rgba(0,0,0,.18)}
+.brp.r-var{background:#FF8C1A}.brp.r-op{background:#59C059}.brp.r-sens{background:#5CB1D6}
+.bbool{display:inline-flex;align-items:center;gap:4px;font-style:normal;background:#59C059;padding:4px 16px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.bbool.sens{background:#5CB1D6}
+.blki{--c:#FFAB19;--d:#CF8B17;display:inline-block;padding:1px 9px;margin:1px 0;border-radius:4px;background:var(--c);border:1px solid var(--d);color:#fff;font-weight:700;font-size:.92em;line-height:1.5;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.b-ev{--c:#FFBF00;--d:#CC9900}.b-ctl{--c:#FFAB19;--d:#CF8B17}.b-mot{--c:#4C97FF;--d:#3373CC}.b-look{--c:#9966FF;--d:#774DCB}
+.b-snd{--c:#CF63CF;--d:#BD42BD}.b-pen{--c:#0FBD8C;--d:#0B8E69}.b-var{--c:#FF8C1A;--d:#DB6E00}.b-my{--c:#FF6680;--d:#FF3355}.b-sens{--c:#5CB1D6;--d:#2E8EB8}
+.blocks .blk>span{font-size:13.5px}
 @media(max-width:900px){.thwrap{grid-template-columns:minmax(0,1fr)}.subnav{position:static}.subnav ol{grid-auto-flow:row}.gradegrid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}}
 .psheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:24px 28px;margin:18px 0;font-size:15px}
 .phead{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:14px}.phead span{font-size:13.5px;color:#444}.pname{text-align:right;font-size:14px;line-height:2}
@@ -2253,17 +2260,43 @@ const nums = s => s.trim().split(/\s+/).filter(Boolean).map(Number);
 
 // ---------- Scratch tipo blokai (5–6 klasės) ----------
 // Tekstas: viena eilutė – vienas blokas, vidiniai blokai atitraukiami 2 tarpais.
-const BLKCAT = [[/^(kai |pradžioje)/, 'ev'], [/^(kartoti|visada|jei |kitu atveju|laukti|sustabdyti)/, 'ctl'], [/^(eiti|pasukti|nustatyti (x|y|kryptį)|pakeisti (x|y)|nueiti)/, 'mot'], [/^(sakyti|galvoti|rodyti|slėpti|kitas kostiumas|keisti kostiumą)/, 'look'], [/^(groti)/, 'snd'], [/^(pieštuk|nuleisti|pakelti|išvalyti)/, 'pen'], [/^(apibrėžti|bloką)/, 'my'], [/^(nustatyti|pakeisti|pridėti|ištrinti)/, 'var'], [/^(paklausti)/, 'sens']];
+const BLKCAT = [[/^(kai |pradžioje)/, 'ev'], [/^(kartoti|visada|jei |kitu atveju|laukti|sustabdyti|sukurti klon|ištrinti šį klon)/, 'ctl'], [/^(eiti|pasukti|nustatyti (x|y|kryptį)|pakeisti (x|y)|nueiti|sklęsti|atsimušti|pasisukti|nukreipti)/, 'mot'], [/^(sakyti|galvoti|rodyti|slėpti|kitas kostiumas|keisti kostiumą|kita scena|keisti sceną|pakeisti dydį|nustatyti dydį|pakeisti spalvos|nustatyti spalvos)/, 'look'], [/^(groti|sustabdyti visus garsus|pakeisti garsumą|nustatyti garsumą)/, 'snd'], [/^(pieštuk|nuleisti|pakelti|išvalyti|antspaud|nustatyti pieštuko|pakeisti pieštuko)/, 'pen'], [/^(apibrėžti|bloką)/, 'my'], [/^(nustatyti|pakeisti|pridėti|ištrinti|įterpti|pakeisti elementą)/, 'var'], [/^(paklausti|nustatyti tempimo|iš naujo nustatyti laikmatį)/, 'sens']];
+// Įvesties laukai kaip Scratch: skaičiai baltuose ovaluose, (reiškiniai) – apvalūs reporteriai, sąlygos – šešiakampiai
+const BLKREP = t => /^(atsakymas|laikmatis|x pozicija|y pozicija|kryptis|garsumas|pelės [xy]|atstumas)/.test(t) ? 'sens' : /[+\-*/<>=]|atsitiktinis|sujungti|ilgis|raidė|apvalinti|mod\b|ir\b|arba\b|ne\b/.test(t) ? 'op' : 'var';
+function blkArgs(t) {
+  let h = '', last = 0; const re = /\(([^()]*(?:\([^()]*\)[^()]*)*)\)|(^|\s)(-?\d+(?:[.,]\d+)?)(?=\s|$|[.,!?])/g; let m;
+  while ((m = re.exec(t))) {
+    h += esc(t.slice(last, m.index));
+    if (m[1] != null) h += `<i class="brp r-${BLKREP(m[1])}">${blkArgs(m[1])}</i>`;
+    else h += `${m[2]}<i class="bin">${esc(m[3])}</i>`;
+    last = re.lastIndex;
+  }
+  return h + esc(t.slice(last));
+}
+function blkLabel(t) {
+  const c = /^(jei|kartoti kol|laukti kol|kartoti iki|laukti iki)\s+(.+)$/.exec(t);
+  if (c) return `${esc(c[1])} <i class="bbool${/^(liečia|paspaustas|klavišas|pelė)/.test(c[2]) ? ' sens' : ''}">${blkArgs(c[2])}</i>${c[1] === 'jei' ? ' tada' : ''}`;
+  return blkArgs(t);
+}
 function blocksHTML(src) {
   const lines = src.replace(/^\n/, '').split('\n').filter(l => l.trim()).map(l => ({ d: (l.match(/^ */)[0].length) >> 1, t: l.trim() }));
   const mine = lines.map(l => /^apibrėžti (.+)$/.exec(l.t)).filter(Boolean).map(x => x[1]);
   let i = 0;
-  const walk = d => { let h = ''; while (i < lines.length && lines[i].d >= d) { const l = lines[i++]; const cat = mine.includes(l.t) ? 'my' : (BLKCAT.find(([r]) => r.test(l.t)) || [0, 'ctl'])[1];
+  const vars = new Set([...src.matchAll(/\(([^()\s*+\-/<>=]+)\)/g)].map(x => x[1]));
+  const cat = t => { if (mine.includes(t)) return 'my'; const v = /^(nustatyti|pakeisti) (\S+) (į|per) /.exec(t); if (v && vars.has(v[2])) return 'var'; return (BLKCAT.find(([r]) => r.test(t)) || [0, 'ctl'])[1]; };
+  const walk = d => { let h = ''; while (i < lines.length && lines[i].d >= d) { const l = lines[i++], c = cat(l.t), hat = c === 'ev' || /^apibrėžti /.test(l.t);
     const kids = i < lines.length && lines[i].d > l.d ? walk(l.d + 1) : '';
-    h += `<div class="blk b-${cat}${kids ? ' wrap' : ''}"><span>${esc(l.t)}</span>${kids ? `<div class="kids">${kids}</div>` : ''}</div>`; } return h; };
+    // „jei … kitu atveju“ – vienas blokas su dviem angomis, kaip Scratch
+    let els = '';
+    if (/^jei /.test(l.t) && i < lines.length && lines[i].d === l.d && lines[i].t === 'kitu atveju') { i++; els = `<span class="bmid">kitu atveju</span><div class="kids">${i < lines.length && lines[i].d > l.d ? walk(l.d + 1) : ''}</div>`; }
+    const cblk = kids || els || /^(kartoti|visada|jei )/.test(l.t) && c === 'ctl';
+    h += `<div class="blk b-${c}${cblk ? ' wrap' : ''}${hat ? ' hat' : ''}"><span>${blkLabel(l.t)}</span>${cblk ? `<div class="kids">${kids}</div>${els}` : ''}</div>`; } return h; };
   return `<div class="blocks" role="img" aria-label="Blokinė programa: ${esc(lines.map(l => l.t).join('; '))}">${walk(0)}</div>`;
 }
 const BLK = s => blocksHTML(s);
+// Užduočių tekste blokų pavadinimai kabutėse („sakyk Labas!“) rodomi kaip spalvoti Scratch blokeliai
+const BLKIMP = [[/^(kai |paspaudus žal)/, 'ev'], [/^(kartok|kartoti|visada|jei |lauk|sustabdyk|sustabdyti|kitu atveju)/, 'ctl'], [/^(eik|eiti|pasisuk|pasukti|sklęsk|nueik|atšok|nustatyk (x|y|kryptį)|keisk (x|y)|pakeisk (x|y))/, 'mot'], [/^(sakyk|sakyti|galvok|rodyk|slėpk|kitas kostiumas|keisk kostiumą|kita scena|kitą sceną|keisk sceną)/, 'look'], [/^(grok|groti)/, 'snd'], [/^(pieštuk|nuleisk|pakelk|išvalyk|antspaud|nuleisti|pakelti|išvalyti)/, 'pen'], [/^(nustatyk|keisk|pakeisk|pridėk|nustatyti|pakeisti|pridėti)/, 'var'], [/^(paklausk|paklausti|liečia|atsakymas)/, 'sens']];
+const blkInline = s => esc(s).replace(/„([^“]{2,70})“/g, (m, x) => { const c = (BLKIMP.find(([r]) => r.test(x)) || [])[1]; return c ? `<span class="blki b-${c}">${x}</span>` : m; });
 
 // ===== 11 klasė: VBE I dalis =====
 const MODS = [];
@@ -18423,14 +18456,16 @@ const BUG = (mid, arr) => { const m = MODS.find(x => x.id === mid); if (m) arr.f
 
 // ---------- 5–6 kl. Scratch (blokai aprašyti žodžiais) ----------
 BUG('g5b', [
-  { t: 'mc', q: 'Veikėjas turi nupiešti kvadratą, bet nupiešia tik vieną liniją. Programa: „kartok 4 kartus: eik 100 žingsnių“. Ko trūksta?', a: ['Bloko „pasisuk 90 laipsnių“ kartojimo viduje', 'Dar vieno „eik 100 žingsnių“', 'Bloko „sakyk Labas“', 'Kartojimų turi būti 100'], c: 0, e: 'Be posūkio veikėjas visus 4 kartus eina ta pačia kryptimi – gaunasi viena ilga linija.' },
-  { t: 'mc', q: 'Paspaudus žalią vėliavėlę, nieko nevyksta. Blokai: „kai paspaustas tarpo klavišas → eik 10 žingsnių“. Kodėl?', a: ['Programa prasideda tik paspaudus tarpo klavišą, o ne vėliavėlę', 'Per mažai žingsnių', 'Trūksta kostiumo', 'Scratch sugedo'], c: 0, e: 'Įvykio blokas nurodo, kada programa pradeda veikti. Reikia „kai paspausta žalia vėliavėlė“ arba spausti tarpą.' },
-  { t: 'mc', q: 'Katinas turi sakyti „Labas“, o po to „Iki“, bet matome tik „Iki“. Blokai: „sakyk Labas“, „sakyk Iki 2 sekundes“. Kaip pataisyti?', a: ['Pirmą bloką pakeisti į „sakyk Labas 2 sekundes“', 'Sukeisti blokus vietomis', 'Pridėti „kartok“', 'Ištrinti antrą bloką'], c: 0, e: '„Sakyk Labas“ be laiko iškart užleidžia vietą kitam blokui, todėl „Labas“ dingsta akimirksniu.' }
+  { t: 'mc', q: 'Veikėjas turi nupiešti kvadratą, bet nupiešia tik vieną ilgą liniją. Ko trūksta?', blocks: `kai paspaudžiama žalia vėliavėlė\nnuleisti pieštuką\nkartoti 4\n  eiti 100 žingsnių`, a: ['Bloko „pasukti ↻ 90 laipsnių“ kartojimo viduje', 'Dar vieno „eiti 100 žingsnių“', 'Bloko „sakyti Labas!“', 'Kartojimų turi būti 100'], c: 0, e: 'Be posūkio veikėjas visus 4 kartus eina ta pačia kryptimi – gaunasi viena ilga linija.' },
+  { t: 'mc', q: 'Paspaudus žalią vėliavėlę, nieko nevyksta. Kodėl?', blocks: `kai paspaudžiamas tarpo klavišas\nkartoti 10\n  eiti 10 žingsnių`, a: ['Programa prasideda tik paspaudus tarpo klavišą, o ne vėliavėlę', 'Per mažai žingsnių', 'Trūksta kostiumo', 'Reikia daugiau kartojimų'], c: 0, e: 'Įvykio blokas nurodo, kada programa pradeda veikti. Reikia „kai paspaudžiama žalia vėliavėlė“ arba spausti tarpą.' },
+  { t: 'mc', q: 'Katinas turi pasakyti „Labas!“, o tada „Iki!“, bet matome tik „Iki!“. Kaip pataisyti?', blocks: `kai paspaudžiama žalia vėliavėlė\nsakyti Labas!\nsakyti Iki! 2 sek.`, a: ['Pirmą bloką pakeisti į „sakyti Labas! 2 sek.“', 'Sukeisti blokus vietomis', 'Pridėti „kartoti“', 'Ištrinti antrą bloką'], c: 0, e: '„Sakyti“ be laiko iškart užleidžia vietą kitam blokui, todėl „Labas!“ dingsta akimirksniu.' },
+  { t: 'mc', q: 'Veikėjas turi mirksėti – keisti kostiumą kas pusę sekundės, bet atrodo, kad niekas nesikeičia. Ko trūksta?', blocks: `kai paspaudžiama žalia vėliavėlė\nvisada\n  kitas kostiumas`, a: ['Bloko „laukti 0.5 sek.“ ciklo viduje', 'Bloko „slėpti“', 'Reikia „kartoti 2“', 'Daugiau kostiumų'], c: 0, e: 'Be laukimo kostiumai keičiami taip greitai, kad akis nespėja pastebėti.' }
 ]);
 BUG('g6b', [
-  { t: 'mc', q: 'Žaidime taškai turi didėti po 1, kai veikėjas paliečia obuolį, bet taškai visada lieka 1. Blokai: „jei liečia obuolį → nustatyk taškai į 1“. Kur klaida?', a: ['Reikia „pakeisk taškai per 1“, o ne „nustatyk į 1“', 'Reikia „jei neliečia“', 'Obuolys per mažas', 'Trūksta „sakyk“'], c: 0, e: '„Nustatyk“ priskiria reikšmę, o „pakeisk per 1“ prideda prie esamos.' },
-  { t: 'mc', q: 'Veikėjas turi sakyti „Laimėjai!“, kai taškų yra daugiau nei 9, bet sako tai jau pradžioje, kai taškų 0. Sąlyga: „jei taškai < 10 → sakyk Laimėjai!“. Kaip pataisyti?', a: ['Sąlygą pakeisti į „taškai > 9“', 'Sąlygą pakeisti į „taškai < 0“', 'Pridėti dar vieną „jei“', 'Taškus pradėti nuo 10'], c: 0, e: 'Ženklas apverstas: 0 < 10 yra teisinga, todėl pranešimas pasirodo iškart.' },
-  { t: 'mc', q: 'Paspaudus vėliavėlę, veikėjas pasitikrina tik vieną kartą, ar liečia kraštą, ir daugiau nereaguoja. Kas negerai?', a: ['Sąlyga „jei liečia kraštą“ turi būti „kartok be galo“ viduje', 'Reikia daugiau kostiumų', 'Trūksta garso', 'Reikia „sustabdyk viską“'], c: 0, e: 'Be ciklo sąlyga patikrinama tik vieną kartą, programos pradžioje.' }
+  { t: 'mc', q: 'Taškai turi didėti po 1, kai veikėjas paliečia obuolį, bet taškai visada lieka 1. Kur klaida?', blocks: `kai paspaudžiama žalia vėliavėlė\nnustatyti taškai į 0\nvisada\n  jei liečia Obuolys\n    nustatyti taškai į 1`, a: ['Reikia „pakeisti taškai per 1“, o ne „nustatyti taškai į 1“', 'Reikia „jei neliečia“', 'Taškus pradėti nuo 1', 'Trūksta „sakyti“'], c: 0, e: '„Nustatyti“ priskiria reikšmę, o „pakeisti per 1“ prideda prie esamos.' },
+  { t: 'mc', q: 'Veikėjas turi sakyti „Laimėjai!“, kai taškų daugiau nei 9, bet sako tai jau pradžioje, kai taškų 0. Kaip pataisyti?', blocks: `kai paspaudžiama žalia vėliavėlė\nnustatyti taškai į 0\nvisada\n  jei (taškai) < 10\n    sakyti Laimėjai!`, a: ['Sąlygą pakeisti į (taškai) > 9', 'Sąlygą pakeisti į (taškai) < 0', 'Pridėti dar vieną „jei“', 'Taškus pradėti nuo 10'], c: 0, e: 'Ženklas apverstas: 0 < 10 yra teisinga, todėl pranešimas pasirodo iškart.' },
+  { t: 'mc', q: 'Veikėjas pasitikrina tik vieną kartą, ar liečia kraštą, ir daugiau nereaguoja. Kas negerai?', blocks: `kai paspaudžiama žalia vėliavėlė\njei liečia kraštas\n  sakyti Ai! 1 sek.\neiti 10 žingsnių`, a: ['Sąlyga turi būti „visada“ ciklo viduje', 'Reikia daugiau kostiumų', 'Trūksta garso', 'Reikia „sustabdyti viską“'], c: 0, e: 'Be ciklo sąlyga patikrinama tik vieną kartą, programos pradžioje.' },
+  { t: 'mc', q: 'Programa turi suskaičiuoti 1 + 2 + 3 + 4 = 10, bet sako 4. Kur klaida?', blocks: `kai paspaudžiama žalia vėliavėlė\nnustatyti suma į 0\nnustatyti i į 1\nkartoti 4\n  nustatyti suma į (i)\n  pakeisti i per 1\nsakyti (suma)`, a: ['Reikia „pakeisti suma per (i)“, o ne „nustatyti suma į (i)“', 'Reikia kartoti 10', 'i pradėti nuo 0', 'Reikia „pakeisti i per 2“'], c: 0, e: '„Nustatyti“ kiekvieną kartą perrašo sumą, todėl lieka tik paskutinė i reikšmė.' }
 ]);
 
 // ---------- 7–8 kl. ----------
@@ -22123,15 +22158,15 @@ function btPanel(m, pn) {
       ${ts.map((t, i) => `<details class="btk${P.tk[t.id] ? ' done' : ''}" id="bt-${t.id}"${!P.tk[t.id] && i === ts.findIndex(x => !P.tk[x.id]) ? ' open' : ''}>
         <summary><span class="btn0">${i + 1}</span><b>${esc(t.title)}</b>${btStars(t.lvl)}${P.tk[t.id] ? '<span class="btok">✓ Atlikta</span>' : ''}</summary>
         <div class="btb">
-          <section class="tpart treq"><h4>Ką sukursi</h4><p>${esc(t.goal)}</p></section>
+          <section class="tpart treq"><h4>Ką sukursi</h4><p>${(t.tool === 'Scratch' ? blkInline : esc)(t.goal)}</p></section>
           <div class="tio2"><section class="tpart tin"><h4>Kaip pradėti</h4><ol>
             <li>Atidaryk <a href="${(BTOOL[t.tool] || tool).url}" target="_blank" rel="noopener">${(BTOOL[t.tool] || tool).n}</a> ir ${(BTOOL[t.tool] || tool).start}.</li>
-            ${t.hints.map(h => `<li>${esc(h)}</li>`).join('')}
+            ${t.hints.map(h => `<li>${(t.tool === 'Scratch' ? blkInline : esc)(h)}</li>`).join('')}
             <li>${(BTOOL[t.tool] || tool).save}</li></ol></section>
-          <section class="tpart tout"><h4>Kaip turi veikti (pažymėk, kai veikia)</h4><ul class="btreq">${t.req.map((r, j) => `<li><label><input type="checkbox" data-r="${t.id}:${j}"${P.btr?.[t.id + ':' + j] ? ' checked' : ''}> ${esc(r)}</label></li>`).join('')}</ul></section></div>
+          <section class="tpart tout"><h4>Kaip turi veikti (pažymėk, kai veikia)</h4><ul class="btreq">${t.req.map((r, j) => `<li><label><input type="checkbox" data-r="${t.id}:${j}"${P.btr?.[t.id + ':' + j] ? ' checked' : ''}> ${(t.tool === 'Scratch' ? blkInline : esc)(r)}</label></li>`).join('')}</ul></section></div>
           ${thLinksHTML(t, m)}
           ${typeof mcuDiag === 'function' ? mcuDiag(t) : ''}${typeof t3Diag === 'function' ? t3Diag(t) : ''}
-          ${t.extra ? `<p class="btx"><b>Papildomas iššūkis:</b> ${esc(t.extra)}</p>` : ''}
+          ${t.extra ? `<p class="btx"><b>Papildomas iššūkis:</b> ${(t.tool === 'Scratch' ? blkInline : esc)(t.extra)}</p>` : ''}
           <p class="row"><button type="button" class="${P.tk[t.id] ? '' : 'pri'}" data-done="${t.id}">${P.tk[t.id] ? 'Pažymėti kaip neatliktą' : '✓ Atlikau'}</button>${typeof ME !== 'undefined' && ME ? `<button type="button" data-up="${t.id}">📤 Įkelti projektą mokytojui</button>` : ''}</p>
         </div></details>`).join('')}`;
     pn.querySelectorAll('[data-r]').forEach(c => c.onchange = () => { (P.btr ||= {})[c.dataset.r] = c.checked ? 1 : 0; save(); });
@@ -22828,7 +22863,36 @@ const HLP = (() => {
           'Ten gali pakeisti rodomą vardą ir slaptažodį.',
           'Skiltyje <b>Klasė</b> gali įvesti kitą klasės kodą, jei mokytojas paprašė pereiti į kitą klasę.',
           'Pažangos ištrinti negalima – tai gali padaryti tik mokytojas.'
-        ], '', L('paskyra', 'Mano paskyra'))
+        ], '', L('paskyra', 'Mano paskyra')),
+        T('proj', '🧭', 'Projektai', [
+          'Kai mokytojas skiria projektą, pradžios puslapyje matysi kortelę su dabartiniu etapu ir terminu.',
+          'Projektas atliekamas etapais. Prie kiekvieno etapo parašyta, ką daryti ir ką įkelti.',
+          'Spausk <b>📤 Pateikti šį etapą</b>: įkelk failus arba įklijuok nuorodą (pvz., Scratch ar Tinkercad projekto).',
+          'Mokytojo komentarus ir pažymį matysi prie etapo. Grąžintą taisyti etapą gali pateikti iš naujo.',
+          'Apačioje rasi <b>Kaip bus vertinama</b> – vertinimo kriterijus.'
+        ], '', L('projektai', 'Mano projektai')),
+        T('kbd', '⌨️', 'Klaviatūros treniruoklis ir lenktynės', [
+          'Meniu <b>Mokytis → ⌨️ Klaviatūros treniruoklis</b>.',
+          'Pratybose yra 9 lygiai: nuo pagrindinės eilės iki lietuviškų raidžių ir C++ kodo.',
+          'Ekrane paryškintas klavišas, kurį reikia spausti, ir parašyta, kuriuo pirštu.',
+          'Rekordas užskaitomas, kai tikslumas bent 90 %. Pirma tiksliai, tada greitai.',
+          '<b>🏁 Lenktynės</b> – kai mokytojas jas paleidžia, visi rašo tą patį tekstą ir mato, kaip juda kiekvieno raketa.'
+        ], '', L('klaviatura', 'Klaviatūros treniruoklis')),
+        T('refl', '🪞', 'Pamokos refleksija', [
+          'Pamokos pabaigoje mokytojas gali paleisti refleksiją – ji atsidarys tavo ekrane pati.',
+          'Pasirink veiduką, kaip supratai temą, ir, jei nori, parašyk, kas liko neaišku.',
+          'Tavo atsakymą mato tik mokytojas – kiti mokiniai jo nemato.'
+        ]),
+        T('bug', '🔍', '„Rask klaidą“ klausimai', [
+          'Tarp temos klausimų yra klausimų, prasidedančių „🔍 Rask klaidą“.',
+          'Juose parodyta programa, kuri veikia neteisingai. Rask, kurioje eilutėje klaida, arba pasirink, kaip ją pataisyti.',
+          '5–6 klasėse programos rodomos Scratch blokais – tų pačių spalvų kaip Scratch, todėl lengva rasti, kurioje kategorijoje blokas.'
+        ]),
+        T('net', '📶', 'Jei dingsta internetas', [
+          'Atliekant užduotį ar kontrolinį, atsakymai saugomi ir pačiame kompiuteryje.',
+          'Dingus ryšiui, pamatysi perspėjimą – atsakymai neprarasti. Neuždaryk puslapio.',
+          'Kai ryšys grįš, atsakymai bus išsiųsti patys. Jei paspaudei „Pateikti“, darbas bus pateiktas automatiškai.'
+        ])
       ],
       faq: [
         ['Kodėl be prisijungimo nieko nematau?', 'Svetainė skirta tik mokytojų klasių mokiniams, todėl ja naudotis galima tik prisijungus. Tavo pažanga ir darbai saugomi tavo paskyroje.'],
@@ -22843,7 +22907,7 @@ const HLP = (() => {
     mkt: {
       name: 'Mokytojams', ic: '🧑‍🏫',
       start: [
-        ['📝', 'Užsiregistruokite', '<b>Prisijungti</b> → <b>Registruotis</b> → <b>Mokytojas</b>. Paskyrą patvirtina svetainės administratorius.'],
+        ['📝', 'Užsiregistruokite', 'Įvadiniame ekrane <b>Registruotis</b> → <b>Mokytojas</b>. Paskyrą patvirtina svetainės administratorius.'],
         ['🏫', 'Sukurkite klasę', '<b>Mokytojo skydelis</b> → <b>+ Sukurti klasę</b> (pvz., „7A“). Gausite klasės kodą.'],
         ['🔑', 'Duokite kodą mokiniams', 'Mokiniai registruojasi su kodu ir patenka į jūsų klasę.'],
         ['▶', 'Veskite pamoką', 'Kortelėje <b>Kita pamoka</b> spauskite <b>▶ Rodyti klasei</b>.']
@@ -22899,7 +22963,42 @@ const HLP = (() => {
           '<b>⚙ Sąranka</b> – pradžios puslapis, klasių tvarka skydelyje, šviesi ar tamsi tema.',
           '<b>🔊 Skaityti</b> – teorijos ir klausimų įgarsinimas lietuviškai. Galima rinktis moters arba vyro balsą.',
           '<b>▶ Paleisti įvadą</b> šiame puslapyje – trumpas apžvalginis turas.'
-        ], '', L('nustatymai', 'Sąranka'))
+        ], '', L('nustatymai', 'Sąranka')),
+        T('fol', '📣', '„Visi čia“ – atidaryti puslapį visai klasei', [
+          'Atsidarykite bet kurį mokiniams skirtą puslapį (temą, užduotį, viktoriną, lenktynes).',
+          'Apačioje dešinėje paspauskite <b>📣 Visi čia</b>, pasirinkite klasę ir visus mokinius arba vieną.',
+          'Prisijungusių mokinių ekranuose tas puslapis atsidaro per kelias sekundes.',
+          'Jei mokinys tuo metu rašo kontrolinį, puslapis per jėgą neatidaromas.'
+        ]),
+        T('tplan', '🗓', 'Klasės planas: atostogos ir kontroliniai', [
+          'Mokytojo skydelyje → klasė → <b>Planas</b>: pasirinkite sritis, laikotarpį ir pamokų skaičių per savaitę.',
+          'Oficialios mokinių atostogos (2026–2027 m. m.) praleidžiamos automatiškai; galite pridėti ir savo laisvas savaites.',
+          'Po kiekvienos temos įrašomas <b>📝 kontrolinis darbas</b> su mygtuku jį sugeneruoti. Kontrolinis nededamas paskutinę pamoką prieš atostogas ir pirmą po jų.',
+          'Jei pamokų per daug, ilgiausios temos sutraukiamos – parašyta, kurios ir kiek.'
+        ]),
+        T('tproj', '🧭', 'Projektai', [
+          'Skydelio greiti veiksmai → <b>🧭 Projektai</b>.',
+          'Pasirinkite vieną iš 9 paruoštų projektų (Scratch žaidimas, Arduino prietaisas, 3D daiktas, svetainė, duomenų tyrimas, C++ programa ir kt.).',
+          'Nurodykite pradžią – etapų terminai sudedami po savaitę, juos galima pakeisti.',
+          'Lentelėje matote, kas kurį etapą pateikė. Paspaudę ✓ atidarysite darbą ir įvertinsite.'
+        ], '', L('projektai', 'Projektai')),
+        T('trefl', '🪞', 'Pamokos refleksija', [
+          'Pamokos pabaigoje: skydelio greiti veiksmai → <b>🪞 Pamokos refleksija</b>.',
+          'Tema įrašoma automatiškai iš klasės plano. Paspauskite <b>Paleisti visai klasei</b> – refleksija atsidarys mokinių ekranuose.',
+          'Rezultatai atsinaujina kas kelias sekundes: vidurkis, pasiskirstymas ir kas liko neaišku.',
+          'Vardai prie neaiškumų paslėpti, kad ekraną galėtumėte rodyti klasei; juos galima įjungti.'
+        ], '', L('refleksija', 'Pamokos refleksija')),
+        T('tkbd', '⌨️', 'Klaviatūros lenktynės', [
+          'Meniu <b>Mokytis → ⌨️ Klaviatūros treniruoklis → 🏁 Lenktynės</b>.',
+          'Pasirinkite teksto tipą ir paspauskite <b>Sukurti lenktynes</b>. Mokinius patogu nukreipti mygtuku <b>📣 Visi čia</b>.',
+          'Paspaudus <b>▶ Startas</b>, po 5 sekundžių visi pradeda rašyti tą patį tekstą.',
+          'Skiltyje <b>Klasės rezultatai</b> matote kiekvieno mokinio greitį ir tikslumą.'
+        ], '', L('klaviatura', 'Klaviatūros treniruoklis')),
+        T('tdm', '🧩', '11–12 kl. modulis', [
+          'Meniu <b>Mokytis → 🧩 11–12 kl. modulis</b> – „Duomenų tyrybos, programavimo ir saugaus elgesio pradmenys“, 70 pamokų.',
+          'Temos suskirstytos III ir IV gimnazijos klasėms; kiekviena turi teoriją, klausimus, o programavimo temos – C++ užduotis.',
+          'Klasės plane prie klasės pasirinkite <b>11–12 kl. modulis</b> – modulio pamokos atsiras plane ir „Kita pamoka“ kortelėje.'
+        ], '', L('modulis', '11–12 kl. modulis'))
       ],
       faq: [
         ['Mokinys pamiršo slaptažodį ar el. paštą.', 'Mokytojo skydelyje → <b>Mokiniai</b> → mokinys → <b>Paskyra ir veiksmai</b> → <b>Prisijungimas ir slaptažodis</b>. Ten matysite mokinio el. paštą ir galėsite sukurti laikiną slaptažodį. Pažanga neprarandama.'],
@@ -23425,7 +23524,13 @@ const BOT_EXTRA = [
   { r: 'mkt', ic: '🔑', t: 'Mokinys pamiršo slaptažodį ar el. paštą', k: 'slaptažodis pamiršo atkurti paskyra el paštas prisijungimas laikinas', b: '<p>Mokytojo skydelio meniu pasirinkite <b>Mokiniai</b>, paspauskite mokinį, tada <b>„Paskyra ir veiksmai“</b> → <b>„Prisijungimas ir slaptažodis“</b>. Ten pamatysite, kokiu el. paštu mokinys prisijungia, ir galėsite sukurti <b>laikiną slaptažodį</b>. Prisijungęs mokinys iškart susigalvos savo naują. Pažanga ir darbai išlieka.</p>' },
   { r: 'all', ic: '💻', t: 'Kaip naudotis kompiliatoriumi', k: 'kompiliatorius paleisti kodas klaidos pavyzdžiai spartieji klavišai visas ekranas', b: '<p><b>Paleisti</b> – žalias mygtukas arba Ctrl + Enter. Viršuje pasirink <b>Failai</b> (Duomenys.txt → Rezultatai.txt) arba <b>Klaviatūra</b> (cin → cout). <b>Pavyzdžiai</b> – paruoštos programos pradžiai. Klaidos eilutė kode pažymima raudonai – paspaudus klaidą, kursorius nušoka į tą eilutę. Užstrigusią programą sustabdo mygtukas <b>Sustabdyti</b>.</p>' },
   { r: 'all', ic: '⏱', t: 'Klasės testai', k: 'klasės testas testai variantai pažymys 5 6 7 8 9 10', b: '<p>Kiekvienos klasės (5–10) puslapyje yra <b>Klasės testai</b>: 10 variantų po 20 klausimų iš visų tos klasės temų, 40 minučių, rodomas pažymys. 11 ir 12 klasėms – bandomieji VBE egzaminai.</p>' },
-  { r: 'all', ic: '🗓', t: 'Dienos iššūkis', k: 'dienos iššūkis klausimas kasdien šiandien', b: '<p>Pradžios puslapyje kasdien rodomas vienas naujas klausimas iš tavo klasės temų. Atsakyk ir pasitikrink!</p>', l: [['pradzia', 'Į pradžią']] }
+  { r: 'all', ic: '🗓', t: 'Dienos iššūkis', k: 'dienos iššūkis klausimas kasdien šiandien', b: '<p>Pradžios puslapyje kasdien rodomas vienas naujas klausimas iš tavo klasės temų. Atsakyk ir pasitikrink!</p>', l: [['pradzia', 'Į pradžią']] },
+  { r: 'mkt', ic: '📣', t: '„Visi čia“ – puslapis visai klasei', k: 'visi čia nukreipti mokinius atidaryti puslapį visai klasei sekti follow', b: '<p>Atsidarykite mokiniams skirtą puslapį ir apačioje dešinėje paspauskite <b>📣 Visi čia</b>. Pasirinkite klasę ir visus mokinius arba vieną – jų ekranuose puslapis atsidarys per kelias sekundes. Kontrolinio metu niekas per jėgą neatidaroma.</p>' },
+  { r: 'all', ic: '🧭', t: 'Projektai', k: 'projektas projektai etapai etapas terminas ilgas darbas scratch arduino tinkercad', b: '<p>Projektai – kelių savaičių darbai su etapais ir terminais. Mokytojas juos skiria skydelyje (<b>🧭 Projektai</b>), o mokinys kiekvieną etapą pateikia puslapyje <a href="#projektai">Projektai</a> – failus arba nuorodą.</p>' },
+  { r: 'all', ic: '🪞', t: 'Pamokos refleksija', k: 'refleksija pamokos pabaiga supratau neaišku įsivertinimas', b: '<p>Pamokos pabaigoje mokytojas paleidžia refleksiją (<b>🪞 Pamokos refleksija</b>) – ji atsidaro visų mokinių ekranuose. Mokinys pasirenka, kaip suprato temą, ir parašo, kas liko neaišku. Atsakymus mato tik mokytojas.</p>' },
+  { r: 'all', ic: '⌨️', t: 'Klaviatūros treniruoklis ir lenktynės', k: 'klaviatūra rašymas aklai dešimt pirštų greitis tikslumas lenktynės', b: '<p>Meniu <b>Mokytis → ⌨️ Klaviatūros treniruoklis</b>: 9 lygiai nuo pagrindinės eilės iki C++ kodo. Skiltyje <b>🏁 Lenktynės</b> mokytojas paleidžia klasės lenktynes – visi rašo tą patį tekstą vienu metu.</p>' },
+  { r: 'all', ic: '🧩', t: '11–12 kl. modulis', k: 'modulis duomenų tyryba programavimas saugus elgesys 11 12 iii iv gimnazijos', b: '<p>Meniu <b>Mokytis → 🧩 11–12 kl. modulis</b>: „Duomenų tyrybos, programavimo ir saugaus elgesio pradmenys“ – 70 pamokų, suskirstytų III ir IV gimnazijos klasėms.</p>' },
+  { r: 'all', ic: '📶', t: 'Jei dingsta internetas', k: 'internetas ryšys dingo nutrūko neišsisaugojo offline kontrolinis', b: '<p>Atliekant užduotį ar kontrolinį, atsakymai saugomi ir kompiuteryje. Dingus ryšiui, nieko neprarandama – kai ryšys grįš, atsakymai bus išsiųsti patys. Puslapio neuždaryk.</p>' },
 ];
 const BOT_STOP = new Set('kaip kur ar yra man as aš kas ka ką galiu noriu reikia i į ir su is iš tai ta tas kad o bet jei jeigu kodel kodėl kada kuris kuri koks kokia ne taip gal galima prašau prasau padek padėk pasakyk svetaine svetainėje svetaineje cia čia mano savo mokinys mokiniai mokytojas mokytoja mokytojui mokiniui'.split(' ').map(w => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '')));
 const botFold = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -25597,7 +25702,7 @@ const TOUR = {
   S: {
     s: [
       { t: 'Sveiki! 👋', d: 'Trumpa ekskursija parodys svarbiausias svetainės vietas. Ji užtruks mažiau nei minutę. Bet kada galite ją praleisti.' },
-      { el: () => TOUR.txt(/^Mokytis/)(), t: 'Mokytis', d: 'Čia rasite savo klasės temas: teoriją, klausimus ir užduotis. Pradėkite nuo pirmos neįveiktos temos – ji pažymėta „Toliau“.' },
+      { el: () => TOUR.txt(/^Mokytis/)(), t: 'Mokytis', d: 'Čia rasite savo klasės temas: teoriją, klausimus ir užduotis. Pradėkite nuo pirmos neįveiktos temos – ji pažymėta „Toliau“. Čia pat – ⌨️ klaviatūros treniruoklis ir, 11–12 klasėms, 🧩 modulis.' },
       { el: '.top .tdash', t: 'Užduotys', d: 'Čia – mokytojo skirti darbai, kontroliniai ir savitikra prieš kontrolinį. Atsiradus naujai užduočiai, šalia matysite ženklelį.' },
       { el: '.top a[href="#klaidos"]', t: 'Kartoti', d: 'Klausimai, į kuriuos atsakėte neteisingai, surenkami čia. Pakartokite juos, kol neliks klaidų.' },
       { el: '.top a[href="#pazanga"]', t: 'Pažanga', d: 'Čia matote, kiek kiekvienos temos jau mokate, ir gautus ženkliukus.' },
@@ -25614,7 +25719,7 @@ const TOUR = {
       { el: '[data-tt="prep"]', t: 'Pasiruošimas', d: 'Šios ir kitos savaitės pamokos visoms klasėms. Kiekvienai – 15 minučių pasiruošimas: atmintinė, dažnos klaidos ir savitikra.', go: 'mokytojas' },
       { el: '.t2al', t: 'Kam reikia dėmesio', d: 'Kas nesijungė, kas atsilieka ar kartoja klaidas. Vienu mygtuku galite paskirti kartojimą.', go: 'mokytojas', tab: 'home' },
       { el: '[data-tt="mok"]', t: 'Mokiniai', d: 'Kiekvieno mokinio pažanga, darbai ir specialiųjų poreikių pritaikymai (juos mato tik mokytojas).', go: 'mokytojas' },
-      { el: '.qact', t: 'Greiti veiksmai', d: 'Nauja užduotis, kontrolinis su peržiūra, viktorina klasei, darbalapis spausdinti ir pamokos įrankiai (laikmatis, grupės).', go: 'mokytojas', tab: 'home' },
+      { el: '.qact', t: 'Greiti veiksmai', d: 'Nauja užduotis, kontrolinis su peržiūra, viktorina klasei, darbalapis, pamokos įrankiai, 🧭 projektai ir 🪞 pamokos pabaigos refleksija. Bet kurį puslapį visai klasei atidarysite mygtuku 📣 Visi čia.', go: 'mokytojas', tab: 'home' },
       { el: '[data-tt="paz"]', t: 'Pažymiai', d: 'Visi pažymiai vienoje lentelėje ir atsisiuntimas Excel failu – patogu perkelti į el. dienyną.', go: 'mokytojas' },
       { t: 'Pasiruošę! 🎉', d: 'Pradėkite nuo klasės sukūrimo ir plano. Ekskursiją galite pakartoti skiltyje „Pagalba“.' }
     ]
@@ -25657,9 +25762,13 @@ const TOUR = {
     r.classList.remove('center');
     const b = el.getBoundingClientRect(), p = 6;
     h.style.cssText = `left:${b.left - p}px;top:${b.top - p}px;width:${b.width + 2 * p}px;height:${b.height + 2 * p}px`;
-    const tw = Math.min(360, innerWidth - 24), below = b.bottom + 14 + 190 < innerHeight;
+    const tw = Math.min(360, innerWidth - 24);
     let x = Math.max(12, Math.min(innerWidth - tw - 12, b.left + b.width / 2 - tw / 2));
-    tip.style.cssText = `left:${x}px;width:${tw}px;${below ? `top:${b.bottom + 14}px` : `top:${Math.max(12, b.top - 14)}px;transform:translateY(-100%)`}`;
+    tip.style.cssText = `left:${x}px;width:${tw}px;top:0;visibility:hidden`;
+    const th = tip.offsetHeight || 200;
+    // apačioje, viršuje arba, jei netelpa niekur, prispaudžiama prie ekrano krašto, kad mygtukai visada matytųsi
+    const top = b.bottom + 14 + th < innerHeight ? b.bottom + 14 : b.top - 14 - th > 12 ? b.top - 14 - th : Math.max(12, innerHeight - th - 12);
+    tip.style.cssText = `left:${x}px;width:${tw}px;top:${top}px`;
   },
   end() {
     document.querySelector('.xtour')?.remove();
