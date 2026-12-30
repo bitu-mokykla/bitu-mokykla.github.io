@@ -2405,10 +2405,75 @@ body.qzfs .qztimer{width:60px;height:60px;font-size:28px}
 body.qzfs .qzexp{font-size:16px!important}
 body.qzfs .qzctl .btn,body.qzfs .qzctl button,body.qzfs .qzctl .big{font-size:16px;padding:10px 16px}
 }
+
+/* ===== Pranešti apie klaidą ===== */
+.rpbtn{border:0!important;background:transparent!important;box-shadow:none!important;color:var(--mut)!important;font-weight:600;font-size:13px!important;min-height:30px!important;padding:4px 8px!important;gap:5px;margin-top:6px}
+.rpbtn:hover{color:var(--pri)!important;text-decoration:underline}
+.qcard>.rpbtn{display:flex;margin-left:auto}
+.rppage{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin:34px 0 6px;padding-top:12px;border-top:1px dashed var(--line);color:var(--mut);font-size:14px}
+.rppage .rpbtn{margin:0;font-size:14px!important}
+.rppop{position:fixed;right:18px;bottom:18px;z-index:80;width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 36px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.3);animation:rise .25s var(--ease) both}
+.rppop h3{margin:0 0 4px}.rppop .rpsn{margin:0 0 10px;max-height:4.5em;overflow:hidden}
+.rppop .rpk{border:0;padding:0;margin:0 0 10px;display:grid;gap:4px}.rppop .rpk legend{font-weight:700;margin-bottom:4px}
+.rppop .rpk label{font-size:15px}
+.rppop .rpn{display:grid;gap:4px;font-weight:700}.rppop textarea{width:100%;box-sizing:border-box;font-weight:400}
+.rppop .row{gap:8px;align-items:center;flex-wrap:wrap}
+@media (max-width:640px){.rppop{left:12px;right:12px;bottom:12px;width:auto}}
+.rptabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}.rptabs .on{border-color:var(--pri);color:var(--pri)}
+.rplist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rpi{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--bg)}
+.rpi.done{opacity:.65}
+.rph{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.rpkind{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--bg);background:color-mix(in srgb,var(--pri) 12%,var(--bg));color:var(--pri)}
+.rpkind.k-ans{background:var(--bg);background:color-mix(in srgb,#dc2626 13%,var(--bg));color:#dc2626}.rpkind.k-broken{background:var(--bg);background:color-mix(in srgb,#d97706 15%,var(--bg));color:#b45309}
+.rpi .rpsn{margin:8px 0 4px;color:var(--mut);font-size:14px}
+.rpi .rpnote{margin:4px 0 10px;font-size:16px}
+.rpi .row{gap:6px;flex-wrap:wrap}
+@media print{.rpbtn,.rppage,.rppop{display:none!important}}
+
+/* ===== Prieinamumas (WCAG 2.2 AA) ===== */
+.tddm button,.umenu .tddm button,.top .tddm button{color:var(--ink)!important}
+.skiplink{position:fixed;left:12px;top:-60px;z-index:1000;background:var(--pribg,#1d4ed8);color:#fff!important;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .15s}
+.skiplink:focus,.skiplink:focus-visible{top:10px;outline:3px solid #facc15;outline-offset:2px}
+main:focus{outline:none}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--pri,#2563eb)!important;outline-offset:2px!important}
+.blocks .blk span,.blk>span{text-shadow:0 1px 1px rgba(0,0,0,.35)}
+html[data-theme=dark][data-gt] main.gauth .tabs button[aria-selected=true]{color:var(--gt1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pchips a.on{color:var(--gc,var(--pri))!important;color:color-mix(in srgb,var(--gc,var(--pri)) 80%,#000)!important}.pchips a.on b{color:inherit}
+html:not([data-theme=dark])[data-gt] main.gauth .tabs button[aria-selected=true]{color:var(--g2);color:color-mix(in srgb,var(--g2) 72%,#000)}
+html[data-theme=dark] .pchips a.on{color:var(--gc,var(--pri))!important;color:color-mix(in srgb,var(--gc,var(--pri)) 55%,#fff)!important}
+
+/* ===== Teorijos iliustracijos ===== */
+.vzsvg .f-n{fill:var(--plane);stroke:var(--bd);stroke-width:1.5}
+.vzsvg .f-b{fill:var(--bg);fill:color-mix(in srgb,#3b82f6 20%,var(--bg));stroke:#3b82f6;stroke-width:1.5}
+.vzsvg .f-g{fill:var(--bg);fill:color-mix(in srgb,#16a34a 20%,var(--bg));stroke:#16a34a;stroke-width:1.5}
+.vzsvg .f-r{fill:var(--bg);fill:color-mix(in srgb,#dc2626 18%,var(--bg));stroke:#dc2626;stroke-width:1.5}
+.vzsvg .f-y{fill:var(--bg);fill:color-mix(in srgb,#d97706 22%,var(--bg));stroke:#d97706;stroke-width:1.5}
+.vzsvg .f-v{fill:var(--bg);fill:color-mix(in srgb,#7c3aed 18%,var(--bg));stroke:#7c3aed;stroke-width:1.5}
+.vzsvg .f-c{fill:var(--bg);fill:color-mix(in srgb,#0891b2 18%,var(--bg));stroke:#0891b2;stroke-width:1.5}
+.vzsvg .f-code{fill:#111827;stroke:#374151;stroke-width:1}.vzsvg .cdk-t{fill:#e5e7eb!important}.vzsvg .cdk text{fill:#e5e7eb!important}.vzsvg .cdk .tb{fill:#93c5fd!important}
+.vzsvg .f-n0{fill:none;stroke:var(--bd);stroke-width:1.5;stroke-dasharray:5 4}
+.ilfig .blocks{margin:0 auto}
+.vzsvg .f-b0{fill:var(--bg);stroke:var(--bd);stroke-width:1}
+.vzsvg .f-ink{fill:var(--ink);stroke:var(--bd);stroke-width:1}
+.vzsvg .mono{font-family:ui-monospace,Consolas,monospace;font-weight:600}
+.vzsvg .tr{fill:#dc2626}.vzsvg .tb{fill:#2563eb}.vzsvg .wt{fill:#fff;font-size:12px}
+html[data-theme=dark] .vzsvg .tr{fill:#f87171}html[data-theme=dark] .vzsvg .tb{fill:#60a5fa}
+.vzsvg .film{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:6 6}
+.vzsvg .wv,.vzsvg .wv0,.vzsvg .wv1,.vzsvg .wv2,.vzsvg .wv3{fill:none;stroke-width:2.5}
+.vzsvg .wv{stroke:#7c3aed}.vzsvg .wv0{stroke:#dc2626}.vzsvg .wv1{stroke:#3b82f6}.vzsvg .wv2{stroke:#16a34a}.vzsvg .wv3{stroke:#d97706}
+.vzsvg .ar.bad line{stroke:#dc2626}.vzsvg .ar.ok line{stroke:#16a34a}
+.vzsvg .lnb{stroke:#3b82f6;stroke-width:3;fill:none}.vzsvg .lng{stroke:#16a34a;stroke-width:3;fill:none}.vzsvg .lnr{stroke:#dc2626;stroke-width:3;fill:none}.vzsvg .lny{stroke:#d97706;stroke-width:3;fill:none}
+.vzsvg .dash{stroke-dasharray:6 5}
+.ilfig{background:var(--plane);background:color-mix(in srgb,var(--plane) 55%,transparent);border:1px solid var(--line);border-radius:14px;padding:14px 12px 10px}
+.ilfig .vzsvg{max-width:700px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<a href="#main" class="skiplink" id="skiplink">Pereiti prie turinio</a>
 <header class="top"><button type="button" id="menubtn" class="menubtn" aria-expanded="false" aria-controls="nav">☰ <span>Meniu</span></button><a href="#pradzia" class="logo"><i class="logoi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset=".55" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg1)"/><g fill="#fff"><rect x="13" y="7.5" width="6" height="6" rx="1.4"/><rect x="20" y="7.5" width="6" height="6" rx="1.4"/><rect x="27" y="7.5" width="6" height="6" rx="1.4"/><rect x="34" y="7.5" width="6" height="6" rx="1.4"/><rect x="13" y="14.5" width="6" height="6" rx="1.4"/><rect x="41" y="14.5" width="6" height="6" rx="1.4"/><rect x="13" y="21.5" width="6" height="6" rx="1.4"/><rect x="41" y="21.5" width="6" height="6" rx="1.4"/><rect x="13" y="28.5" width="6" height="6" rx="1.4"/><rect x="20" y="28.5" width="6" height="6" rx="1.4"/><rect x="27" y="28.5" width="6" height="6" rx="1.4"/><rect x="34" y="28.5" width="6" height="6" rx="1.4"/><rect x="13" y="35.5" width="6" height="6" rx="1.4"/><rect x="41" y="35.5" width="6" height="6" rx="1.4"/><rect x="13" y="42.5" width="6" height="6" rx="1.4"/><rect x="41" y="42.5" width="6" height="6" rx="1.4"/><rect x="13" y="49.5" width="6" height="6" rx="1.4"/><rect x="20" y="49.5" width="6" height="6" rx="1.4"/><rect x="27" y="49.5" width="6" height="6" rx="1.4"/><rect x="34" y="49.5" width="6" height="6" rx="1.4"/></g><rect x="50" y="49.5" width="6" height="6" rx="1.4" fill="#ffd400"/></svg></i><span>Bitų mokykla</span></a><nav id="topnav" class="topnav" aria-label="Pagrindinis meniu"></nav><button type="button" id="themebtn" class="themebtn" aria-label="Įjungti tamsią temą" title="Šviesi / tamsi tema">☾</button><a href="#nustatymai" class="themebtn gearbtn" aria-label="Sąranka" title="Sąranka: klasė, išvaizda, pritaikymai, įvadas">⚙</a><div id="userbox" class="userbox"></div></header>
 <div class="layout" id="layout">
 <nav id="nav" aria-label="Turinys"></nav>
@@ -18617,6 +18682,889 @@ var DMCOL = { dm1: '#e0533d', dm2: '#d9480f', dm3: '#b5179e', dm4: '#1f9d6b', dm
   MODS.length = 0; rest.forEach(m => MODS.push(m)); dm.forEach(m => MODS.push(m));
 })();
 
+// ===== Teorijos iliustracijos (1): pagalbinės funkcijos, duomenų vaizdavimas, saugumas, tinklai =====
+// ilPut(modulis, potemės pradžia, svg, parašas) – įdeda schemą į potemę, jei ten dar nėra jokio vaizdo
+const ILMISS = [];
+function ilPut(mid, h3, svg, cap) {
+  const m = MODS.find(x => x.id === mid); if (!m) { ILMISS.push(mid + ':' + h3); return; }
+  const t = m.theory, i = t.indexOf('<h3>' + h3); if (i < 0) { ILMISS.push(mid + ':' + h3); return; }
+  const j = t.indexOf('<h3>', i + 4), end = j < 0 ? t.length : j, sec = t.slice(i, end);
+  if (/<svg|data-vz|<img|vzfig|class="blocks/.test(sec)) return;
+  const lab = /aria-label="[^"]*"/.exec(svg); if (lab && t.includes(lab[0])) return; // ta pati schema jau yra šioje temoje
+  // po pirmos pastraipos ar sąrašo – arti pradžios, kad schema būtų matoma iškart
+  const m1 = /<\/(p|ul|ol)>/.exec(sec), at = m1 ? i + m1.index + m1[0].length : end;
+  m.theory = t.slice(0, at) + `\n<figure class="vzfig ilfig">${svg}<figcaption>${cap}</figcaption></figure>\n` + t.slice(at);
+}
+const ilMany = (list, svg, cap) => list.forEach(([m, h]) => ilPut(m, h, svg, cap));
+// piešimo primityvai (spalvų klasės: f-b mėlyna, f-g žalia, f-r raudona, f-y geltona, f-v violetinė, f-c žydra, f-n neutrali)
+const iR = (x, y, w, h, c, rx) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx ?? 8}" class="${c || 'f-n'}"/>`;
+const iT = (x, y, s, c, a) => `<text x="${x}" y="${y}" text-anchor="${a || 'middle'}"${c ? ` class="${c}"` : ''}>${String(s).replace(/</g, '&lt;')}</text>`;
+const iB = (x, y, w, h, s, c, tc) => iR(x, y, w, h, c) + iT(x + w / 2, y + h / 2 + 5, s, tc);
+const iL = (x1, y1, x2, y2, c) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c || 'ln'}"/>`;
+const iA = (x1, y1, x2, y2, lab, c) => `<g class="ar${c ? ' ' + c : ''}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)"/>${lab ? iT((x1 + x2) / 2, (y1 + y2) / 2 - 7, lab, 'lb') : ''}</g>`;
+const iC = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c || 'f-b'}"/>`;
+const iP = (d, c) => `<path d="${d}" class="${c || 'ln'}"/>`;
+const iS = (w, h, inner, lab) => SVG(w, h, inner, lab);
+// stalo tinklelis: eilutės – masyvai; pirmoji eilutė gali būti antraštė
+const iGrid = (x, y, cw, ch, rows, opt = {}) => rows.map((r, ri) => r.map((v, ci) => { const w = Array.isArray(cw) ? cw[ci] : cw, xx = x + (Array.isArray(cw) ? cw.slice(0, ci).reduce((a, b) => a + b, 0) : ci * cw), yy = y + ri * ch; const cls = (opt.cls && opt.cls(ri, ci, v)) || (ri === 0 && opt.head ? 'f-b' : 'f-n'); return `<rect x="${xx}" y="${yy}" width="${w}" height="${ch}" rx="0" class="${cls}"/>` + iT(xx + w / 2, yy + ch / 2 + 5, v, (opt.tc && opt.tc(ri, ci, v)) || (opt.mono ? 'mono' : '')); }).join('')).join('');
+// paprastos piktogramos
+const icMon = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><rect x="0" y="0" width="56" height="38" rx="4" class="f-b"/><rect x="22" y="38" width="12" height="8" class="f-n" rx="0"/><rect x="14" y="46" width="28" height="4" class="f-n" rx="2"/></g>`;
+const icSrv = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">${[0, 18, 36].map(d => `<rect x="0" y="${d}" width="46" height="15" rx="3" class="f-v"/><circle cx="38" cy="${d + 7.5}" r="2.5" class="f-g"/>`).join('')}</g>`;
+const icPh = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><rect x="0" y="0" width="26" height="46" rx="5" class="f-c"/><rect x="4" y="6" width="18" height="30" rx="2" class="f-n"/></g>`;
+const icLock = (x, y, c) => `<g transform="translate(${x},${y})"><path d="M5 12 V8 a7 7 0 0 1 14 0 V12" class="ln"/><rect x="1" y="12" width="22" height="16" rx="3" class="${c || 'f-g'}"/></g>`;
+const icDoc = (x, y, c) => `<g transform="translate(${x},${y})"><path d="M0 0 H22 L32 10 V40 H0 Z" class="${c || 'f-n'}"/><line x1="6" y1="18" x2="26" y2="18" class="ln"/><line x1="6" y1="25" x2="26" y2="25" class="ln"/><line x1="6" y1="32" x2="20" y2="32" class="ln"/></g>`;
+const icPer = (x, y, c) => `<g transform="translate(${x},${y})"><circle cx="14" cy="9" r="8" class="${c || 'f-b'}"/><path d="M0 38 a14 14 0 0 1 28 0 Z" class="${c || 'f-b'}"/></g>`;
+const icCloud = (x, y, c) => `<path transform="translate(${x},${y})" d="M18 40 a14 14 0 0 1 2 -27 a18 18 0 0 1 34 4 a12 12 0 0 1 2 23 Z" class="${c || 'f-c'}"/>`;
+const icKey = (x, y, c) => `<g transform="translate(${x},${y})"><circle cx="9" cy="9" r="8" class="${c || 'f-y'}"/><path d="M17 9 H38 V15 M30 9 V14" class="ln"/></g>`;
+
+// ---------- Skaičiavimo sistemos ----------
+const IL_BINPOS = iS(640, 170, `${[128, 64, 32, 16, 8, 4, 2, 1].map((v, i) => { const b = [0, 0, 1, 0, 1, 1, 0, 1][i]; return iB(20 + i * 75, 20, 66, 34, String(v), 'f-n', 'lb') + iB(20 + i * 75, 62, 66, 42, String(b), b ? 'f-b' : 'f-n', 'big') + iT(53 + i * 75, 124, '2' + '⁷⁶⁵⁴³²¹⁰'[i], 'lb'); }).join('')}
+  ${iT(320, 158, '00101101₂ = 32 + 8 + 4 + 1 = 45₁₀', 'big')}`, 'Dvejetainio skaičiaus pozicijų vertės');
+ilMany([['g7c', 'Pozicijų vertės'], ['g6c', 'Dvejetainiai skaičiai'], ['g6c', 'Dvejetainė sistema'], ['i4', 'Skaičiavimo sistemos'], ['dm4', 'Dvejetainė ir dešimtainė']], IL_BINPOS, 'Kiekviena pozicija verta dvigubai daugiau nei dešinėje esanti. Sudedamos tik tos vertės, kur parašytas 1.');
+
+const IL_D2B = iS(520, 230, `${[[13, 6, 1], [6, 3, 0], [3, 1, 1], [1, 0, 1]].map(([n, q, r], i) => iT(120, 40 + i * 42, `${n} : 2 = ${q}`, '', 'start') + iT(260, 40 + i * 42, `liekana`, 'lb', 'start') + iB(330, 18 + i * 42, 40, 32, String(r), 'f-b')).join('')}
+  ${iP('M400 160 C 440 120, 440 60, 400 30', 'ln pth1')}<g class="ar"><line x1="402" y1="34" x2="398" y2="28" marker-end="url(#ah)"/></g>${iT(450, 100, 'skaityk', 'lb', 'start')}${iT(450, 116, 'iš apačios', 'lb', 'start')}
+  ${iT(260, 214, '13₁₀ = 1101₂', 'big')}`, 'Dešimtainio skaičiaus vertimas į dvejetainį dalijant iš 2');
+ilPut('g7c', 'Iš dešimtainės į dvejetainę', IL_D2B, 'Daliname iš 2, kol gauname 0. Liekanos, perskaitytos iš apačios į viršų, sudaro dvejetainį skaičių.');
+
+const IL_B015 = iS(640, 170, Array.from({ length: 16 }, (_, n) => { const x = 14 + (n % 8) * 78, y = 14 + Math.floor(n / 8) * 76; return iB(x, y, 70, 30, String(n), 'f-n', 'lb') + iB(x, y + 30, 70, 34, n.toString(2).padStart(4, '0'), n & 1 ? 'f-b' : 'f-c', 'mono'); }).join(''), 'Skaičiai nuo 0 iki 15 dvejetaine sistema');
+ilPut('g7c', 'Skaičiuojame dvejetainiu', IL_B015, 'Keturi bitai užrašo 16 skirtingų reikšmių: nuo 0000 iki 1111.');
+
+const IL_NBITS = iS(600, 210, [[1, 2], [2, 4], [3, 8], [4, 16], [8, 256]].map(([n, v], i) => { const w = 20 + Math.log2(v) * 38; return iT(70, 34 + i * 38, `${n} ${n === 1 ? 'bitas' : n < 10 && n > 1 ? 'bitai' : 'bitų'}`, '', 'end') + iR(84, 16 + i * 38, w, 26, i === 4 ? 'f-v' : 'f-b', 6) + iT(94 + w, 34 + i * 38, `2${'¹²³⁴⁸'[i]} = ${v} reikšmių`, 'lb', 'start'); }).join(''), 'Kiek reikšmių telpa į n bitų');
+ilPut('g7c', 'Kiek reikšmių telpa', IL_NBITS, 'Pridėjus vieną bitą, galimų reikšmių skaičius padvigubėja: n bitų – 2ⁿ reikšmių.');
+
+const IL_BADD = iS(420, 200, `${iT(60, 30, 'pernaša', 'lb', 'end')}${['1', '1', '', ''].map((c, i) => c ? iT(130 + i * 50, 30, c, 'tr') : '').join('')}
+  ${['0', '1', '1', '0'].map((c, i) => iT(130 + i * 50, 66, c, 'big')).join('')}${iT(320, 66, '(6)', 'lb', 'start')}
+  ${iT(90, 106, '+', 'big')}${['0', '1', '1', '1'].map((c, i) => iT(130 + i * 50, 106, c, 'big')).join('')}${iT(320, 106, '(7)', 'lb', 'start')}
+  ${iL(95, 122, 300, 122)}${['1', '1', '0', '1'].map((c, i) => iT(130 + i * 50, 156, c, 'big tb')).join('')}${iT(320, 156, '(13)', 'lb', 'start')}
+  ${iT(210, 190, '1 + 1 = 10₂: rašome 0, 1 perkeliame', 'lb')}`, 'Dvejetainė sudėtis su pernaša');
+ilPut('g7c', 'Dvejetainė sudėtis', IL_BADD, 'Sudedama stulpeliais iš dešinės, kaip ir dešimtainėje sistemoje: 1 + 1 = 10, todėl 1 perkeliamas į kitą stulpelį.');
+
+const IL_HEX = iS(560, 180, `${iB(40, 20, 200, 40, '1010', 'f-b', 'mono big')}${iB(260, 20, 200, 40, '1111', 'f-v', 'mono big')}
+  ${iA(140, 62, 140, 96)}${iA(360, 62, 360, 96)}${iB(100, 98, 80, 40, 'A', 'f-b', 'big')}${iB(320, 98, 80, 40, 'F', 'f-v', 'big')}
+  ${iT(140, 162, '10', 'lb')}${iT(360, 162, '15', 'lb')}${iT(500, 124, 'AF₁₆ = 175₁₀', 'tt')}`, 'Šešioliktainė sistema: 4 bitai – vienas skaitmuo');
+ilMany([['g7c', 'Šešioliktainė sistema'], ['g7c', 'Kitos pozicinės sistemos']], IL_HEX, 'Kiekvieną 4 bitų grupę atitinka vienas šešioliktainis skaitmuo (0–9, A–F). Todėl šešioliktaine sistema patogu trumpai užrašyti baitus.');
+
+const IL_UNITS = iS(660, 150, [['bitas', '0 arba 1'], ['baitas', '8 bitai'], ['KiB', '1024 B'], ['MiB', '1024 KiB'], ['GiB', '1024 MiB'], ['TiB', '1024 GiB']].map(([a, b], i) => iB(10 + i * 108, 30 + (5 - i) * 0, 92, 46, a, ['f-n', 'f-b', 'f-c', 'f-g', 'f-y', 'f-v'][i]) + iT(56 + i * 108, 100, b, 'lb') + (i < 5 ? iA(103 + i * 108, 53, 117 + i * 108, 53) : '')).join('') + iT(330, 138, 'Dažnai sakoma KB, MB, GB; tiksliai 1 KB = 1000 B, 1 KiB = 1024 B', 'lb'), 'Informacijos kiekio vienetai');
+ilMany([['g5c', 'Atminties matavimo vienetai'], ['i4', 'Informacijos kiekio vienetai'], ['g6c', 'Bitai ir baitai']], IL_UNITS, 'Kiekvienas didesnis vienetas yra 1024 kartus didesnis už ankstesnį (išskyrus baitą – jį sudaro 8 bitai).');
+
+const IL_ASCII = iS(600, 190, `${['L', 'a', 'b', 'a', 's'].map((c, i) => { const k = c.charCodeAt(0); return iB(20 + i * 116, 18, 100, 40, c, 'f-b', 'big') + iA(70 + i * 116, 60, 70 + i * 116, 84) + iB(20 + i * 116, 86, 100, 34, String(k), 'f-y') + iT(70 + i * 116, 146, k.toString(2).padStart(8, '0'), 'mono lb'); }).join('')}${iT(300, 180, 'kiekvienas simbolis – skaičius (kodas), o skaičius – bitai', 'lb')}`, 'Simbolių kodavimas: raidė → kodas → bitai');
+ilMany([['i4', 'Simbolių kodavimas'], ['g7c', 'Simbolių kodavimas'], ['dm4', 'Duomenų tipai ir kodavimas']], IL_ASCII, 'ASCII ir Unicode lentelėse kiekvienas simbolis turi kodą. Lietuviškoms raidėms (ą, č, ę…) reikia Unicode (UTF-8).');
+
+const SMILE = ['00111100', '01000010', '10100101', '10000001', '10100101', '10011001', '01000010', '00111100'];
+const IL_PIX = iS(620, 220, `${SMILE.map((r, y) => [...r].map((b, x) => `<rect x="${20 + x * 24}" y="${10 + y * 24}" width="24" height="24" class="${b === '1' ? 'f-ink' : 'f-n'}" rx="0"/>`).join('')).join('')}
+  ${iA(225, 106, 280, 106)}${SMILE.map((r, y) => iT(300, 28 + y * 24, r, 'mono', 'start')).join('')}${iT(500, 90, '8 × 8 = 64 taškai', 'lb')}${iT(500, 110, '1 bitas taškui', 'lb')}${iT(500, 130, '= 8 baitai', 'lb')}`, 'Paveikslas iš taškų: kiekvienas taškas užkoduojamas bitu');
+ilMany([['g6c', 'Kaip užkoduojamas tekstas'], ['g5e', 'Piešiniai kompiuteriu']], IL_PIX, 'Taškinis paveikslas – taškų (pikselių) tinklelis. Juodai baltam paveikslui užtenka 1 bito taškui; spalvotam reikia daugiau (pvz., 24 bitų).');
+
+const IL_IMGSZ = iS(640, 170, `${iR(20, 20, 160, 92, 'f-c')}${iT(100, 72, '1920 × 1080', 'tt')}${iT(100, 132, 'taškų', 'lb')}
+  ${iT(205, 72, '×', 'big')}${iB(230, 46, 120, 46, '24 bitai', 'f-y')}${iT(290, 112, 'spalvai (RGB)', 'lb')}${iT(375, 72, '=', 'big')}
+  ${iB(400, 34, 220, 70, '', 'f-b')}${iT(510, 62, '49 766 400 bitų', '')}${iT(510, 88, '≈ 5,9 MiB', 'tt')}${iT(320, 160, 'dydis = plotis × aukštis × spalvos gylis (bitais)', 'lb')}`, 'Nesuspausto paveikslo dydžio skaičiavimas');
+ilMany([['i1', 'Skiriamoji geba ir failo dydis'], ['g9a', 'Raiška ir dydis'], ['g7c', 'Paveikslų ir garso dydis']], IL_IMGSZ, 'Nesuspaustas Full HD paveikslas: 1920 · 1080 · 24 = 49 766 400 bitų = 6 220 800 baitų ≈ 5,9 MiB.');
+
+const wave = (x0, y0, w, a) => Array.from({ length: 61 }, (_, i) => `${i ? 'L' : 'M'}${x0 + i * w / 60} ${y0 - a * Math.sin(i / 60 * Math.PI * 3)}`).join(' ');
+const IL_SND = iS(640, 220, `${iL(30, 110, 610, 110, 'ln')}${iP(wave(40, 110, 560, 70), 'ln wv')}
+  ${Array.from({ length: 21 }, (_, i) => { const x = 40 + i * 28, v = 70 * Math.sin(i * 28 / 560 * Math.PI * 3), q = Math.round(v / 17.5) * 17.5; return `<rect x="${x - 5}" y="${Math.min(110, 110 - q)}" width="10" height="${Math.abs(q) || 1}" rx="0" class="f-b"/>` + iC(x, 110 - v, 4, 'f-y'); }).join('')}
+  ${iT(40, 206, 'diskretizavimo dažnis – kiek matavimų per sekundę (pvz., 44 100 Hz)', 'lb', 'start')}${iT(40, 22, 'bitų gylis – kiek tikslių lygių turi kiekvienas matavimas', 'lb', 'start')}`, 'Garso bangos diskretizavimas');
+ilMany([['i1', 'Garsas skaitmeniniu pavidalu'], ['g7g', 'Kaip garsas tampa skaičiais']], IL_SND, 'Tolydi banga (linija) matuojama reguliariais tarpais (taškai), o kiekvienas matavimas suapvalinamas iki artimiausio lygio (stulpeliai).');
+
+const IL_SNDSZ = iS(660, 150, `${[['44 100', 'matavimų per s'], ['16', 'bitų matavimui'], ['2', 'kanalai (stereo)'], ['60', 'sekundžių']].map(([a, b], i) => iB(10 + i * 130, 30, 100, 44, a, ['f-b', 'f-y', 'f-c', 'f-g'][i]) + iT(60 + i * 130, 96, b, 'lb') + iT(122 + i * 130, 58, i < 3 ? '×' : '=', 'big')).join('')}
+  ${iB(530, 22, 124, 60, '', 'f-v')}${iT(592, 48, '84 672 000 b', 'lb')}${iT(592, 70, '≈ 10 MiB', 'tt')}${iT(330, 136, 'dydis = dažnis × bitų gylis × kanalai × trukmė', 'lb')}`, 'Nesuspausto garso failo dydžio skaičiavimas');
+ilPut('g7g', 'Kiek vietos užima garsas', IL_SNDSZ, 'Viena minutė CD kokybės stereo garso užima apie 10 MiB. MP3 tą patį įrašą suspaudžia maždaug 10 kartų.');
+
+const IL_VID = iS(640, 200, `${[0, 1, 2, 3, 4].map(i => iR(20 + i * 86, 30, 76, 56, 'f-n', 4) + iC(44 + i * 86 + i * 6, 70 - i * 6, 9, 'f-r')).join('')}<rect x="14" y="20" width="440" height="76" rx="6" class="film"/>
+  ${iT(237, 118, 'kadrai keičiasi 24–60 kartų per sekundę (fps)', 'lb')}
+  ${iR(480, 20, 150, 84, 'f-v', 2)}${iR(480, 62, 75, 42, 'f-c', 2)}${iR(480, 82, 50, 22, 'f-y', 2)}${iT(555, 42, '4K 3840×2160', 'lb')}${iT(517, 76, 'Full HD', 'lb')}${iT(505, 97, 'HD', 'lb')}
+  ${iT(320, 160, 'dydis ≈ bitų sparta × trukmė', 'tt')}${iT(320, 184, 'pvz., 8 Mb/s × 60 s = 480 Mb = 60 MB', 'lb')}`, 'Vaizdo įrašas: kadrai, raiška ir bitų sparta');
+ilMany([['i1', 'Vaizdo įrašai'], ['g7g', 'Vaizdo įrašas']], IL_VID, 'Vaizdo įrašas – greitai keičiami kadrai. Raiška nurodo kadro dydį, o bitų sparta – kiek duomenų tenka vienai sekundei.');
+
+// ---------- Glaudinimas ----------
+const IL_RLE = iS(640, 170, `${[...'AAAABBBCCD'].map((c, i) => iB(14 + i * 40, 20, 36, 40, c, { A: 'f-b', B: 'f-g', C: 'f-y', D: 'f-v' }[c], 'mono')).join('')}${iT(470, 46, '10 simbolių', 'lb', 'start')}
+  ${iA(210, 66, 210, 96)}${['4A', '3B', '2C', '1D'].map((c, i) => iB(110 + i * 54, 100, 48, 40, c, { A: 'f-b', B: 'f-g', C: 'f-y', D: 'f-v' }[c[1]], 'mono')).join('')}${iT(340, 126, '8 simboliai', 'lb', 'start')}
+  ${iT(320, 164, 'RLE: vietoje pasikartojančių simbolių rašomas kiekis ir simbolis', 'lb')}`, 'RLE glaudinimas');
+ilMany([['g8c', 'Glaudinimas RLE'], ['g6c', 'Glaudinimas be nuostolių'], ['dm4', 'Glaudinimas be nuostolių']], IL_RLE, 'RLE gerai suspaudžia duomenis su ilgomis vienodų simbolių sekomis (pvz., paprastus piešinius), o atkūrus gaunama lygiai tas pats.');
+
+const IL_LOSS = iS(640, 230, `${iT(320, 22, 'be nuostolių (ZIP, PNG, FLAC)', 'tt')}${icDoc(30, 36, 'f-b')}${iA(70, 56, 140, 56)}${iB(146, 38, 90, 36, 'ZIP', 'f-n')}${iA(240, 56, 310, 56)}${iB(316, 38, 110, 36, 'mažesnis', 'f-g')}${iA(430, 56, 500, 56)}${icDoc(510, 36, 'f-b')}${iT(590, 62, '= tas pats', 'lb')}
+  ${iT(320, 132, 'su nuostoliais (JPG, MP3, MP4)', 'tt')}${icDoc(30, 146, 'f-b')}${iA(70, 166, 140, 166)}${iB(146, 148, 90, 36, 'JPG', 'f-n')}${iA(240, 166, 310, 166)}${iB(316, 148, 110, 36, 'daug mažesnis', 'f-y')}${iA(430, 166, 500, 166)}${icDoc(510, 146, 'f-y')}${iT(592, 172, '≈ panašus', 'lb')}
+  ${iT(320, 218, 'dalis smulkmenų, kurių beveik nepastebime, išmetama visam laikui', 'lb')}`, 'Glaudinimas be nuostolių ir su nuostoliais');
+ilMany([['g6c', 'Glaudinimas'], ['g8c', 'Glaudinimas: kas su nuostoliais'], ['dm4', 'Glaudinimas su nuostoliais'], ['i1', 'Suspaudimas ir formatų parinkimas']], IL_LOSS, 'Tekstui, programoms ir lentelėms – tik be nuostolių. Nuotraukoms, muzikai ir vaizdo įrašams dažniausiai renkamasi su nuostoliais.');
+
+const IL_PAR = iS(620, 190, `${iT(20, 28, 'siunčiama', 'lb', 'start')}${[1, 0, 1, 1, 0, 0, 1].map((b, i) => iB(100 + i * 50, 10, 44, 34, String(b), 'f-b', 'mono')).join('')}${iB(460, 10, 44, 34, '0', 'f-y', 'mono')}${iT(520, 32, 'lyginumo bitas', 'lb', 'start')}
+  ${iT(300, 68, 'vienetų: 4 – lyginis skaičius, todėl lyginumo bitas 0', 'lb')}
+  ${iT(20, 116, 'gauta', 'lb', 'start')}${[1, 0, 0, 1, 0, 0, 1].map((b, i) => iB(100 + i * 50, 98, 44, 34, String(b), i === 2 ? 'f-r' : 'f-b', 'mono')).join('')}${iB(460, 98, 44, 34, '0', 'f-y', 'mono')}
+  ${iT(300, 160, 'vienetų: 3 – nelyginis! Gavėjas supranta, kad įvyko klaida', 'tt')}`, 'Lyginumo bitas klaidai aptikti');
+ilPut('g6c', 'Klaidos perduodant duomenis', IL_PAR, 'Lyginumo bitas papildo duomenis taip, kad vienetų būtų lyginis skaičius. Jei pasikeičia vienas bitas, gavėjas tai pastebi.');
+
+// ---------- Šifravimas ----------
+const AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const IL_CAES = iS(640, 180, `${iT(20, 40, 'atviras', 'lb', 'start')}${[...AB.slice(0, 12)].map((c, i) => iB(90 + i * 44, 20, 40, 32, c, 'f-n', 'mono')).join('')}
+  ${[...AB.slice(0, 12)].map((c, i) => iA(110 + i * 44, 54, 110 + i * 44, 84)).join('')}
+  ${iT(20, 108, 'šifras', 'lb', 'start')}${[...AB.slice(0, 12)].map((c, i) => iB(90 + i * 44, 88, 40, 32, AB[(i + 3) % AB.length], 'f-b', 'mono')).join('')}
+  ${iT(320, 150, 'raktas = 3: kiekviena raidė pakeičiama 3 vietomis toliau esančia', 'lb')}${iT(320, 172, 'pvz., KATE → NDWH', 'mono')}`, 'Cezario šifras su raktu 3');
+ilMany([['i6', 'Cezario šifras'], ['g10c', 'Cezario šifras'], ['g8b', 'Simboliai ir Cezario šifras'], ['dm4', 'Klasikiniai šifravimo metodai']], IL_CAES, 'Cezario šifre visos raidės pastumiamos tiek pat pozicijų. Iššifruojama pastumiant atgal. Raktų mažai, todėl šifrą lengva nulaužti išbandžius visus.');
+
+const IL_SYM = iS(640, 170, `${icPer(20, 40)}${iT(34, 100, 'Ona', 'lb')}${icDoc(70, 40, 'f-n')}${icKey(110, 52, 'f-y')}${iA(155, 60, 230, 60)}
+  ${iB(236, 40, 168, 40, '🔒 x7#Qp!2…', 'f-v', 'mono')}${iT(320, 104, 'perduodama tinklu', 'lb')}${iA(410, 60, 486, 60)}${icKey(490, 52, 'f-y')}${icDoc(536, 40, 'f-n')}${icPer(585, 40)}${iT(599, 100, 'Jonas', 'lb')}
+  ${iT(320, 146, 'simetrinis šifravimas: tas pats raktas užrakina ir atrakina (pvz., AES)', 'tt')}`, 'Simetrinis šifravimas');
+const IL_ASYM = iS(640, 200, `${icPer(20, 40)}${iT(34, 100, 'Ona', 'lb')}${icDoc(70, 40, 'f-n')}${icKey(110, 52, 'f-g')}${iT(130, 36, 'Jono viešasis', 'lb')}${iA(155, 60, 230, 60)}
+  ${iB(236, 40, 168, 40, '🔒 x7#Qp!2…', 'f-v', 'mono')}${iA(410, 60, 486, 60)}${icKey(490, 52, 'f-r')}${iT(510, 36, 'Jono privatusis', 'lb')}${icDoc(536, 40, 'f-n')}${icPer(585, 40)}${iT(599, 100, 'Jonas', 'lb')}
+  ${iT(320, 140, 'viešasis raktas – visiems, privatusis – tik savininkui', 'tt')}${iT(320, 166, 'užšifruota viešuoju raktu atrakinama tik privačiuoju (pvz., RSA)', 'lb')}`, 'Asimetrinis šifravimas');
+ilMany([['g8c', 'Simetrinis ir asimetrinis'], ['dm4', 'Simetrinis šifravimas']], IL_SYM, 'Simetrinis šifravimas greitas, bet raktą reikia saugiai perduoti kitai pusei.');
+ilMany([['dm4', 'Asimetrinis šifravimas'], ['g10c', 'Kriptografija']], IL_ASYM, 'Asimetriniam šifravimui nereikia slapta perduoti rakto: užtenka žinoti gavėjo viešąjį raktą.');
+
+const IL_HASH = iS(640, 190, `${[['slaptas123', 'ef92…a1c4'], ['slaptas124', '3b0d…77e9'], ['ilgas dokumentas…', 'c51f…0b28']].map(([a, b], i) => iB(20, 18 + i * 52, 190, 38, a, 'f-n', 'mono') + iA(214, 37 + i * 52, 262, 37 + i * 52) + iB(266, 18 + i * 52, 120, 38, 'maiša', 'f-v') + iA(390, 37 + i * 52, 438, 37 + i * 52) + iB(442, 18 + i * 52, 180, 38, b, 'f-b', 'mono')).join('')}
+  ${iT(320, 182, 'vienodo ilgio rezultatas; mažas pakeitimas – visai kitas; atgal atkurti neįmanoma', 'lb')}`, 'Maišos funkcija');
+ilPut('g10c', 'Maišos funkcijos', IL_HASH, 'Svetainės saugo ne slaptažodį, o jo maišos reikšmę. Prisijungiant įvesto slaptažodžio maiša palyginama su išsaugota.');
+
+const IL_SIGN = iS(660, 200, `${icDoc(20, 30, 'f-n')}${iA(58, 50, 100, 50)}${iB(104, 32, 90, 36, 'maiša', 'f-v')}${iA(198, 50, 240, 50)}${iB(244, 32, 150, 36, '+ privatusis 🔑', 'f-r')}${iA(398, 50, 440, 50)}${iB(444, 32, 120, 36, 'parašas', 'f-y')}
+  ${iT(330, 104, 'gavėjas: viešuoju raktu patikrina parašą ir palygina maišas', 'lb')}${iB(70, 124, 520, 40, 'sutampa → dokumentas nepakeistas ir pasirašė savininkas', 'f-g')}`, 'Skaitmeninis parašas');
+ilPut('g10c', 'Skaitmeninis parašas', IL_SIGN, 'Parašas sukuriamas privačiuoju raktu, o patikrinamas viešuoju. Taip įrodoma, kas pasirašė ir kad dokumentas nepakeistas.');
+
+const IL_CIA = iS(640, 230, `${iP('M150 30 L270 200 L30 200 Z', 'f-n')}${iC(150, 36, 26, 'f-b')}${iC(270, 196, 26, 'f-g')}${iC(30, 196, 26, 'f-y')}${iT(150, 42, 'K')}${iT(270, 202, 'V')}${iT(30, 202, 'P')}${iT(150, 150, 'saugumas', 'tt')}
+  ${[['K', 'Konfidencialumas', 'mato tik tie, kam leista', 'f-b'], ['V', 'Vientisumas', 'duomenys nepakeisti be leidimo', 'f-g'], ['P', 'Prieinamumas', 'pasiekiami, kai reikia', 'f-y']].map(([k, a, b, c], i) => iC(340, 50 + i * 62, 14, c) + iT(340, 55 + i * 62, k, 'lb') + iT(364, 48 + i * 62, a, '', 'start') + iT(364, 68 + i * 62, b, 'lb', 'start')).join('')}`, 'Informacijos saugumo triada');
+ilPut('g10g', 'Saugumo triada', IL_CIA, 'Kiekviena ataka pažeidžia bent vieną iš trijų savybių: paslaptį (konfidencialumą), teisingumą (vientisumą) arba pasiekiamumą.');
+const IL_CGOAL = iS(640, 130, [['Konfidencialumas', 'paslaptį perskaito tik gavėjas', 'f-b'], ['Vientisumas', 'pastebimas bet koks pakeitimas', 'f-g'], ['Autentiškumas', 'žinome, kas siuntė', 'f-y'], ['Neišsiginamumas', 'siuntėjas negali išsiginti', 'f-v']].map(([a, b, c], i) => iB(8 + i * 158, 20, 150, 46, a, c) + iT(83 + i * 158, 90, b.split(' ').slice(0, 2).join(' '), 'lb') + iT(83 + i * 158, 106, b.split(' ').slice(2).join(' '), 'lb')).join(''), 'Kriptografijos tikslai');
+ilPut('g10c', 'Kriptografijos tikslai', IL_CGOAL, 'Šifravimas saugo paslaptį, maišos funkcijos – vientisumą, o skaitmeninis parašas – autentiškumą ir neišsiginamumą.');
+
+const IL_321 = iS(640, 190, `${[['3', 'kopijos', 'originalas + 2 atsarginės'], ['2', 'skirtingos laikmenos', 'pvz., kompiuteris ir išorinis diskas'], ['1', 'kitoje vietoje', 'pvz., debesyje']].map(([n, a, b], i) => iC(80 + i * 210, 60, 40, ['f-b', 'f-g', 'f-y'][i]) + iT(80 + i * 210, 72, n, 'big') + iT(80 + i * 210, 128, a, '') + iT(80 + i * 210, 152, b, 'lb')).join('')}`, 'Atsarginių kopijų taisyklė 3–2–1');
+ilMany([['g10g', 'Atsarginės kopijos'], ['i6', 'Atsarginės kopijos']], IL_321, 'Jei sugenda diskas ar kompiuterį užkrečia išpirkos programa, duomenis atkursite iš kitos kopijos.');
+
+const IL_PHISH = iS(660, 270, `${iR(20, 10, 400, 250, 'f-n', 10)}${iR(20, 10, 400, 34, 'f-b', 10)}${iT(36, 32, 'Nuo: Banko aptarnavimas &lt;info@bankas-lt.co&gt;', 'lb', 'start')}
+  ${iT(36, 68, 'Tema: SKUBU! Jūsų paskyra bus užblokuota', '', 'start')}${iT(36, 100, 'Gerbiamas kliente,', 'lb', 'start')}${iT(36, 120, 'per 24 val. patvirtinkite duomenis, kitaip', 'lb', 'start')}${iT(36, 138, 'paskyra bus panaikinta.', 'lb', 'start')}
+  ${iB(36, 156, 200, 34, 'Patvirtinti duomenis', 'f-r')}${icDoc(36, 206, 'f-y')}${iT(78, 232, 'saskaita.zip.exe', 'lb', 'start')}
+  ${[[1, 26, 'keistas siuntėjo adresas'], [2, 64, 'skubinimas, grasinimai'], [3, 172, 'nuoroda veda kitur'], [4, 226, 'įtartinas priedas']].map(([n, y, s]) => iC(436, y, 12, 'f-r') + iT(436, y + 5, String(n), 'lb tr') + iL(424, y, 410, y, 'ln') + iT(456, y + 5, s, 'lb', 'start')).join('')}`, 'Sukčiavimo laiško požymiai');
+ilMany([['i6', 'Sukčiavimo laiškų požymiai'], ['g6d', 'Kaip atpažinti apgaulę'], ['g10g', 'Socialinė inžinerija'], ['i6', 'Socialinė inžinerija'], ['dm9', 'Socialinė inžinerija']], IL_PHISH, 'Prieš spausdami nuorodą, užveskite ant jos pelę ir pažiūrėkite tikrąjį adresą. Bankas niekada neprašo slaptažodžio el. paštu.');
+
+const IL_AUTH = iS(640, 150, `${[['Identifikavimas', 'Kas tu esi?', 'įvedi vardą', 'f-b'], ['Autentifikavimas', 'Įrodyk!', 'slaptažodis, kodas', 'f-y'], ['Autorizavimas', 'Ką gali daryti?', 'teisės', 'f-g']].map(([a, b, c, k], i) => iB(10 + i * 215, 30, 190, 46, a, k) + iT(105 + i * 215, 100, b, '') + iT(105 + i * 215, 122, c, 'lb') + (i < 2 ? iA(202 + i * 215, 53, 223 + i * 215, 53) : '')).join('')}`, 'Prisijungimo trys žingsniai');
+ilPut('i6', 'Prisijungimas: trys sąvokos', IL_AUTH, 'Pirmiausia sistema sužino, kas jungiasi, tada patikrina, ar tai tikrai jis, ir galiausiai nusprendžia, ką jam leisti.');
+const IL_2FA = iS(640, 170, `${[['ką žinai', 'slaptažodis, PIN', 'f-b'], ['ką turi', 'telefonas, raktas', 'f-g'], ['kas esi', 'pirštas, veidas', 'f-y']].map(([a, b, c], i) => iC(110 + i * 210, 56, 40, c) + iT(110 + i * 210, 62, a) + iT(110 + i * 210, 124, b, 'lb')).join('')}${iT(320, 160, 'dviejų veiksnių prisijungimas = du skirtingi veiksniai, pvz., slaptažodis + kodas telefone', 'lb')}`, 'Autentifikavimo veiksniai');
+ilMany([['i6', 'Slaptažodžiai, dviejų veiksnių'], ['dm9', 'Privatumas ir paskyrų apsauga']], IL_2FA, 'Net jei kas nors sužino slaptažodį, be antrojo veiksnio (pvz., telefono) prisijungti nepavyks.');
+
+const IL_PASS = iS(640, 190, `${[['katinas', 'silpnas', 'f-r', 90], ['Katinas2024', 'vidutinis', 'f-y', 230], ['mėlynas-dramblys-šoka-7!', 'stiprus', 'f-g', 400]].map(([p, l, c, w], i) => iT(20, 38 + i * 52, p, 'mono', 'start') + iR(300, 22 + i * 52, w * .62, 24, c, 12) + iT(310 + w * .62, 40 + i * 52, l, 'lb', 'start')).join('')}${iT(320, 180, 'ilgis svarbiausias: kiekvienas papildomas simbolis daug kartų padidina variantų skaičių', 'lb')}`, 'Slaptažodžio stiprumas');
+ilPut('g10g', 'Slaptažodžių atakos', IL_PASS, 'Žodyno ataka greitai atspėja įprastus žodžius su metais. Ilga frazė iš kelių atsitiktinių žodžių yra ir stipri, ir lengvai įsimenama.');
+
+const IL_HTTPS = iS(640, 200, `${icMon(20, 30)}${iT(48, 100, 'naršyklė', 'lb')}${icSrv(570, 26)}${iT(593, 100, 'serveris', 'lb')}
+  ${iT(320, 26, 'http:// – duomenys keliauja atviru tekstu', 'lb')}${iA(90, 46, 560, 46, '', 'bad')}${iT(320, 64, 'slaptazodis=katinas', 'mono tr')}
+  ${iR(90, 112, 470, 36, 'f-g', 18)}${icLock(300, 112)}${iT(320, 172, 'https:// – šifruotas ryšys, sertifikatas patvirtina svetainę', 'lb')}${iT(200, 136, 'x7#Qp!2…', 'mono lb')}${iT(450, 136, '…9f$Lk', 'mono lb')}`, 'HTTP ir HTTPS');
+ilMany([['i6', 'HTTPS ir sertifikatai'], ['g6g', 'Spynelė ir https']], IL_HTTPS, 'Spynelė rodo, kad ryšys šifruotas, bet negarantuoja, kad svetainė sąžininga – vis tiek tikrinkite adresą.');
+
+const IL_URL = iS(680, 150, `${[['https://', 'protokolas', 'f-g'], ['www.pavyzdys.lt', 'domenas', 'f-b'], ['/mokykla/', 'kelias', 'f-y'], ['puslapis.html', 'failas', 'f-c'], ['?q=1', 'parametrai', 'f-v'], ['#dalis', 'žymė', 'f-r']].map(([a, b, c], i, arr) => { const x = 10 + arr.slice(0, i).reduce((s, v) => s + v[0].length * 9.4 + 14, 0), w = a.length * 9.4 + 10; return iR(x, 30, w, 40, c, 4) + iT(x + w / 2, 55, a, 'mono') + iT(x + w / 2, 96, b, 'lb'); }).join('')}${iT(340, 136, 'pagrindinis domenas: .lt – Lietuva', 'lb')}`, 'URL adreso dalys');
+ilMany([['i4', 'URL dalys'], ['g6g', 'Tinklalapio adresas'], ['i4', 'URL ir IP adresai']], IL_URL, 'Pagal domeną naršyklė suranda serverį, o kelias ir failas nurodo konkretų puslapį tame serveryje.');
+
+const IL_DNS = iS(640, 220, `${icMon(20, 80)}${iT(48, 150, 'naršyklė', 'lb')}${icSrv(300, 10)}${iT(323, 78, 'DNS serveris', 'lb')}${icSrv(570, 120)}${iT(636, 190, 'svetainės serveris', 'lb', 'end')}
+  ${iA(84, 86, 290, 26)}${iT(150, 40, '1. kur pavyzdys.lt?', 'lb')}${iA(290, 48, 84, 104)}${iT(236, 98, '2. IP: 93.184.216.34', 'lb')}${iA(84, 126, 560, 132)}${iT(330, 120, '3. užklausa šiuo IP adresu', 'lb')}${iA(560, 154, 84, 146)}${iT(330, 168, '4. tinklalapis', 'lb')}`, 'DNS: domeno vardas paverčiamas IP adresu');
+ilPut('i4', 'IP adresai ir DNS', IL_DNS, 'Žmonėms patogu įsiminti vardus, kompiuteriams – skaičius. DNS veikia kaip interneto telefonų knyga.');
+
+const IL_CS = iS(640, 170, `${icMon(30, 50)}${iT(58, 122, 'klientas (naršyklė)', 'lb')}${icSrv(560, 46)}${iT(583, 122, 'serveris', 'lb')}
+  ${iA(100, 60, 550, 60, 'užklausa: GET /index.html')}${iA(550, 96, 100, 96, 'atsakymas: HTML, CSS, paveikslai')}${iT(320, 156, 'naršyklė iš gautų failų sudėlioja puslapį', 'lb')}`, 'Klientas ir serveris');
+ilMany([['g6g', 'Serveris ir naršyklė']], IL_CS, 'Kiekvieną kartą atidarius puslapį, naršyklė siunčia užklausą serveriui ir gauna failus, iš kurių piešia puslapį.');
+
+const IL_NETT = iS(640, 220, `${iC(150, 110, 100, 'f-n')}${iC(150, 130, 62, 'f-b')}${iC(150, 154, 26, 'f-y')}${iT(150, 159, 'PAN', 'lb')}${iT(150, 96, 'LAN', '')}${iT(150, 34, 'WAN', '')}
+  ${[['WAN', 'platusis: miestai, šalys, internetas', 'f-n'], ['LAN', 'vietinis: mokykla, namai, biuras', 'f-b'], ['PAN', 'asmeninis: laikrodis, ausinės (~10 m)', 'f-y']].map(([a, b, c], i) => iC(300, 50 + i * 60, 12, c) + iT(322, 48 + i * 60, a, '', 'start') + iT(322, 68 + i * 60, b, 'lb', 'start')).join('')}`, 'Tinklų rūšys pagal dydį');
+ilMany([['i4', 'Tinklų rūšys'], ['i4', 'Tinklai']], IL_NETT, 'Tinklai skirstomi pagal aprėptį: asmeninis (PAN), vietinis (LAN) ir platusis (WAN). Internetas – tinklų tinklas.');
+
+const IL_SPEED = iS(640, 170, `${iB(20, 30, 170, 46, '100 Mb/s', 'f-b')}${iT(105, 100, 'megabitai per sekundę', 'lb')}${iT(235, 60, ': 8 =', 'big')}${iB(282, 30, 170, 46, '12,5 MB/s', 'f-g')}${iT(365, 100, 'megabaitai per sekundę', 'lb')}
+  ${iB(480, 30, 140, 46, '1 GB ≈ 80 s', 'f-y')}${iT(550, 100, '1000 MB : 12,5', 'lb')}${iT(320, 150, 'b – bitas, B – baitas. Interneto greitis nurodomas bitais!', 'tt')}`, 'Duomenų perdavimo sparta');
+ilPut('i4', 'Duomenų perdavimo sparta', IL_SPEED, 'Norėdami apskaičiuoti atsisiuntimo laiką, pirmiausia bitus paverskite baitais (dalinkite iš 8).');
+
+const IL_WL = iS(640, 190, `${icPh(20, 70)}${[[30, 'NFC', '~ kelių cm', 'f-r'], [70, 'Bluetooth', '~ 10 m', 'f-b'], [130, 'Wi-Fi', '~ dešimtys m', 'f-g'], [200, 'Mobilusis 4G/5G', 'kilometrai', 'f-y']].map(([r, a, b, c], i) => `<path d="M${46 + r * .3} ${93 - r * .6} A ${r} ${r} 0 0 1 ${46 + r * .3} ${93 + r * .6}" class="ln wv${i}"/>` + iB(260 + i * 0, 16 + i * 42, 150, 34, a, c) + iT(430, 38 + i * 42, b, 'lb', 'start')).join('')}`, 'Belaidžio ryšio technologijų atstumai');
+ilMany([['i4', 'Belaidžio ryšio technologijos'], ['g9d', 'Belaidžio ryšio technologijos']], IL_WL, 'Kuo didesnis atstumas, tuo daugiau energijos reikia. Todėl laikrodžiui pakanka Bluetooth, o telefonui už miesto – mobiliojo ryšio.');
+
+const IL_IOT = iS(640, 200, `${[['🌡 jutiklis', 'f-y'], ['💡 lemputė', 'f-g'], ['🔔 durų skambutis', 'f-b']].map(([a, c], i) => iB(20, 20 + i * 56, 170, 40, a, c) + iA(194, 40 + i * 56, 262, 98)).join('')}${icCloud(270, 66)}${iT(305, 130, 'debesis / centras', 'lb')}
+  ${iA(350, 96, 450, 96, 'duomenys')}${icPh(460, 70)}${iT(474, 136, 'programėlė', 'lb')}${iA(496, 70, 546, 46)}${iT(560, 30, 'valdymas,', 'lb', 'start')}${iT(560, 46, 'automatika', 'lb', 'start')}`, 'Daiktų internetas');
+ilMany([['i4', 'Daiktų internetas'], ['g9m', 'Kas toliau: daiktų internetas'], ['g7f', 'Išmanieji įrenginiai aplink mus']], IL_IOT, 'Daiktai su jutikliais siunčia duomenis per internetą, o telefonu juos galima stebėti ir valdyti. Kiekvienas toks įrenginys – ir galimas saugumo pavojus.');
+
+const IL_CLOUD = iS(640, 200, `${icCloud(255, 20, 'f-c')}${iT(305, 54, 'debesis', '')}${[['📄 dokumentai', 30], ['🖼 nuotraukos', 240], ['✉ el. paštas', 450]].map(([a, x]) => iB(x, 150, 160, 34, a, 'f-n')).join('')}
+  ${icMon(40, 40)}${icPh(560, 40)}${iA(100, 66, 250, 56, 'sinchronizuoja')}${iA(556, 64, 365, 56)}${iA(300, 78, 110, 148)}${iA(310, 82, 320, 146)}${iA(320, 78, 520, 148)}`, 'Debesų paslaugos');
+ilMany([['i5', 'Debesų paslaugos'], ['g6d', 'Debesų technologijos'], ['g8a', 'Darbas debesyje'], ['g8a', 'Debesų paslaugos'], ['dm5', 'Duomenų šaltiniai ir debesija']], IL_CLOUD, 'Failai saugomi nuotoliniuose serveriuose, todėl pasiekiami iš bet kurio įrenginio. Reikia interneto ir pasitikėjimo paslaugos teikėju.');
+
+const IL_SYNC = iS(640, 200, `${iL(80, 60, 600, 60)}${iL(80, 150, 600, 150)}${iT(20, 50, 'sinchroninis', 'lb', 'start')}${iT(20, 140, 'asinchroninis', 'lb', 'start')}
+  ${iR(160, 40, 340, 40, 'f-g', 20)}${iT(330, 66, 'vaizdo pamoka – visi dalyvauja tuo pačiu metu')}
+  ${iC(140, 150, 10, 'f-b')}${iT(140, 180, 'parašė 9:00', 'lb')}${iC(380, 150, 10, 'f-y')}${iT(380, 180, 'atsakė 15:30', 'lb')}${iC(560, 150, 10, 'f-b')}${iT(560, 180, 'perskaitė rytoj', 'lb')}${iA(152, 140, 368, 140)}${iA(392, 140, 548, 140)}`, 'Sinchroninis ir asinchroninis bendravimas');
+ilMany([['i5', 'Sinchroninis ir asinchroninis'], ['g9d', 'Sinchroninis ir asinchroninis'], ['dm8', 'Sinchroninės ir asinchroninės']], IL_SYNC, 'Sinchroniškai bendraujama realiu laiku (skambutis, vaizdo pamoka), asinchroniškai – kiekvienas atsako, kai patogu (el. paštas, forumas).');
+
+const IL_SHARE = iS(640, 210, `${iR(200, 20, 240, 170, 'f-n', 8)}${[0, 1, 2, 3, 4, 5].map(i => iL(220, 50 + i * 22, 420 - (i % 3) * 30, 50 + i * 22)).join('')}<rect x="300" y="66" width="2" height="18" class="f-r"/><rect x="250" y="110" width="2" height="18" class="f-b"/>
+  ${[['Redaguoti', 'keičia tekstą', 'f-r', 30], ['Komentuoti', 'tik pastabos', 'f-b', 100], ['Peržiūrėti', 'tik skaito', 'f-g', 170]].map(([a, b, c, y]) => icPer(30, y - 20, c) + iT(70, y - 2, a, '', 'start') + iT(70, y + 16, b, 'lb', 'start') + iL(160, y, 196, y)).join('')}
+  ${iT(540, 90, 'suteikite tik', 'lb')}${iT(540, 108, 'tiek teisių,', 'lb')}${iT(540, 126, 'kiek reikia', 'lb')}`, 'Dalijimosi teisės bendrame dokumente');
+ilMany([['i5', 'Dalijimosi teisės'], ['i5', 'Bendro darbo įrankiai'], ['g9d', 'Darbas komandoje internete'], ['i5', 'Dalijimasis informacija']], IL_SHARE, 'Bendrame dokumente keli žmonės gali dirbti vienu metu. Teisės nustato, kas gali keisti, komentuoti ar tik skaityti.');
+
+const IL_FOOT = iS(640, 200, `${[['🔍 paieškos', 110, 50], ['👍 patiktukai', 530, 50], ['📍 vieta', 110, 150], ['📷 nuotraukos', 530, 150]].map(([a, x, y]) => iL(320, 100, x, y + 17)).join('')}${icPer(306, 76, 'f-b')}${[['🔍 paieškos', 110, 50], ['👍 patiktukai', 530, 50], ['📍 vieta', 110, 150], ['📷 nuotraukos', 530, 150]].map(([a, x, y]) => iB(x - 75, y, 150, 34, a, 'f-y')).join('')}${iT(320, 30, 'skaitmeninis pėdsakas', 'tt')}`, 'Skaitmeninis pėdsakas');
+ilMany([['i5', 'Netiketas ir skaitmeninis pėdsakas'], ['i5', 'Grupinis projektas ir skaitmeninė']], IL_FOOT, 'Viskas, ką darome internete, palieka pėdsaką. Jį gali matyti kiti, ir jis išlieka ilgai – net ištrynus įrašą.');
+
+const IL_MAIL = iS(640, 260, `${iR(20, 10, 440, 240, 'f-n', 10)}${[['Kam:', 'mokytoja@mokykla.lt', 30], ['Kopija:', 'klases.vadove@mokykla.lt', 62], ['Tema:', 'Namų darbas – Jonas P., 6B', 94]].map(([a, b, y]) => iT(36, y + 16, a, 'lb', 'start') + iR(100, y, 344, 26, 'f-b', 4) + iT(110, y + 18, b, 'mono', 'start')).join('')}
+  ${iT(36, 150, 'Laba diena,', '', 'start')}${iT(36, 172, 'siunčiu namų darbą. Ačiū!', 'lb', 'start')}${iT(36, 198, 'Jonas', 'lb', 'start')}${icDoc(380, 160, 'f-y')}${iT(396, 218, 'priedas', 'lb')}
+  ${[['adresatas', 43], ['gauna kopiją', 75], ['trumpai apie ką', 107], ['pasisveikinimas', 146], ['parašas', 194]].map(([s, y]) => iL(464, y, 490, y) + iT(498, y + 5, s, 'lb', 'start')).join('')}`, 'Elektroninio laiško dalys');
+ilMany([['g5d', 'El. laiško dalys'], ['g5d', 'Elektroninis paštas'], ['i5', 'El. laiško ir vaizdo pamokos etiketas']], IL_MAIL, 'Tema padeda gavėjui suprasti laišką dar jo neatidarius. Mandagus laiškas turi pasisveikinimą ir parašą.');
+
+// ===== Teorijos iliustracijos (2): kompiuteris, failai, dokumentai, skaičiuoklė, duomenys, dirbtinis intelektas =====
+
+// ---------- Kompiuteris ----------
+const IL_BOOT = iS(660, 130, [['⚡ maitinimas', 'f-y'], ['BIOS / UEFI', 'f-v'], ['įrangos patikra', 'f-c'], ['OS įkėlimas', 'f-b'], ['prisijungimas', 'f-g']].map(([a, c], i) => iB(6 + i * 132, 30, 118, 44, a, c) + (i < 4 ? iA(125 + i * 132, 52, 137 + i * 132, 52) : '') + iT(65 + i * 132, 100, String(i + 1), 'lb')).join(''), 'Kaip kompiuteris įsijungia');
+ilPut('g5c', 'Kaip kompiuteris įsijungia', IL_BOOT, 'Įjungus kompiuterį, pirmiausia paleidžiama pagrindinės plokštės programa (BIOS/UEFI), ji patikrina įrangą ir iš disko įkelia operacinę sistemą.');
+
+const IL_DEV = iS(660, 200, `${[['Įvesties', 'f-b', ['klaviatūra', 'pelė', 'mikrofonas', 'skaitytuvas']], ['Išvesties', 'f-g', ['ekranas', 'spausdintuvas', 'garsiakalbiai', 'projektorius']], ['Atminties', 'f-y', ['SSD / HDD', 'USB atmintukas', 'atminties kortelė', 'debesis']]].map(([a, c, l], i) => iB(10 + i * 220, 14, 200, 38, a + ' įrenginiai', c) + l.map((t, j) => iT(110 + i * 220, 78 + j * 28, t, 'lb')).join('')).join('')}${iT(330, 194, 'jutiklinis ekranas – ir įvesties, ir išvesties įrenginys', 'lb')}`, 'Kompiuterio įrenginių grupės');
+ilMany([['g5c', 'Kompiuterio įtaisai'], ['g7d', 'Išoriniai įrenginiai']], IL_DEV, 'Įvesties įrenginiais duomenys patenka į kompiuterį, išvesties – iš jo išeina, o atminties įrenginiuose saugomi.');
+
+const IL_MEM = iS(640, 240, `${[['registrai', 'procesoriuje', 'f-r', 120], ['podėlis (cache)', 'procesoriuje', 'f-y', 190], ['RAM', 'kol veikia', 'f-b', 260], ['SSD / HDD', 'išlieka išjungus', 'f-g', 330]].map(([a, b, c, w], i) => iB(290 - w / 2, 14 + i * 50, w, 40, a, c) + iT(480, 38 + i * 50, b, 'lb', 'start')).join('')}
+  ${iA(60, 120, 60, 28)}${iA(60, 120, 60, 212)}${iT(60, 18, 'greičiau, brangiau', 'lb')}${iT(60, 230, 'daugiau vietos', 'lb')}`, 'Atminties hierarchija');
+ilPut('g5c', 'Procesorius ir atmintis', IL_MEM, 'Kuo atmintis arčiau procesoriaus, tuo ji greitesnė, bet mažesnė ir brangesnė. Diskas talpiausias, bet lėčiausias.');
+
+const IL_DIK = iS(640, 150, `${iB(20, 40, 160, 50, '38,5', 'f-n', 'big')}${iT(100, 112, 'duomenys', '')}${iA(186, 65, 226, 65)}${iB(232, 40, 180, 50, 'temperatūra 38,5 °C', 'f-b')}${iT(322, 112, 'informacija', '')}${iA(418, 65, 458, 65)}${iB(464, 40, 160, 50, 'karščiuoja', 'f-g')}${iT(544, 112, 'žinios / sprendimas', '')}${iT(320, 140, 'duomenys įgyja prasmę, kai žinome jų kontekstą', 'lb')}`, 'Duomenys, informacija ir žinios');
+ilPut('g5c', 'Duomenys ir informacija', IL_DIK, 'Pats skaičius nieko nesako. Žinodami, ką jis reiškia, gauname informaciją, o ją suprasdami – galime priimti sprendimą.');
+
+const IL_DT = iS(660, 130, [['Aa', 'tekstas'], ['42', 'skaičius'], ['2026-09-01', 'data'], ['taip / ne', 'loginis'], ['🖼', 'vaizdas'], ['🔊', 'garsas']].map(([a, b], i) => iB(6 + i * 110, 20, 100, 50, a, ['f-b', 'f-g', 'f-y', 'f-v', 'f-c', 'f-r'][i], i === 2 ? 'lb' : '') + iT(56 + i * 110, 96, b, 'lb')).join(''), 'Duomenų rūšys');
+ilMany([['g5c', 'Duomenų rūšys'], ['i3', 'Duomenų tipai']], IL_DT, 'Kompiuteriui visi duomenys – bitai, bet programos juos skirtingai apdoroja: skaičius galima sudėti, tekstą – rikiuoti, datas – lyginti.');
+
+const IL_OS = iS(560, 230, `${[['👤 naudotojas', 'f-n'], ['programos: naršyklė, žaidimai, redaktoriai', 'f-g'], ['operacinė sistema: Windows, macOS, Linux, Android', 'f-b'], ['techninė įranga: procesorius, atmintis, diskas', 'f-y']].map(([a, c], i) => iB(30 + i * 16, 14 + i * 52, 500 - i * 32, 42, a, c)).join('')}`, 'Operacinė sistema tarp programų ir įrangos');
+ilMany([['g9c', 'Operacinė sistema'], ['i4', 'Operacinė sistema ir programinė']], IL_OS, 'Operacinė sistema valdo įrangą ir paskirsto ją programoms: atmintį, procesoriaus laiką, failus, įrenginius.');
+
+const IL_LIC = iS(660, 170, `${iL(30, 60, 630, 60, 'ln thick')}${[['Komercinė', 'perki licenciją', 'f-r'], ['Bandomoji', 'nemokamai ribotą laiką', 'f-y'], ['Nemokama', 'naudoti galima, keisti – ne', 'f-b'], ['Atvirojo kodo', 'galima žiūrėti ir keisti kodą', 'f-g']].map(([a, b, c], i) => iC(80 + i * 170, 60, 14, c) + iT(80 + i * 170, 30, a, '') + iT(80 + i * 170, 100, b.split(' ').slice(0, 2).join(' '), 'lb') + iT(80 + i * 170, 118, b.split(' ').slice(2).join(' '), 'lb')).join('')}${iT(330, 158, 'licencija – sutartis, kuri nurodo, ką su programa galima daryti', 'lb')}`, 'Programinės įrangos licencijos');
+ilMany([['g9c', 'Programinė įranga ir licencijos'], ['g9c', 'Programinės įrangos licencijos']], IL_LIC, 'Net nemokamą programą saugo licencija. Atvirojo kodo programų kodą galima tyrinėti ir tobulinti.');
+
+const IL_CC = iS(660, 150, `${[['BY', 'nurodyk autorių', 'f-g'], ['SA', 'dalinkis ta pačia licencija', 'f-b'], ['NC', 'ne komerciniais tikslais', 'f-y'], ['ND', 'nekeisk kūrinio', 'f-r']].map(([a, b, c], i) => iC(85 + i * 163, 50, 32, c) + iT(85 + i * 163, 57, a, 'big') + iT(85 + i * 163, 108, b.split(' ').slice(0, 2).join(' '), 'lb') + iT(85 + i * 163, 124, b.split(' ').slice(2).join(' '), 'lb')).join('')}`, 'Creative Commons licencijų ženklai');
+ilMany([['i6', 'Autorių teisės'], ['g5a', 'Autorių teisės'], ['i5', 'Patyčios internete ir licencijos'], ['g7g', 'Autorių teisės garsui']], IL_CC, 'Creative Commons licencija leidžia naudoti kūrinį su sąlygomis. Pvz., CC BY-NC reiškia: nurodyk autorių ir nenaudok pelnui.');
+
+const IL_PRN = iS(660, 160, `${[['Rašalinis', 'spalvotos nuotraukos, pigus įrenginys, brangus rašalas', 'f-b'], ['Lazerinis', 'greitas, pigus puslapis, daug teksto', 'f-g'], ['3D', 'sluoksniais spausdina daiktus', 'f-y']].map(([a, b, c], i) => iR(20 + i * 216, 20, 196, 60, c) + iR(50 + i * 216, 30, 136, 18, 'f-n', 3) + iT(118 + i * 216, 72, a, '') + iT(118 + i * 216, 106, b.split(' ').slice(0, 3).join(' '), 'lb') + iT(118 + i * 216, 124, b.split(' ').slice(3).join(' '), 'lb')).join('')}`, 'Spausdintuvų rūšys');
+ilPut('g7d', 'Kaip pasirinkti spausdintuvą', IL_PRN, 'Renkantis svarbu ne tik įrenginio kaina, bet ir vieno puslapio kaina, greitis ir ką dažniausiai spausdinsite.');
+
+const IL_MAL = iS(660, 200, [['🦠 Virusas', 'prisijungia prie failų, plinta juos atidarius', 'f-r'], ['🪱 Kirminas', 'pats plinta tinklu', 'f-y'], ['🐴 Trojos arklys', 'apsimeta naudinga programa', 'f-v'], ['🔒 Išpirkos', 'užšifruoja failus, reikalauja pinigų', 'f-r'], ['👁 Šnipinėjimo', 'slapta renka duomenis', 'f-c'], ['📢 Reklaminė', 'rodo įkyrias reklamas', 'f-n']].map(([a, b, c], i) => { const x = 10 + (i % 3) * 216, y = 14 + Math.floor(i / 3) * 92; return iB(x, y, 204, 38, a, c) + iT(x + 102, y + 60, b.split(' ').slice(0, 3).join(' '), 'lb') + iT(x + 102, y + 76, b.split(' ').slice(3).join(' '), 'lb'); }).join(''), 'Kenkėjiškų programų rūšys');
+ilMany([['g7d', 'Kenkėjiškos programos'], ['i6', 'Grėsmės'], ['g6d', 'Kibernetinės grėsmės']], IL_MAL, 'Apsisaugoti padeda atnaujinimai, antivirusinė programa, atsargumas su priedais ir atsarginės kopijos.');
+
+const IL_FIX = iS(640, 230, `${[['Kas tiksliai neveikia? Kada prasidėjo?', 'f-b'], ['Patikrink laidus, maitinimą, ryšį', 'f-y'], ['Perkrauk programą ar įrenginį', 'f-c'], ['Perskaityk klaidos pranešimą, paieškok', 'f-v'], ['Kreipkis pagalbos, aprašyk problemą', 'f-g']].map(([a, c], i) => iB(30, 6 + i * 44, 420, 32, (i + 1) + '. ' + a, c, 'lb') + (i < 4 ? iA(240, 39 + i * 44, 240, 48 + i * 44) : '')).join('')}${iT(470, 100, 'po kiekvieno žingsnio', 'lb', 'start')}${iT(470, 118, 'patikrink, ar padėjo', 'lb', 'start')}`, 'Techninės problemos sprendimo žingsniai');
+ilMany([['g6d', 'Kai kas nors neveikia'], ['i4', 'Kaip sistemingai spręsti']], IL_FIX, 'Pradėkite nuo paprasčiausių priežasčių. Užsirašykite, ką darėte ir kas pasikeitė – tai padės ir pagalbininkui.');
+
+// ---------- Failai, paieška, šaltiniai ----------
+const IL_TREE = iS(640, 230, `${[[0, '📁 Dokumentai'], [1, '📁 Mokykla'], [2, '📁 Informatika'], [3, '📄 namu_darbas.docx'], [3, '🖼 schema.png'], [2, '📁 Matematika'], [1, '📁 Nuotraukos']].map(([d, a], i) => (d ? iP(`M${30 + (d - 1) * 34} ${20 + (i - 1) * 30 + 10} V${20 + i * 30 + 6} H${24 + d * 34}`, 'ln') : '') + iT(30 + d * 34, 26 + i * 30, a, d === 3 ? 'lb' : '', 'start')).join('')}
+  ${iR(330, 80, 300, 70, 'f-b')}${iT(480, 106, 'kelias:', 'lb')}${iT(480, 132, 'Dokumentai\\Mokykla\\Informatika', 'mono')}`, 'Aplankų medis ir failo kelias');
+ilPut('g5a', 'Failai ir aplankai', IL_TREE, 'Aplankai gali būti vienas kitame. Kelias parodo, kaip nuo pagrindinio aplanko nueiti iki failo.');
+
+const IL_EXT = iS(660, 160, [['.docx', 'tekstas', 'f-b'], ['.xlsx', 'lentelė', 'f-g'], ['.pptx', 'pateiktis', 'f-y'], ['.pdf', 'dokumentas', 'f-r'], ['.jpg', 'nuotrauka', 'f-c'], ['.png', 'piešinys', 'f-c'], ['.mp3', 'garsas', 'f-v'], ['.mp4', 'vaizdas', 'f-v'], ['.zip', 'archyvas', 'f-n'], ['.txt', 'paprastas tekstas', 'f-n']].map(([a, b, c], i) => { const x = 10 + (i % 5) * 130, y = 10 + Math.floor(i / 5) * 74; return iB(x, y, 116, 36, a, c, 'mono') + iT(x + 58, y + 56, b, 'lb'); }).join(''), 'Dažni failų plėtiniai');
+ilPut('g5a', 'Failų tipai ir plėtiniai', IL_EXT, 'Plėtinys – failo pavadinimo pabaiga po taško. Pagal jį kompiuteris parenka programą failui atidaryti.');
+
+const IL_SRCH = iS(660, 190, [['"saulės sistema"', 'tiksli frazė'], ['planetos -pluto', 'be žodžio'], ['site:lrt.lt rinkimai', 'tik toje svetainėje'], ['filetype:pdf gairės', 'tik PDF failai']].map(([a, b], i) => iR(20, 12 + i * 44, 330, 34, 'f-b', 17) + iT(40, 35 + i * 44, '🔍 ' + a, 'mono', 'start') + iA(358, 29 + i * 44, 400, 29 + i * 44) + iT(410, 34 + i * 44, b, '', 'start')).join(''), 'Paieškos operatoriai');
+ilPut('g5a', 'Kaip ieškoti greičiau', IL_SRCH, 'Kabutės, minuso ženklas ir operatoriai site: bei filetype: padeda greitai susiaurinti paiešką.');
+
+const IL_SRC = iS(660, 150, [['👤', 'Kas autorius?'], ['📅', 'Kada parašyta?'], ['🎯', 'Koks tikslas?'], ['🔗', 'Ar nurodyti šaltiniai?'], ['🔁', 'Ar patvirtina kiti?']].map(([a, b], i) => iC(66 + i * 132, 50, 34, ['f-b', 'f-y', 'f-v', 'f-c', 'f-g'][i]) + iT(66 + i * 132, 58, a, 'big') + iT(66 + i * 132, 112, b, 'lb')).join(''), 'Šaltinio patikimumo klausimai');
+ilMany([['g5a', 'Ar informacija patikima?'], ['g8a', 'Patikimi šaltiniai'], ['g8a', 'Informacijos tikrinimo metodas'], ['i3', 'Informacijos šaltinių vertinimas'], ['g8a', 'Klaidinanti informacija']], IL_SRC, 'Patikimame šaltinyje aišku, kas ir kada parašė, kodėl, iš kur paimti faktai, o tą pačią informaciją patvirtina ir kiti šaltiniai.');
+
+// ---------- Sveikata ir aplinka ----------
+const IL_ERGO = iS(640, 260, `${iL(20, 240, 620, 240, 'ln')}${iR(300, 150, 300, 10, 'f-n', 2)}${iR(560, 160, 10, 80, 'f-n', 0)}${iR(450, 40, 130, 86, 'f-b', 6)}${iR(508, 126, 14, 24, 'f-n', 0)}${iR(330, 142, 90, 8, 'f-n', 2)}
+  ${iR(130, 170, 120, 10, 'f-n', 3)}${iR(126, 80, 10, 100, 'f-n', 3)}${iL(190, 180, 190, 240, 'ln')}
+  ${iC(196, 58, 20, 'f-y')}${iP('M190 80 L180 170', 'lny')}${iP('M186 100 L230 138 L320 140', 'lny')}${iP('M180 170 L270 172 L272 236 L300 236', 'lny')}
+  ${iL(214, 52, 450, 52, 'ln dash')}${iT(330, 44, 'ekrano viršus – akių aukštyje', 'lb')}${iA(218, 76, 446, 76)}${iA(446, 76, 218, 76)}${iT(332, 94, '50–70 cm', 'lb')}
+  ${iT(20, 118, 'tiesi nugara,', 'lb', 'start')}${iT(20, 134, 'atrama', 'lb', 'start')}${iL(80, 126, 128, 126)}${iT(240, 128, '~90°', 'lb', 'start')}${iT(300, 230, 'pėdos ant grindų', 'lb', 'start')}${iT(430, 196, 'riešai tiesūs', 'lb', 'start')}${iL(424, 192, 330, 146)}`, 'Ergonomiška darbo vieta');
+ilMany([['i6', 'Ergonomika'], ['g9d', 'Ergonomiška darbo vieta'], ['g9d', 'Ergonomika ir higiena'], ['g5d', 'Sveikas darbas prie kompiuterio'], ['dm9', 'Saugaus ir ergonomiško darbo normos']], IL_ERGO, 'Teisinga laikysena mažina nugaros, kaklo ir akių nuovargį. Kas valandą verta atsistoti ir pajudėti.');
+
+const IL_202020 = iS(640, 150, `${[['20 min.', 'dirbi prie ekrano', '💻', 'f-b'], ['20 sek.', 'atitrauk akis', '👀', 'f-y'], ['20 pėdų', '≈ 6 m toliau', '🌳', 'f-g']].map(([a, b, e, c], i) => iC(110 + i * 210, 56, 40, c) + iT(110 + i * 210, 66, e, 'big') + iT(110 + i * 210, 120, a, '') + iT(110 + i * 210, 140, b, 'lb') + (i < 2 ? iA(158 + i * 210, 56, 262 + i * 210, 56) : '')).join('')}`, 'Taisyklė 20–20–20');
+ilMany([['g5d', 'Sveikas darbas prie ekrano'], ['i6', 'Sveikata ir skaitmeninė gerovė'], ['g8d', 'Sveikata'], ['dm9', 'Rizikos fizinei ir psichinei']], IL_202020, 'Kas 20 minučių 20 sekundžių žiūrėkite į daiktą maždaug už 6 metrų – akių raumenys atsipalaiduoja.');
+
+const IL_EWASTE = iS(640, 220, `${[['gamyba', 'žaliavos, energija', 0], ['naudojimas', 'elektra, duomenų centrai', 1], ['atliekos', 'perdirbimas, taisymas', 2]].map(([a, b, i]) => { const an = -Math.PI / 2 + i * 2 * Math.PI / 3, x = 320 + 140 * Math.cos(an) * 1.6, y = 110 + 80 * Math.sin(an); return iB(x - 80, y - 22, 160, 44, a, ['f-y', 'f-b', 'f-g'][i]) + iT(x, y + 38, b, 'lb'); }).join('')}${iP('M390 60 Q 520 80 500 140', 'ln')}${iP('M450 170 Q 320 210 200 170', 'ln')}${iP('M140 140 Q 120 80 250 60', 'ln')}${iT(320, 120, '♻', 'big')}`, 'Technologijų poveikis aplinkai');
+ilMany([['g8d', 'Technologijos ir aplinka'], ['i6', 'Skaitmeninės technologijos ir aplinka'], ['dm9', 'Aplinkosaugos problemos']], IL_EWASTE, 'Ilgiau naudodami įrenginius, juos taisydami ir atiduodami perdirbti, mažiname elektronikos atliekų ir taršos.');
+
+const IL_SCREEN = iS(640, 150, `${iR(30, 40, 580, 30, 'f-n', 15)}${iR(30, 40, 170, 30, 'f-b', 15)}${iR(200, 40, 140, 30, 'f-g', 0)}${iR(340, 40, 150, 30, 'f-y', 0)}${iR(490, 40, 120, 30, 'f-v', 15)}${iT(115, 60, 'mokslai', 'lb')}${iT(270, 60, 'judėjimas', 'lb')}${iT(415, 60, 'draugai, šeima', 'lb')}${iT(550, 60, 'ekranai', 'lb')}
+  ${iT(320, 110, 'sveika diena – ekranai tik viena iš daugelio veiklų', '')}${iT(320, 134, 'miegui reikia 8–10 val., ekranus išjunk bent valandą prieš miegą', 'lb')}`, 'Dienos balansas');
+ilPut('g8d', 'Ekrano laikas ir priklausomybė', IL_SCREEN, 'Programėlės kuriamos taip, kad norėtųsi jas naudoti kuo ilgiau. Pastebėkite, kiek laiko praleidžiate, ir susiplanuokite poilsį be ekrano.');
+
+const IL_PD = iS(640, 190, `${iB(20, 14, 290, 36, 'Asmens duomenys', 'f-b')}${['vardas, pavardė', 'adresas, telefonas', 'nuotrauka, balsas', 'asmens kodas', 'IP adresas, vieta'].map((a, i) => iT(40, 74 + i * 22, '• ' + a, 'lb', 'start')).join('')}
+  ${iB(330, 14, 290, 36, 'Ypatingi (jautrūs) duomenys', 'f-r')}${['sveikata', 'tikėjimas, įsitikinimai', 'biometriniai (pirštų atspaudai)', 'tautybė'].map((a, i) => iT(350, 74 + i * 22, '• ' + a, 'lb', 'start')).join('')}`, 'Asmens duomenų rūšys');
+ilMany([['i6', 'Asmens duomenys'], ['g5d', 'Saugus bendravimas ir asmens'], ['ii1', 'Asmens duomenų teisėtas'], ['i6', 'Asmens duomenys, el. parašas']], IL_PD, 'Asmens duomenys – bet kokia informacija, pagal kurią galima atpažinti žmogų. Juos saugo BDAR.');
+
+const IL_POST = iS(640, 170, [['Galima', 'savo piešinį, nuomonę mandagiai, mokyklos renginio naujieną', 'f-g'], ['Pagalvok', 'nuotrauką su draugais – paklausk jų sutikimo', 'f-y'], ['Niekada', 'adreso, telefono, slaptažodžių, kitų nuotraukų be leidimo', 'f-r']].map(([a, b, c], i) => iC(40, 34 + i * 50, 16, c) + iT(70, 39 + i * 50, a, '', 'start') + iT(160, 39 + i * 50, b, 'lb', 'start')).join(''), 'Ką galima skelbti internete');
+ilPut('g5d', 'Ką galima ir ko negalima skelbti', IL_POST, 'Prieš skelbdami pagalvokite: ar norėtumėte, kad tai matytų mokytojai, tėvai ir nepažįstami žmonės po 10 metų?');
+
+const IL_COOK = iS(640, 210, `${icMon(20, 70)}${iT(48, 140, 'naršyklė', 'lb')}${iC(40, 160, 8, 'f-y')}${iC(58, 166, 6, 'f-r')}${iT(76, 170, 'slapukai', 'lb', 'start')}${icSrv(560, 20)}${iT(583, 88, 'parduotuve.lt', 'lb')}${icSrv(560, 130)}${iT(583, 198, 'reklamos tinklas', 'lb')}
+  ${iA(550, 42, 86, 84)}${iT(320, 46, 'savas slapukas: krepšelis, prisijungimas', 'lb')}${iA(550, 150, 86, 104)}${iT(320, 150, 'trečiosios šalies slapukas –', 'lb')}${iT(320, 166, 'seka, kokias svetaines lankote', 'lb')}`, 'Slapukai');
+ilMany([['g6g', 'Slapukai'], ['i6', 'Slapukai ir viešas Wi-Fi']], IL_COOK, 'Būtini slapukai prisimena prisijungimą ir krepšelį. Reklaminius (trečiųjų šalių) slapukus galima atmesti.');
+
+const IL_MITM = iS(640, 190, `${icPh(30, 40)}${iT(43, 104, 'jūs', 'lb')}${iC(320, 60, 30, 'f-r')}${iT(320, 66, '😈', 'big')}${iT(320, 112, 'netikras „Kavine_WiFi“', 'lb')}${icSrv(570, 36)}${iT(593, 104, 'svetainė', 'lb')}${iA(64, 62, 286, 62)}${iA(354, 62, 560, 62)}
+  ${iT(320, 150, 'viešame tinkle kitas žmogus gali stebėti nešifruotą srautą', '')}${iT(320, 172, 'naudokite tik https, mobiliuosius duomenis ar VPN', 'lb')}`, 'Pavojus viešame Wi-Fi tinkle');
+ilPut('g10g', 'Viešieji tinklai', IL_MITM, 'Viešame tinkle nesijunkite prie banko ir neįveskite slaptažodžių nešifruotose svetainėse.');
+
+const IL_PATCH = iS(640, 140, `${iL(30, 60, 610, 60, 'ln thick')}${[['spraga programoje', 'f-r', 60], ['gamintojas sužino', 'f-y', 210], ['išleidžia pataisą', 'f-b', 360], ['įdiegus – saugu', 'f-g', 520]].map(([a, c, x]) => iC(x, 60, 14, c) + iT(x, 100, a, 'lb')).join('')}${iT(440, 30, 'kol neatnaujinta – pažeidžiama!', 'lb tr')}`, 'Saugumo spragos ir atnaujinimai');
+ilPut('g10g', 'Spragos ir atnaujinimai', IL_PATCH, 'Užpuolikai dažnai naudoja jau žinomas spragas, kurioms pataisos išleistos. Todėl atnaujinimus verta įdiegti nedelsiant.');
+
+const IL_HACK = iS(640, 210, ['Pakeisk slaptažodį (iš kito, švaraus įrenginio)', 'Atsijunk visus kitus įrenginius', 'Įjunk dviejų veiksnių prisijungimą', 'Patikrink nustatymus: atkūrimo el. paštas, peradresavimas', 'Perspėk draugus ir praneš svetainei'].map((a, i) => iC(36, 26 + i * 38, 14, 'f-b') + iT(36, 31 + i * 38, String(i + 1), 'lb') + iT(62, 31 + i * 38, a, '', 'start')).join(''), 'Ką daryti, jei paskyra nulaužta');
+ilMany([['g10g', 'Ką daryti, jei įsilaužta'], ['i6', 'Kai paskyra nulaužta']], IL_HACK, 'Veikite greitai: kuo anksčiau atgausite paskyrą, tuo mažiau žalos padarys įsilaužėlis.');
+
+const IL_ESRV = iS(660, 170, `${icPer(20, 60)}${iA(56, 80, 120, 80)}${iB(126, 56, 170, 48, 'tapatybės patvirtinimas', 'f-y', 'lb')}${iT(211, 130, 'banku, el. parašu, mobiliuoju', 'lb')}${iA(300, 80, 360, 80)}${[['deklaruoti pajamas', 'f-b'], ['registruotis pas gydytoją', 'f-g'], ['užsakyti dokumentą', 'f-c']].map(([a, c], i) => iB(366, 10 + i * 52, 280, 40, a, c)).join('')}`, 'Elektroninės paslaugos');
+ilMany([['g7d', 'Elektroninės paslaugos'], ['dm7', 'Elektroninės paslaugos ir tapatybės'], ['i5', 'Skaitmeninė tapatybė ir el. paslaugos']], IL_ESRV, 'Prisijungus prie elektroninių valdžios vartų patvirtinta tapatybe, daug reikalų galima sutvarkyti neišeinant iš namų.');
+
+// ---------- Dokumentai, pateiktys, maketavimas ----------
+const IL_HOME = iS(660, 160, `${'QWERTYUIOP'.split('').map((k, i) => iB(20 + i * 50, 10, 44, 40, k, 'f-n', 'lb')).join('')}${'ASDFGHJKL'.split('').map((k, i) => iB(34 + i * 50, 56, 44, 40, k, 'ASDFJKL'.includes(k) && k !== 'G' && k !== 'H' ? (k === 'F' || k === 'J' ? 'f-y' : 'f-b') : 'f-n', 'lb')).join('')}${'ZXCVBNM'.split('').map((k, i) => iB(56 + i * 50, 102, 44, 40, k, 'f-n', 'lb')).join('')}
+  ${iT(490, 82, '← pradinė eilė', 'lb', 'start')}`, 'Pradinė klaviatūros eilė');
+ilPut('g5e', 'Teksto rinkimas', IL_HOME, 'Kairės rankos pirštai guli ant A S D F, dešinės – ant J K L. Ant F ir J yra iškilimai – juos galima rasti nežiūrint.');
+
+const IL_FMT = iS(640, 150, `${iR(20, 14, 600, 40, 'f-n', 6)}${[['B', 'pusjuodis'], ['I', 'kursyvas'], ['U', 'pabrauktas'], ['≡', 'lygiuotė'], ['A', 'spalva'], ['12', 'dydis']].map(([a, b], i) => iB(30 + i * 98, 20, 40, 28, a, 'f-b') + iT(50 + i * 98, 76, b, 'lb')).join('')}
+  ${iT(40, 120, 'Paprastas, ', '', 'start')}<text x="140" y="120" style="font-weight:800">pusjuodis, </text><text x="240" y="120" style="font-style:italic">kursyvas, </text><text x="330" y="120" text-decoration="underline">pabrauktas</text>`, 'Teksto formatavimo įrankiai');
+ilPut('g5e', 'Teksto formatavimas', IL_FMT, 'Formatavimas padeda išskirti svarbiausias mintis. Jo turi būti saikingai – kitaip tekstas tampa sunkiai skaitomas.');
+
+const IL_SLIDE = iS(640, 210, `${iR(20, 20, 280, 160, 'f-n', 6)}${iT(160, 46, 'Mano tema', '')}${[0, 1, 2, 3, 4, 5, 6].map(i => iL(36, 64 + i * 15, 284 - (i % 3) * 20, 64 + i * 15)).join('')}${iT(160, 202, '✗ per daug teksto', 'lb tr')}
+  ${iR(340, 20, 280, 160, 'f-n', 6)}${iT(480, 52, 'Vanduo Žemėje', '')}${iR(360, 70, 110, 90, 'f-c', 6)}${iT(415, 120, '💧', 'big')}${iT(490, 96, '• 71 % paviršiaus', 'lb', 'start')}${iT(490, 120, '• 97 % sūrus', 'lb', 'start')}${iT(490, 144, '• 3 % gėlas', 'lb', 'start')}${iT(480, 202, '✓ trumpi punktai ir vaizdas', 'lb tb')}`, 'Bloga ir gera skaidrė');
+ilMany([['g6a', 'Gera skaidrė'], ['g6a', 'Gera pateiktis'], ['g8a', 'Pristatymas']], IL_SLIDE, 'Skaidrė – ne tekstas skaitymui, o pagalba klausytojui: viena mintis, keli žodžiai, aiškus vaizdas.');
+
+const IL_PSTR = iS(640, 130, [['Įžanga', 'tema, tikslas, kodėl svarbu', 'f-b'], ['Dėstymas', 'pagrindinės mintys, pavyzdžiai', 'f-g'], ['Pabaiga', 'išvados, klausimai', 'f-y']].map(([a, b, c], i) => iB(20 + i * 210, 20, 180, 44, a, c) + iT(110 + i * 210, 90, b, 'lb') + (i < 2 ? iA(202 + i * 210, 42, 226 + i * 210, 42) : '')).join(''), 'Pateikties struktūra');
+ilPut('g6a', 'Pateikties struktūra', IL_PSTR, 'Įžangoje pasakykite, apie ką kalbėsite, dėstyme – pagrindines mintis, pabaigoje – trumpai apibendrinkite.');
+
+const IL_STYLES = iS(660, 200, `${iR(20, 10, 300, 180, 'f-n', 6)}${iT(36, 40, '1. Įvadas', 'tb', 'start')}${iT(36, 66, '1.1. Tikslas', 'tb lb', 'start')}${[0, 1].map(i => iL(36, 86 + i * 14, 290, 86 + i * 14)).join('')}${iT(36, 136, '2. Tyrimas', 'tb', 'start')}${[0, 1].map(i => iL(36, 154 + i * 14, 290, 154 + i * 14)).join('')}
+  ${iT(150, 40, '← Antraštė 1', 'lb', 'start')}${iT(150, 66, '← Antraštė 2', 'lb', 'start')}${iA(330, 100, 382, 100)}${iT(356, 122, 'pats', 'lb')}
+  ${iR(390, 10, 250, 180, 'f-b', 6)}${iT(515, 40, 'Turinys', '')}${[['1. Įvadas', '1'], ['   1.1. Tikslas', '1'], ['2. Tyrimas', '3']].map(([a, p], i) => iT(406, 76 + i * 28, a, 'lb', 'start') + iT(624, 76 + i * 28, p, 'lb', 'end')).join('')}`, 'Stiliai ir automatinis turinys');
+ilMany([['g7e', 'Stiliai'], ['g7e', 'Automatinis turinys']], IL_STYLES, 'Pažymėjus antraštes stiliais, turinį programa sudaro pati ir atnaujina, kai pasikeičia puslapiai.');
+
+const IL_PAGE = iS(560, 250, `${iR(170, 10, 220, 230, 'f-n', 4)}${iR(170, 10, 220, 30, 'f-b', 4)}${iT(280, 30, 'antraštė (header)', 'lb')}${[0, 1, 2, 3, 4, 5, 6, 7].map(i => iL(186, 60 + i * 18, 374 - (i % 3) * 25, 60 + i * 18)).join('')}${iR(170, 210, 220, 30, 'f-y', 4)}${iT(280, 230, 'poraštė (footer) · 3', 'lb')}
+  ${iT(160, 70, 'paraštė', 'lb', 'end')}${iL(164, 76, 186, 76)}${iT(400, 230, '← puslapio numeris', 'lb', 'start')}${iT(400, 30, '← kartojasi kiekviename', 'lb', 'start')}${iT(400, 46, 'puslapyje', 'lb', 'start')}`, 'Puslapio elementai');
+ilMany([['g7e', 'Puslapio elementai'], ['g7e', 'Antraštės ir poraštės']], IL_PAGE, 'Antraštė ir poraštė rašomos vieną kartą ir kartojasi visuose puslapiuose. Puslapių numerius programa sudeda pati.');
+
+const IL_CITE = iS(660, 190, `${iR(20, 10, 300, 170, 'f-n', 6)}${iT(36, 40, 'Žemės temperatūra kyla', 'lb', 'start')}${iT(36, 60, 'sparčiau nei anksčiau', 'lb', 'start')}${iR(196, 46, 110, 22, 'f-y', 4)}${iT(251, 62, '(Jonaitis, 2024)', 'lb')}${[0, 1, 2].map(i => iL(36, 90 + i * 16, 300, 90 + i * 16)).join('')}
+  ${iA(310, 57, 360, 110)}${iR(360, 60, 280, 120, 'f-b', 6)}${iT(500, 86, 'Literatūros sąrašas', '')}${iT(376, 120, 'Jonaitis, P. (2024).', 'lb', 'start')}${iT(376, 140, 'Klimato kaita. Vilnius:', 'lb', 'start')}${iT(376, 160, 'Mokslas.', 'lb', 'start')}`, 'Citavimas ir literatūros sąrašas');
+ilPut('g7e', 'Citavimas ir šaltiniai', IL_CITE, 'Tekste trumpai nurodoma, iš kur paimta mintis, o darbo pabaigoje – išsamus šaltinio aprašas.');
+
+const IL_LAYOUT = iS(660, 170, [['Lygiavimas', (x, y) => [0, 1, 2].map(i => iR(x, y + i * 22, 80 - i * 14, 14, 'f-b', 3)).join('')], ['Kontrastas', (x, y) => iR(x, y, 90, 30, 'f-n', 3) + iR(x + 10, y + 36, 60, 22, 'f-r', 3)], ['Artumas', (x, y) => iR(x, y, 36, 24, 'f-g', 3) + iR(x + 40, y, 36, 24, 'f-g', 3) + iR(x, y + 40, 76, 18, 'f-y', 3)], ['Kartojimas', (x, y) => [0, 1, 2].map(i => iC(x + 14 + i * 30, y + 28, 11, 'f-v')).join('')]].map(([a, f], i) => iR(10 + i * 162, 10, 148, 110, 'f-n', 8) + f(36 + i * 162, 30) + iT(84 + i * 162, 146, a, '')).join(''), 'Keturi maketavimo principai');
+ilMany([['i1', 'Maketavimo principai'], ['g9g', 'Dizaino principai']], IL_LAYOUT, 'Elementai lygiuojami pagal bendras linijas, susiję dalykai dedami arčiau, svarbiausia išskiriama kontrastu, o stilius kartojamas.');
+
+const IL_THIRDS = iS(480, 260, `${iR(20, 10, 440, 240, 'f-c', 4)}${[1, 2].map(i => iL(20 + i * 440 / 3, 10, 20 + i * 440 / 3, 250, 'ln dash') + iL(20, 10 + i * 80, 460, 10 + i * 80, 'ln dash')).join('')}${iC(20 + 2 * 440 / 3, 90, 22, 'f-y')}${iP('M20 200 Q 140 160 240 190 T 460 180 V250 H20 Z', 'f-g')}${iT(240, 30, 'trečdalių taisyklė', 'lb')}`, 'Trečdalių taisyklė');
+ilPut('g9a', 'Kompozicija ir spalvos', IL_THIRDS, 'Svarbiausią objektą dėkite ne centre, o ties linijų susikirtimu – vaizdas atrodo gyvesnis.');
+
+const IL_STEPS = iS(660, 120, [['Planavimas', 'f-b'], ['Kūrimas', 'f-g'], ['Redagavimas', 'f-y'], ['Publikavimas', 'f-v'], ['Vertinimas', 'f-c']].map(([a, c], i) => iB(6 + i * 132, 30, 116, 44, a, c, 'lb') + (i < 4 ? iA(124 + i * 132, 52, 136 + i * 132, 52) : '') + iT(64 + i * 132, 98, String(i + 1), 'lb')).join(''), 'Skaitmeninio turinio kūrimo etapai');
+ilMany([['i1', 'Skaitmeninio turinio kūrimo etapai'], ['i1', 'Turinio kūrimo etapai'], ['g7g', 'Filmuko kūrimas']], IL_STEPS, 'Geras turinys prasideda nuo plano: kam skirta, ką norime pasakyti, kokia forma.');
+
+const IL_ANIM = iS(640, 220, `${iL(20, 180, 620, 180, 'ln thick')}${[[60, 40, 1, 1], [130, 90, 1, 1], [190, 150, 1, 1], [230, 168, 1.4, .6], [270, 150, 1, 1], [330, 96, 1, 1], [400, 70, 1, 1], [470, 96, 1, 1], [530, 150, 1, 1], [565, 168, 1.4, .6]].map(([x, y, sx, sy]) => `<ellipse cx="${x}" cy="${y}" rx="${12 * sx}" ry="${12 * sy}" class="f-r"/>`).join('')}${iT(230, 206, 'suspaudimas', 'lb')}${iT(400, 40, 'lėtėja viršuje', 'lb')}`, 'Šokinėjančio kamuolio animacija');
+ilMany([['ii1', 'Dvylika animacijos principų'], ['ii1', 'Skaitmeninis turinys: animacija']], IL_ANIM, 'Kamuolys atsitrenkdamas susispaudžia, o viršuje kadrai tankesni – judesys lėtėja. Taip animacija atrodo natūrali.');
+
+const IL_SHOTS = iS(640, 170, [['Bendras planas', 1], ['Vidutinis planas', 2], ['Stambus planas', 3]].map(([a, k], i) => { const x = 20 + i * 210; return iR(x, 14, 190, 110, 'f-c', 4) + (k === 1 ? icPer(x + 82, 70, 'f-b') + iR(x, 104, 190, 20, 'f-g', 0) : k === 2 ? `<g transform="translate(${x + 64},30) scale(2.2)">${icPer(0, 0, 'f-b')}</g>` : iC(x + 95, 80, 46, 'f-b')) + iT(x + 95, 150, a, ''); }).join(''), 'Kadrų planai');
+ilPut('ii1', 'Kadrų planai', IL_SHOTS, 'Bendras planas parodo vietą, vidutinis – veiksmą, stambus – emocijas ir detales.');
+
+const IL_INFO = iS(480, 270, `${iR(40, 10, 400, 250, 'f-n', 8)}${iR(40, 10, 400, 40, 'f-b', 8)}${iT(240, 36, 'ANTRAŠTĖ – viena mintis', '')}${iC(110, 100, 34, 'f-y')}${iT(110, 108, '72 %', '')}${iT(270, 96, 'svarbiausias skaičius', 'lb')}${iT(270, 114, 'didelėmis raidėmis', 'lb')}
+  ${[50, 80, 64, 100].map((h, i) => iR(90 + i * 40, 230 - h, 28, h, 'f-g', 2)).join('')}${iT(340, 190, 'paprasta diagrama', 'lb')}${iT(240, 252, 'šaltinis: …', 'lb')}`, 'Infografiko sandara');
+ilMany([['i1', 'Infografikas ir hipertekstas'], ['g9g', 'Infografikas']], IL_INFO, 'Infografikas per kelias sekundes perteikia vieną pagrindinę mintį: aiški antraštė, keli skaičiai, paprasti vaizdai ir šaltinis.');
+
+const IL_RGBT = iS(640, 130, [['#FF0000', 'raudona', '#ff0000'], ['#00FF00', 'žalia', '#00ff00'], ['#0000FF', 'mėlyna', '#0000ff'], ['#FFFF00', 'R + G = geltona', '#ffff00'], ['#FFFFFF', 'visos = balta', '#ffffff'], ['#000000', 'nė vienos = juoda', '#000000']].map(([a, b, f], i) => `<rect x="${12 + i * 104}" y="14" width="92" height="44" rx="8" fill="${f}" stroke="#888"/>` + iT(58 + i * 104, 84, a, 'mono lb') + iT(58 + i * 104, 104, b, 'lb')).join(''), 'RGB spalvų kodai');
+ilPut('i1', 'RGB spalvų maišymas', IL_RGBT, 'Šešioliktainiame kode po du simbolius tenka raudonai, žaliai ir mėlynai spalvai: nuo 00 (nėra) iki FF (255, daugiausia).');
+
+// ---------- Skaičiuoklė ----------
+const IL_SHEET = iS(620, 220, `${iGrid(20, 20, [40, 140, 90, 90, 120], 30, [['', 'A', 'B', 'C', 'D'], ['1', 'Prekė', 'Kaina', 'Kiekis', 'Suma'], ['2', 'Sąsiuvinis', '1,20', '5', '=B2*C2'], ['3', 'Pieštukas', '0,50', '10', '=B3*C3'], ['4', 'Viso:', '', '', '=SUM(D2:D3)']], { cls: (r, c) => r === 0 || c === 0 ? 'f-n' : r === 2 && c === 4 ? 'f-y' : 'f-b0', tc: (r, c) => c === 4 && r > 1 ? 'mono lb' : r === 1 ? '' : 'lb' })}
+  ${iT(574, 90, '← D2', 'lb', 'start')}${iT(330, 196, 'langelio adresas = stulpelio raidė + eilutės numeris', 'lb')}`, 'Skaičiuoklės lentelė ir formulės');
+ilMany([['g7a', 'Lentelė ir langeliai'], ['g7a', 'Langeliai, eilutės, stulpeliai'], ['ii2', 'Kaip atrodo užduotis']], IL_SHEET, 'Formulė prasideda lygybės ženklu ir naudoja langelių adresus, todėl pakeitus kainą suma persiskaičiuoja.');
+
+const IL_FUNC = iS(640, 150, `${[['=', 'f-n', 30], ['SUM', 'f-b', 50], ['(', 'f-n', 30], ['B2:B6', 'f-y', 80], [')', 'f-n', 30]].map(([a, c, w], i, arr) => { const x = 120 + arr.slice(0, i).reduce((s, v) => s + v[2] + 6, 0); return iB(x, 20, w, 46, a, c, 'mono big'); }).join('')}
+  ${iT(135, 96, 'formulės', 'lb')}${iT(135, 112, 'pradžia', 'lb')}${iT(201, 96, 'funkcija', 'lb')}${iT(312, 96, 'sritis: nuo B2', 'lb')}${iT(312, 112, 'iki B6', 'lb')}
+  ${iT(320, 142, 'kitos: AVERAGE, MIN, MAX, COUNT, IF, COUNTIF, SUMIF', 'mono lb')}`, 'Funkcijos sandara');
+ilMany([['g7a', 'Formulės'], ['g7a', 'Funkcijos'], ['g7a', 'Dažniausios funkcijos'], ['ii2', 'Egzamino funkcijos'], ['dm5', 'Funkcijos duomenims analizuoti']], IL_FUNC, 'Funkcija – paruošta formulė. Skliaustuose nurodomi argumentai: dažniausiai langelių sritis.');
+
+const IL_ERRS = iS(640, 210, [['#DIV/0!', 'dalyba iš nulio'], ['#NAME?', 'neatpažintas funkcijos pavadinimas'], ['#VALUE!', 'netinkamas tipas, pvz., tekstas + skaičius'], ['#REF!', 'nuoroda į ištrintą langelį'], ['#####', 'stulpelis per siauras']].map(([a, b], i) => iB(20, 10 + i * 40, 130, 32, a, 'f-r', 'mono') + iT(170, 31 + i * 40, b, '', 'start')).join(''), 'Klaidos skaičiuoklės langeliuose');
+ilPut('g7a', 'Klaidos langeliuose', IL_ERRS, 'Klaidos kodas pasako, ko ieškoti. Spustelėjus langelį, formulių juostoje matyti, kas parašyta.');
+
+const IL_CHARTS = iS(660, 190, `${[['Stulpelinė', 'palyginti'], ['Linijinė', 'kitimas laike'], ['Skritulinė', 'dalys visumoje'], ['Taškinė', 'ryšys tarp dydžių']].map(([a, b], i) => { const x = 10 + i * 164; let g = iR(x, 10, 150, 120, 'f-n', 8); if (i === 0) g += [50, 80, 35, 95].map((h, j) => iR(x + 22 + j * 30, 118 - h, 22, h, 'f-b', 2)).join(''); if (i === 1) g += iP(`M${x + 16} 100 L${x + 50} 80 L${x + 84} 88 L${x + 118} 40 L${x + 136} 30`, 'lng'); if (i === 2) g += iC(x + 75, 70, 44, 'f-y') + iP(`M${x + 75} 70 L${x + 75} 26 A44 44 0 0 1 ${x + 117} 82 Z`, 'f-r') + iP(`M${x + 75} 70 L${x + 117} 82 A44 44 0 0 1 ${x + 60} 112 Z`, 'f-b'); if (i === 3) g += [[20, 100], [35, 90], [50, 84], [62, 70], [80, 64], [95, 52], [110, 46], [125, 34]].map(([dx, dy]) => iC(x + dx, dy, 4, 'f-v')).join(''); return g + iT(x + 75, 152, a, '') + iT(x + 75, 172, b, 'lb'); }).join('')}`, 'Kurią diagramą rinktis');
+ilMany([['i1', 'Diagramos'], ['g7a', 'Diagramos'], ['g6e', 'Diagramos'], ['g9g', 'Kurią diagramą rinktis'], ['ii2', 'Diagramų rūšys pagal gaires'], ['dm5', 'Diagramos'], ['ii2', 'Sąlyginis formatavimas ir diagramos']], IL_CHARTS, 'Diagramos rūšis priklauso nuo klausimo: ką lyginame, kaip kinta laike, kokią dalį sudaro ar ar du dydžiai susiję.');
+
+const IL_MISL = iS(640, 200, `${iR(20, 10, 290, 170, 'f-n', 6)}${iT(165, 30, 'ašis nuo 95 – skirtumas atrodo didžiulis', 'lb')}${iR(80, 130, 70, 40, 'f-b', 2)}${iR(190, 70, 70, 100, 'f-r', 2)}${iT(50, 170, '95', 'lb')}${iT(50, 58, '100', 'lb')}${iT(115, 124, '96', 'lb')}${iT(225, 64, '99', 'lb')}
+  ${iR(330, 10, 290, 170, 'f-n', 6)}${iT(475, 30, 'ašis nuo 0 – skirtumas nedidelis', 'lb')}${iR(390, 68, 70, 102, 'f-b', 2)}${iR(500, 65, 70, 105, 'f-r', 2)}${iT(360, 170, '0', 'lb')}${iT(360, 64, '100', 'lb')}${iT(320, 196, 'visada pažiūrėkite, nuo kokios reikšmės prasideda ašis', 'lb')}`, 'Klaidinanti diagrama');
+ilPut('g9g', 'Klaidinančios diagramos', IL_MISL, 'Tie patys duomenys (96 ir 99) gali atrodyti labai skirtingai, jei vertikali ašis prasideda ne nuo nulio.');
+
+const IL_STATS = iS(640, 190, `${iL(40, 120, 600, 120)}${[2, 3, 3, 4, 5, 5, 5, 6, 9].map((v, i, a) => { const k = a.slice(0, i).filter(x => x === v).length; return iC(40 + v * 56, 106 - k * 22, 9, 'f-b'); }).join('')}${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(v => iT(40 + v * 56, 140, String(v), 'lb')).join('')}
+  ${iA(40 + 4.67 * 56, 176, 40 + 4.67 * 56, 128)}${iT(40 + 4.67 * 56, 186, 'vidurkis ≈ 4,67', 'lb')}${iT(40 + 5 * 56 + 4, 30, 'moda = 5', 'lb')}${iT(110, 30, 'mediana = 5 (vidurinis)', 'lb')}`, 'Vidurkis, mediana ir moda');
+ilMany([['i3', 'Aprašomoji statistika'], ['i3', 'Statistika: kaip apskaičiuoti'], ['g6e', 'Vidurkis, mažiausia'], ['dm5', 'Duomenų tyrybos etapai ir statistika']], IL_STATS, 'Duomenys 2, 3, 3, 4, 5, 5, 5, 6, 9: vidurkis 42 : 9 ≈ 4,67, mediana (penktas iš devynių) 5, moda (dažniausia) 5.');
+
+const IL_CORR = iS(660, 190, [['teigiama', 1, 'R² ≈ 0,9'], ['neigiama', -1, 'R² ≈ 0,8'], ['nėra ryšio', 0, 'R² ≈ 0']].map(([a, k, r], i) => { const x = 20 + i * 214; const pts = [[10, 0], [25, 2], [40, -3], [55, 4], [70, 1], [85, -2], [100, 3], [115, -1], [130, 2], [145, 0], [160, -3], [175, 1]]; return iR(x, 10, 194, 130, 'f-n', 8) + pts.map(([dx, e], j) => { const y = k === 0 ? 30 + ((j * 37) % 90) : k > 0 ? 125 - dx * .55 + e * 4 : 20 + dx * .55 + e * 4; return iC(x + dx + 6, y, 4, 'f-b'); }).join('') + (k ? iL(x + 10, k > 0 ? 125 : 20, x + 184, k > 0 ? 28 : 117, 'lnr') : '') + iT(x + 97, 160, a, '') + iT(x + 97, 180, r, 'lb'); }).join(''), 'Koreliacija ir R²');
+ilMany([['i3', 'Koreliacija ir R²'], ['ii2', 'Tendencijos linija ir R²']], IL_CORR, 'R² rodo, kiek taškai prigludę prie tendencijos linijos: 1 – idealiai, 0 – ryšio nėra. Koreliacija dar neįrodo priežasties!');
+
+const IL_RESEARCH = iS(660, 120, [['Klausimas', 'f-b'], ['Duomenys', 'f-c'], ['Valymas', 'f-y'], ['Analizė', 'f-v'], ['Išvados', 'f-g']].map(([a, c], i) => iB(6 + i * 132, 30, 116, 44, a, c) + (i < 4 ? iA(124 + i * 132, 52, 136 + i * 132, 52) : '') + iT(64 + i * 132, 98, String(i + 1), 'lb')).join(''), 'Duomenų tyrimo etapai');
+ilMany([['dm5', 'Tyrimas nuo klausimo'], ['g6e', 'Duomenų rinkimas'], ['dm10', 'Projekto planavimas'], ['ii2', 'Išvados šablonas']], IL_RESEARCH, 'Tyrimas prasideda nuo aiškaus klausimo. Išvados turi atsakyti būtent į jį ir remtis skaičiais.');
+
+const IL_CLEAN = iS(660, 200, `${iGrid(10, 30, [110, 90], 28, [['Vardas', 'Pažymys'], [' Ona', '9'], ['Jonas', 'devyni'], ['Jonas', 'devyni'], ['Ieva', ''], ['Matas', '19']], { head: 1, cls: (r, c) => r === 0 ? 'f-b' : (r === 1 && c === 0) || r === 2 || r === 3 || (r === 4 && c === 1) || (r === 5 && c === 1) ? 'f-r' : 'f-n', tc: () => 'lb' })}
+  ${iT(220, 77, '← tarpas pradžioje', 'lb', 'start')}${iT(220, 105, '← tekstas vietoj skaičiaus', 'lb', 'start')}${iT(220, 133, '← dublikatas', 'lb', 'start')}${iT(220, 161, '← trūksta', 'lb', 'start')}${iT(220, 189, '← neįmanoma reikšmė', 'lb', 'start')}
+  ${iA(380, 110, 430, 110)}${iGrid(440, 44, [110, 90], 28, [['Vardas', 'Pažymys'], ['Ona', '9'], ['Jonas', '9'], ['Matas', '?']], { head: 1, cls: (r) => r ? 'f-g' : 'f-b', tc: () => 'lb' })}`, 'Duomenų valymas');
+ilMany([['ii2', 'Duomenų valymas'], ['dm5', 'Duomenų valymas'], ['g6e', 'Duomenų klaidos']], IL_CLEAN, 'Prieš skaičiuojant pašalinami tarpai ir dublikatai, tekstas paverčiamas skaičiais, o klaidingos ar trūkstamos reikšmės patikrinamos.');
+
+const IL_PIVOT = iS(660, 210, `${iGrid(10, 10, [90, 70], 28, [['Klasė', 'Taškai'], ['7A', '12'], ['7B', '8'], ['7A', '10'], ['7B', '15'], ['7A', '9'], ['7B', '7']], { head: 1, cls: (r, c) => r === 0 ? 'f-b' : ['', 'f-y', 'f-c', 'f-y', 'f-c', 'f-y', 'f-c'][r], tc: () => 'lb' })}
+  ${iA(186, 100, 280, 100, 'suvestinė')}${iGrid(296, 56, [90, 110, 110], 30, [['Klasė', 'Suma', 'Vidurkis'], ['7A', '31', '10,33'], ['7B', '30', '10']], { head: 1, cls: (r) => r === 0 ? 'f-b' : r === 1 ? 'f-y' : 'f-c', tc: () => 'lb' })}`, 'Suvestinė lentelė');
+ilMany([['ii2', 'Suvestinė lentelė, filtravimas'], ['ii2', 'Suvestinė lentelė žingsnis'], ['ii2', 'Eilučių grupavimas']], IL_PIVOT, 'Suvestinė lentelė sugrupuoja eilutes pagal reikšmę (čia – klasę) ir kiekvienai grupei apskaičiuoja sumą, vidurkį ar kiekį.');
+
+const IL_FILT = iS(640, 190, `${iGrid(20, 14, [110, 80, 90], 28, [['Vardas ▼', 'Klasė ▼', 'Taškai ▼'], ['Ieva', '8A', '95'], ['Ona', '8A', '88'], ['Rokas', '8B', '91'], ['Jonas', '8A', '72']], { head: 1, cls: (r) => r === 0 ? 'f-b' : r === 3 ? 'f-n' : 'f-g', tc: () => 'lb' })}
+  ${iT(330, 50, 'filtras: Klasė = 8A', '', 'start')}${iT(330, 74, '→ 8B eilutė paslepiama', 'lb', 'start')}${iT(330, 110, 'rikiavimas: Taškai mažėjančiai', '', 'start')}${iT(330, 134, '→ 95, 88, 72', 'lb', 'start')}`, 'Filtravimas ir rikiavimas');
+ilMany([['dm5', 'Rikiavimas ir filtravimas'], ['ii2', 'Filtrai pagal tekstą'], ['ii2', 'Apvalinimas ir rikiavimas']], IL_FILT, 'Filtras paslepia netinkamas eilutes, bet jų neištrina. Rikiuojant pagal kelis kriterijus, antrasis taikomas, kai pirmojo reikšmės sutampa.');
+
+const IL_VENN = iS(560, 230, `<circle cx="210" cy="105" r="90" class="f-b" opacity=".85"/><circle cx="350" cy="105" r="90" class="f-y" opacity=".85"/>${iT(160, 60, 'skraido', '')}${iT(400, 60, 'turi plunksnas', '')}${iT(150, 110, 'bitė', 'lb')}${iT(160, 135, 'drugelis', 'lb')}${iT(280, 110, 'žvirblis', 'lb')}${iT(280, 130, 'gandras', 'lb')}${iT(410, 115, 'pingvinas', 'lb')}${iT(280, 222, 'abu požymiai – sankirtoje', 'lb')}`, 'Veno diagrama');
+ilPut('g5g', 'Veno diagrama', IL_VENN, 'Objektai, turintys abu požymius, patenka į bendrą apskritimų dalį.');
+
+const IL_CTREE = iS(620, 220, `${iB(240, 10, 140, 36, 'gyvūnai', 'f-n')}${iL(310, 46, 160, 80)}${iL(310, 46, 460, 80)}${iB(90, 80, 140, 36, 'skraido', 'f-b')}${iB(390, 80, 140, 36, 'neskraido', 'f-y')}
+  ${iL(160, 116, 90, 150)}${iL(160, 116, 230, 150)}${iL(460, 116, 400, 150)}${iL(460, 116, 520, 150)}${iB(40, 150, 100, 34, 'paukščiai', 'f-c', 'lb')}${iB(180, 150, 100, 34, 'vabzdžiai', 'f-c', 'lb')}${iB(350, 150, 100, 34, 'žinduoliai', 'f-g', 'lb')}${iB(470, 150, 100, 34, 'žuvys', 'f-g', 'lb')}`, 'Klasifikavimo medis');
+ilMany([['g5g', 'Medžio schema'], ['g5g', 'Požymiai ir grupavimas']], IL_CTREE, 'Kiekviename lygmenyje objektai skirstomi pagal vieną požymį. Taip sudaroma aiški grupių sistema.');
+
+const IL_PICT = iS(600, 190, [['Katės', 5], ['Šunys', 7], ['Žuvytės', 3]].map(([a, n], i) => iT(90, 50 + i * 50, a, '', 'end') + Array.from({ length: n }, (_, j) => iC(124 + j * 40, 44 + i * 50, 15, ['f-y', 'f-b', 'f-c'][i])).join('')).join('') + iT(500, 180, '● = 1 mokinys', 'lb'), 'Piktogramų diagrama');
+ilPut('g5g', 'Piktogramų ir stulpelinė diagrama', IL_PICT, 'Kiekviena piktograma reiškia tą patį kiekį, todėl palyginti galima tiesiog suskaičiavus ženkliukus.');
+
+const IL_REL = iS(660, 200, `${iT(130, 18, 'Mokiniai', 'tt')}${iGrid(20, 28, [60, 160], 28, [['ID', 'Vardas'], ['1', 'Ona'], ['2', 'Jonas'], ['3', 'Ieva']], { head: 1, cls: (r, c) => r && c === 0 ? 'f-y' : r === 0 ? 'f-b' : 'f-n', tc: () => 'lb' })}
+  ${iT(490, 18, 'Pažymiai', 'tt')}${iGrid(340, 28, [100, 120, 80], 28, [['MokinioID', 'Dalykas', 'Pažymys'], ['1', 'Informatika', '10'], ['1', 'Matematika', '8'], ['3', 'Informatika', '9']], { head: 1, cls: (r, c) => r && c === 0 ? 'f-y' : r === 0 ? 'f-b' : 'f-n', tc: () => 'lb' })}
+  ${iP('M80 70 C 220 70, 260 70, 340 70', 'ln dash')}${iP('M80 70 C 220 80, 260 98, 340 98', 'ln dash')}${iP('M80 126 C 220 126, 260 126, 340 126', 'ln dash')}${iT(330, 180, 'raktas ID susieja lenteles: vienas mokinys – daug pažymių', 'lb')}`, 'Lentelių sąryšis');
+ilMany([['g8c', 'Duomenų sąryšiai'], ['g8c', 'Duomenų lentelių sąryšiai']], IL_REL, 'Vietoj vardo kartojimo kiekvienoje eilutėje saugomas mokinio ID. Taip išvengiama klaidų ir pasikartojimų.');
+
+// ---------- Dirbtinis intelektas ----------
+const IL_RULES = iS(660, 200, `${iT(160, 20, 'Taisyklės (programuotojas)', 'tt')}${iB(20, 34, 280, 40, 'jei laiške „laimėjai“ → šlamštas', 'f-y', 'lb')}${iB(20, 82, 280, 40, 'jei siuntėjas nežinomas → …', 'f-y', 'lb')}${iT(160, 150, 'reikia numatyti viską', 'lb')}
+  ${iT(500, 20, 'Mokymasis (duomenys)', 'tt')}${[0, 1, 2, 3, 4, 5].map(i => icDoc(360 + i * 46, 38, i % 3 ? 'f-g' : 'f-r')).join('')}${iA(500, 86, 500, 112)}${iB(420, 116, 160, 36, 'modelis', 'f-v')}${iT(500, 176, 'pats randa dėsningumus', 'lb')}`, 'Taisyklės ir mašininis mokymasis');
+ilMany([['g8g', 'Taisyklės ar mokymasis'], ['g8g', 'Kas yra dirbtinis intelektas'], ['i3', 'Dirbtinis intelektas'], ['g10c', 'Dirbtinis intelektas ir mašininis'], ['dm6', 'Kas yra dirbtinis intelektas']], IL_RULES, 'Klasikinėje programoje taisykles surašo žmogus, o mašininio mokymosi modelis jas išmoksta iš daugybės pavyzdžių.');
+
+const IL_ML = iS(660, 210, `${[['pažymėti duomenys', 'f-b'], ['mokymas', 'f-y'], ['modelis', 'f-v']].map(([a, c], i) => iB(10 + i * 160, 20, 140, 42, a, c, 'lb') + (i < 2 ? iA(152 + i * 160, 41, 168 + i * 160, 41) : '')).join('')}${iA(450, 41, 500, 41)}${iB(506, 20, 140, 42, 'spėjimas', 'f-g')}
+  ${iB(330, 110, 140, 42, 'nauji duomenys', 'f-c', 'lb')}${iA(400, 108, 400, 66)}${iB(10, 110, 300, 42, 'testavimas: dalis duomenų paliekama', 'f-n', 'lb')}${iT(160, 176, 'patikrinti, ar modelis neišmoko atmintinai', 'lb')}`, 'Mašininio mokymosi eiga');
+ilMany([['g8g', 'Kaip vyksta mokymas'], ['dm6', 'Mašininis mokymasis ir didieji'], ['dm6', 'Praktika: modelio mokymas']], IL_ML, 'Modelis mokosi iš pavyzdžių su teisingais atsakymais, o tada spėja naujiems duomenims. Testuojama su duomenimis, kurių modelis nematė.');
+
+const IL_MLT = iS(660, 180, [['Klasifikavimas', 'katė ar šuo?', 'f-b', (x) => iC(x + 50, 70, 8, 'f-b') + iC(x + 70, 90, 8, 'f-b') + iC(x + 120, 60, 8, 'f-r') + iC(x + 140, 84, 8, 'f-r') + iL(x + 95, 40, x + 95, 110, 'ln dash')], ['Regresija', 'kokia bus kaina?', 'f-g', (x) => [0, 1, 2, 3, 4, 5].map(j => iC(x + 30 + j * 24, 110 - j * 12 + (j % 2) * 8, 5, 'f-g')).join('') + iL(x + 26, 112, x + 160, 44, 'lnr')], ['Grupavimas', 'kas panašūs?', 'f-y', (x) => [[40, 60], [55, 72], [48, 50], [130, 90], [145, 80], [138, 100]].map(([a, b]) => iC(x + a, b, 6, a < 100 ? 'f-y' : 'f-v')).join('')]].map(([a, b, c, f], i) => iR(10 + i * 216, 20, 196, 110, 'f-n', 8) + f(10 + i * 216) + iT(108 + i * 216, 152, a, '') + iT(108 + i * 216, 172, b, 'lb')).join(''), 'Mašininio mokymosi uždavinių rūšys');
+ilPut('i3', 'Mašininio mokymosi uždavinių rūšys', IL_MLT, 'Klasifikuojant parenkama kategorija, regresija spėja skaičių, o grupuojant panašūs objektai sujungiami be iš anksto žinomų atsakymų.');
+
+const IL_PERC = iS(640, 210, `${['x₁', 'x₂', 'x₃'].map((a, i) => iC(60, 40 + i * 60, 22, 'f-b') + iT(60, 46 + i * 60, a) + iA(84, 40 + i * 60, 266, 100) + iT(170, 56 + i * 42 - (i === 1 ? 6 : 0), 'w' + '₁₂₃'[i], 'lb')).join('')}
+  ${iC(300, 100, 34, 'f-y')}${iT(300, 108, 'Σ', 'big')}${iA(336, 100, 396, 100)}${iB(400, 78, 110, 44, 'slenkstis', 'f-v')}${iA(512, 100, 560, 100)}${iC(586, 100, 22, 'f-g')}${iT(586, 106, 'y')}
+  ${iT(320, 196, 'y = 1, jei x₁·w₁ + x₂·w₂ + x₃·w₃ ≥ slenkstis, kitaip 0', 'lb')}`, 'Perceptronas');
+ilPut('i3', 'Perceptronas', IL_PERC, 'Perceptronas sudaugina įėjimus iš svorių, sudeda ir palygina su slenksčiu. Mokantis keičiami svoriai.');
+
+const IL_NN = iS(640, 220, (() => { const L = [[3, 90], [4, 260], [4, 430], [2, 580]]; let g = ''; const pos = L.map(([n, x]) => Array.from({ length: n }, (_, i) => [x, 110 + (i - (n - 1) / 2) * 46])); for (let k = 0; k < 3; k++) pos[k].forEach(a => pos[k + 1].forEach(b => { g += iL(a[0], a[1], b[0], b[1], 'ln'); })); pos.forEach((l, k) => l.forEach(([x, y]) => { g += iC(x, y, 14, ['f-b', 'f-v', 'f-v', 'f-g'][k]); })); return g + iT(90, 206, 'įvestis', 'lb') + iT(345, 206, 'paslėptieji sluoksniai', 'lb') + iT(580, 206, 'išvestis', 'lb'); })(), 'Neuroninis tinklas');
+ilMany([['i3', 'Neuroniniai tinklai ir generatyvusis'], ['g10c', 'Neuroniniai tinklai']], IL_NN, 'Neuroninį tinklą sudaro sluoksniai. Kiekvienas ryšys turi svorį, kuris parenkamas mokymo metu.');
+
+const IL_LLM = iS(640, 200, `${iB(20, 20, 300, 40, 'Šiandien lauke labai …', 'f-n')}${iA(326, 40, 370, 40)}${[['šalta', 45], ['šilta', 30], ['vėjuota', 15], ['gražu', 10]].map(([a, p], i) => iT(380, 30 + i * 40, a, '', 'start') + iR(470, 16 + i * 40, p * 3, 22, i ? 'f-b' : 'f-g', 4) + iT(478 + p * 3, 32 + i * 40, p + ' %', 'lb', 'start')).join('')}
+  ${iT(170, 110, 'modelis spėja tikėtiniausią', 'lb')}${iT(170, 128, 'kitą žodį, tada vėl ir vėl', 'lb')}${iT(170, 170, 'skamba įtikinamai ≠ tiesa!', 'tr')}`, 'Kaip kalbos modelis kuria tekstą');
+ilPut('g10c', 'Kaip veikia šiuolaikiniai pokalbių', IL_LLM, 'Pokalbių robotas nežino faktų taip, kaip žmogus: jis parenka tikėtiną tęsinį. Todėl svarbu tikrinti jo atsakymus.');
+
+const IL_BIAS = iS(640, 180, `${iT(150, 20, 'mokymo duomenys', 'tt')}${Array.from({ length: 12 }, (_, i) => icPer(30 + (i % 6) * 40, 30 + Math.floor(i / 6) * 48, i === 11 ? 'f-y' : 'f-b')).join('')}${iA(280, 70, 340, 70)}${iB(346, 50, 110, 40, 'modelis', 'f-v')}${iA(458, 70, 500, 70)}
+  ${icPer(510, 44, 'f-y')}${iT(560, 66, '?', 'big tr')}${iT(320, 160, 'jei duomenyse kai kurių grupių mažai, modelis jiems klysta dažniau', 'lb')}`, 'Šališki duomenys');
+ilMany([['g8g', 'Kodėl DI klysta'], ['g10c', 'DI rizikos'], ['dm6', 'DI poveikis visuomenei'], ['ii1', 'DI etika']], IL_BIAS, 'Modelis išmoksta tai, kas yra duomenyse – ir jų trūkumus. Todėl DI sprendimus, ypač apie žmones, turi peržiūrėti žmogus.');
+
+const IL_DTREE = iS(620, 220, `${iB(220, 10, 180, 40, 'Ar lyja?', 'f-b')}${iL(250, 50, 140, 90)}${iL(370, 50, 480, 90)}${iT(180, 70, 'taip', 'lb')}${iT(440, 70, 'ne', 'lb')}
+  ${iB(50, 90, 180, 40, 'skėtis', 'f-g')}${iB(390, 90, 180, 40, 'Ar šalta?', 'f-b')}${iL(430, 130, 360, 170)}${iL(530, 130, 560, 170)}${iT(380, 150, 'taip', 'lb')}${iT(560, 150, 'ne', 'lb')}${iB(270, 170, 160, 40, 'striukė', 'f-g')}${iB(470, 170, 140, 40, 'marškinėliai', 'f-g', 'lb')}`, 'Sprendimų medis');
+ilPut('i3', 'Turingo testas ir sprendimų medis', IL_DTREE, 'Sprendimų medis užduoda klausimus iš eilės, kol pasiekia atsakymą. Mašininis mokymasis tokius klausimus parenka pats iš duomenų.');
+
+const IL_BIG = iS(640, 150, [['Kiekis', 'Volume', 'milijardai įrašų', 'f-b'], ['Greitis', 'Velocity', 'nuolat atsiranda nauji', 'f-y'], ['Įvairovė', 'Variety', 'tekstas, vaizdai, jutikliai', 'f-g']].map(([a, b, c, k], i) => iC(110 + i * 210, 56, 42, k) + iT(110 + i * 210, 62, a) + iT(110 + i * 210, 120, b, 'mono lb') + iT(110 + i * 210, 140, c, 'lb')).join(''), 'Didžiųjų duomenų savybės');
+ilPut('i3', 'Dideli duomenys', IL_BIG, 'Dideliems duomenims apdoroti nebeužtenka vieno kompiuterio – naudojami duomenų centrai ir specialūs algoritmai.');
+
+const IL_NORM = iS(640, 160, `${iL(40, 60, 600, 60, 'ln thick')}${[[150, 40], [170, 70], [180, 85], [200, 115]].map(([v, x]) => iC(40 + (v - 150) * 11.2, 60, 8, 'f-b') + iT(40 + (v - 150) * 11.2, 40, String(v), 'lb')).join('')}${iT(40, 90, 'min 150', 'lb')}${iT(600, 90, 'max 200', 'lb')}
+  ${iL(40, 120, 600, 120, 'ln thick')}${[0, .4, .6, 1].map(v => iC(40 + v * 560, 120, 8, 'f-g') + iT(40 + v * 560, 148, String(v).replace('.', ','), 'lb')).join('')}${iT(330, 100, '(x − min) / (max − min)', 'mono')}`, 'Min–max normalizavimas');
+ilMany([['ii1', 'Normalizavimas'], ['i3', 'Normalizavimas ir asociacijos']], IL_NORM, 'Normalizuojant visos reikšmės perkeliamos į intervalą nuo 0 iki 1. Pvz., ūgis 170: (170 − 150) / (200 − 150) = 0,4.');
+
+const IL_ASSOC = iS(640, 190, `${[['🍞 🥛 🧈', 1], ['🍞 🥛', 1], ['🍞 🧃', 0], ['🥛 🍎', 0], ['🍞 🥛 🍎', 1]].map(([a, k], i) => iB(20, 10 + i * 34, 160, 28, a, k ? 'f-y' : 'f-n')).join('')}
+  ${iT(220, 40, 'taisyklė: duona → pienas', '', 'start')}${iT(220, 80, 'palaikymas = 3/5 = 60 %', 'lb', 'start')}${iT(420, 80, '(abu prekės krepšelyje)', 'lb', 'start')}${iT(220, 116, 'patikimumas = 3/4 = 75 %', 'lb', 'start')}${iT(420, 116, '(iš krepšelių su duona)', 'lb', 'start')}`, 'Asociacijos taisyklės');
+ilPut('ii1', 'Asociacijos taisyklės', IL_ASSOC, 'Iš 5 krepšelių duona yra 4, o duona ir pienas kartu – 3. Todėl taisyklės patikimumas 3/4.');
+
+const IL_REC = iS(640, 180, `${icPer(30, 60)}${iT(44, 120, 'tu', 'lb')}${['🎮', '⚽', '🎸'].map((e, i) => iB(100 + i * 56, 40, 46, 40, e, 'f-g')).join('')}${iT(170, 104, 'patiko', 'lb')}
+  ${iA(270, 60, 336, 60)}${iT(300, 30, 'panašūs', 'lb')}${iT(300, 44, 'žmonės', 'lb')}${icPer(350, 40, 'f-y')}${icPer(384, 40, 'f-y')}${iT(381, 104, 'mėgo ir…', 'lb')}${iA(420, 60, 480, 60)}${iB(490, 40, 60, 40, '🥁', 'f-v')}${iT(520, 104, 'rekomenduojama', 'lb')}${iT(320, 160, 'rekomendacijos remiasi panašių naudotojų pasirinkimais', 'lb')}`, 'Rekomendacijų sistema');
+ilPut('ii1', 'Rekomendacijų sistemos', IL_REC, 'Sistema ieško žmonių su panašiu skoniu ir siūlo tai, kas patiko jiems. Taip ji gali uždaryti „burbule“ – rodyti vis tą patį.');
+
+const IL_PROMPT = iS(640, 190, [['Vaidmuo', 'Tu esi informatikos mokytojas.', 'f-v'], ['Užduotis', 'Paaiškink, kas yra ciklas for.', 'f-b'], ['Kontekstas', 'Mokinys 8 klasėje, programuoja C++.', 'f-y'], ['Formatas', '3 sakiniai ir trumpas pavyzdys.', 'f-g']].map(([a, b, c], i) => iB(20, 10 + i * 44, 130, 36, a, c) + iT(166, 33 + i * 44, b, 'mono lb', 'start')).join(''), 'Geros DI užklausos dalys');
+ilPut('ii1', 'Gera DI užklausa', IL_PROMPT, 'Kuo aiškiau nurodote, kas, kam ir kokia forma reikalinga, tuo tikslesnis atsakymas.');
+
+// ===== Teorijos iliustracijos (3): programavimas C++, algoritmai, Scratch =====
+const icode = (x, y, lines, opt = {}) => lines.map((l, i) => `<text x="${x}" y="${y + i * (opt.lh || 22)}" class="mono${opt.hl && opt.hl.includes(i) ? ' tb' : ''}" xml:space="preserve" style="font-size:${opt.fs || 14}px;white-space:pre">${l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</text>`).join('');
+const iCodeBox = (x, y, w, lines, opt = {}) => iR(x, y, w, lines.length * (opt.lh || 22) + 18, 'f-code', 8) + `<g class="cdk">${icode(x + 14, y + 22, lines, opt)}</g>`;
+
+// ---------- Algoritmai ----------
+const IL_TEA = iS(660, 130, [['užvirink vandenį', 'f-b'], ['įdėk arbatžolių', 'f-g'], ['užpilk vandeniu', 'f-c'], ['palauk 3 min.', 'f-y'], ['išimk arbatžoles', 'f-v']].map(([a, c], i) => iB(6 + i * 132, 30, 118, 44, a, c, 'lb') + (i < 4 ? iA(125 + i * 132, 52, 137 + i * 132, 52) : '') + iT(65 + i * 132, 100, String(i + 1), 'lb')).join(''), 'Algoritmas kasdienybėje');
+ilMany([['g5b', 'Algoritmas kasdienybėje'], ['i2', 'Algoritmas']], IL_TEA, 'Algoritmas – tiksli veiksmų seka, kuri veda į rezultatą. Sukeitus veiksmų tvarką, rezultatas gali nepavykti.');
+
+const IL_ALGW = iS(660, 220, `${[['Žodžiais', 'f-b'], ['Blokine schema', 'f-y'], ['Pseudokodu', 'f-v'], ['Programa', 'f-g']].map(([a, c], i) => iB(6 + i * 164, 10, 152, 34, a, c, 'lb')).join('')}
+  ${iT(82, 74, 'Jei lyja,', 'lb')}${iT(82, 92, 'imk skėtį.', 'lb')}
+  <g transform="translate(176,56)"><polygon points="70,0 140,30 70,60 0,30" class="f-y"/>${iT(70, 35, 'lyja?', 'lb')}${iL(70, 60, 70, 84)}${iB(20, 84, 100, 30, 'imk skėtį', 'f-n', 'lb')}${iT(84, 76, 'taip', 'lb', 'start')}</g>
+  ${icode(346, 76, ['jei lyja', '  imk skėtį'], { fs: 13 })}${iCodeBox(498, 56, 152, ['if (lyja)', '  imkSketi();'], { fs: 13 })}`, 'Kaip galima užrašyti algoritmą');
+ilPut('g5b', 'Kaip galima užrašyti algoritmą', IL_ALGW, 'Tą patį algoritmą galima užrašyti įvairiai: žodžiais, schema, pseudokodu ar programavimo kalba.');
+
+const IL_ALGP = iS(660, 150, [['Aiškumas', 'žingsniai', 'suprantami'], ['Baigtinumas', 'kada nors', 'baigiasi'], ['Rezultatyvumas', 'duoda', 'rezultatą'], ['Diskretumas', 'atskiri', 'žingsniai'], ['Masiškumas', 'tinka įvairiems', 'duomenims']].map(([a, b, c], i) => iC(66 + i * 132, 46, 32, ['f-b', 'f-g', 'f-y', 'f-v', 'f-c'][i]) + iT(66 + i * 132, 52, String(i + 1), 'big') + iT(66 + i * 132, 104, a, 'lb') + iT(66 + i * 132, 122, b, 'lb') + iT(66 + i * 132, 138, c, 'lb')).join(''), 'Algoritmo savybės');
+ilPut('g5b', 'Algoritmo savybės', IL_ALGP, 'Algoritmas turi būti suprantamas vykdytojui, baigtis ir duoti rezultatą su įvairiais pradiniais duomenimis.');
+
+const IL_COMP = iS(660, 150, `${iCodeBox(10, 30, 170, ['cout << 2+3;'], { fs: 13 })}${iT(95, 100, 'pradinis kodas (.cpp)', 'lb')}${iA(186, 50, 236, 50)}${iB(242, 26, 150, 48, 'kompiliatorius', 'f-v')}${iT(317, 100, 'tikrina ir verčia', 'lb')}${iA(398, 50, 448, 50)}${iB(454, 26, 90, 48, '01101…', 'f-n', 'mono')}${iT(499, 100, 'mašininis kodas', 'lb')}${iA(548, 50, 584, 50)}${iB(588, 26, 62, 48, '5', 'f-g', 'big')}${iT(619, 100, 'rezultatas', 'lb')}`, 'Nuo kodo iki rezultato');
+ilMany([['g5b', 'Programa ir kompiuteris'], ['dm1', 'Programavimo aplinka'], ['g7b', 'Nuo skaičiuotuvų iki programų']], IL_COMP, 'Procesorius supranta tik mašininį kodą. Kompiliatorius išverčia programą ir praneša apie sintaksės klaidas.');
+
+const IL_HELLO = iS(660, 210, `${iCodeBox(10, 10, 330, ['#include <iostream>', 'using namespace std;', 'int main() {', '    cout << "Labas!" << endl;', '    return 0;', '}'], { fs: 13 })}
+  ${[['bibliotekos prijungimas (cout, cin)', 28], ['nereikia rašyti std::', 50], ['pagrindinė funkcija – nuo čia pradedama', 72], ['išvedimas į ekraną; endl – nauja eilutė', 94], ['programa baigėsi be klaidų', 116]].map(([a, y]) => iL(346, y - 4, 366, y - 4) + iT(372, y, a, 'lb', 'start')).join('')}${iT(500, 186, 'kiekvienas sakinys baigiasi ;', 'tt')}`, 'Pirmosios C++ programos sandara');
+ilMany([['g7b', 'Pirmoji C++ programa'], ['g9b', 'Pirmoji programa']], IL_HELLO, 'Šis karkasas kartojasi kiekvienoje programoje. Savo komandas rašome tarp main() skliaustų { }.');
+
+const IL_VAR = iS(640, 200, `${[['int a = 5;', '5'], ['a = a + 3;', '8'], ['a = a * 2;', '16']].map(([c, v], i) => iCodeBox(10, 14 + i * 60, 170, [c], { fs: 13 }) + iA(186, 34 + i * 60, 230, 34 + i * 60) + iT(270, 28 + i * 60, 'a', 'lb') + iB(240, 30 + i * 60, 60, 28, v, i === 2 ? 'f-g' : 'f-b')).join('')}
+  ${iT(470, 70, 'kintamasis – dėžutė', 'lb')}${iT(470, 88, 'su vardu, kurioje', 'lb')}${iT(470, 106, 'telpa viena reikšmė', 'lb')}${iT(470, 140, '= reiškia „priskirti“,', 'lb')}${iT(470, 158, 'ne „lygu“', 'lb')}`, 'Kintamasis ir priskyrimas');
+ilMany([['g7b', 'Kintamieji ir priskyrimas'], ['g9b', 'Kintamieji ir tipai'], ['g9b', 'Priskyrimas nėra lygybė'], ['dm1', 'Kintamieji, duomenų tipai']], IL_VAR, 'Priskiriant pirmiausia apskaičiuojama dešinė pusė, o rezultatas įrašomas į kairėje esantį kintamąjį vietoj senos reikšmės.');
+
+const IL_TYPES = iS(660, 214, iGrid(10, 10, [110, 200, 320], 32, [['Tipas', 'Pavyzdys', 'Kam'], ['int', '42, -7', 'sveikieji skaičiai'], ['double', '3.14, 0.5', 'realieji (su trupmena)'], ['char', "'A', '7'", 'vienas simbolis'], ['string', '"Labas"', 'tekstas'], ['bool', 'true, false', 'taip / ne']], { head: 1, tc: (r, c) => c < 2 && r ? 'mono' : r ? 'lb' : '' }), 'Pagrindiniai C++ duomenų tipai');
+ilPut('i2', 'Kintamųjų tipai', IL_TYPES, 'Tipas nurodo, kokias reikšmes galima laikyti ir kokius veiksmus atlikti. Pvz., 7 / 2 su int duoda 3, o su double – 3.5.');
+
+const IL_DIVMOD = iS(640, 190, `${Array.from({ length: 17 }, (_, i) => iC(30 + (i < 15 ? (i % 5) * 26 + Math.floor(i / 5) * 150 : 470 + (i - 15) * 26), 60, 11, i < 15 ? ['f-b', 'f-g', 'f-y'][Math.floor(i / 5)] : 'f-r')).join('')}
+  ${[0, 1, 2].map(k => iR(16 + k * 150, 40, 132, 40, 'f-n0', 20)).join('')}${iT(240, 112, '3 pilnos grupės po 5', '')}${iT(500, 112, 'liko 2', '')}
+  ${iB(80, 134, 220, 40, '17 / 5 = 3', 'f-b', 'mono')}${iB(340, 134, 220, 40, '17 % 5 = 2', 'f-r', 'mono')}`, 'Sveikųjų dalyba ir liekana');
+ilMany([['g9b', 'Sveikųjų dalyba ir liekana'], ['dm2', 'Sveikųjų skaičių dalyba'], ['i2', 'Operacijos, kurias dažnai painioja']], IL_DIVMOD, 'Dalijant du int, trupmena atmetama. Liekana % praverčia tikrinant lyginumą (x % 2 == 0) ar imant paskutinį skaitmenį (x % 10).');
+
+const IL_IFCH = iS(660, 260, `${['taškai >= 90', 'taškai >= 70', 'taškai >= 50'].map((c, i) => `<g transform="translate(${30 + i * 150},${20 + i * 56})"><polygon points="70,0 140,22 70,44 0,22" class="f-y"/>${iT(70, 27, c, 'lb')}</g>` + `<path d="M${170 + i * 150} ${42 + i * 56} H${i < 2 ? 250 + i * 150 : 560} V${i < 2 ? 70 + i * 56 : 206}" class="ln"/><g class="ar"><line x1="${i < 2 ? 250 + i * 150 : 560}" y1="${i < 2 ? 66 + i * 56 : 200}" x2="${i < 2 ? 250 + i * 150 : 560}" y2="${i < 2 ? 75 + i * 56 : 210}" marker-end="url(#ah)"/></g>` + iT(186 + i * 150, 36 + i * 56, 'ne', 'lb') + iA(100 + i * 150, 64 + i * 56, 100 + i * 150, 206) + iT(108 + i * 150, 196, 'taip', 'lb', 'start') + iB(50 + i * 150, 210, 100, 34, ['puikiai', 'gerai', 'patenkinamai'][i], 'f-g', 'lb')).join('')}
+  ${iB(500, 210, 120, 34, 'nepatenkinamai', 'f-r', 'lb')}`, 'Sąlygų grandinė if – else if – else');
+ilMany([['g9b', 'Sąlygų grandinė'], ['dm1', 'Šakojimas: if, else if, else']], IL_IFCH, 'Sąlygos tikrinamos iš eilės. Įvykdoma tik pirmoji teisinga šaka, o kitos praleidžiamos.');
+ilPut('g7b', 'Sąlyga if', SV_IF, 'Jei sąlyga teisinga, vykdoma viena šaka, kitaip – kita. Po to programa tęsiama bendrai.');
+
+const IL_LOGIC = iS(640, 190, `${[['A && B', 'IR', [0, 0, 0, 1]], ['A || B', 'ARBA', [0, 1, 1, 1]]].map(([t, n, r], k) => iT(110 + k * 230, 20, t + '  (' + n + ')', 'mono') + iGrid(40 + k * 230, 32, 46, 28, [['A', 'B', '='], ['0', '0', String(r[0])], ['0', '1', String(r[1])], ['1', '0', String(r[2])], ['1', '1', String(r[3])]], { head: 1, cls: (ri, ci, v) => ri && ci === 2 ? (v === '1' ? 'f-g' : 'f-r') : ri ? 'f-n' : 'f-b', tc: () => 'mono' })).join('')}
+  ${iT(560, 20, '!A  (NE)', 'mono')}${iGrid(514, 32, 46, 28, [['A', '!A'], ['0', '1'], ['1', '0']], { head: 1, cls: (ri, ci, v) => ri && ci === 1 ? (v === '1' ? 'f-g' : 'f-r') : ri ? 'f-n' : 'f-b', tc: () => 'mono' })}${iT(320, 184, '1 – true (tiesa), 0 – false (netiesa)', 'lb')}`, 'Loginių operacijų lentelės');
+ilMany([['i2', 'Loginiai operatoriai'], ['g9b', 'Loginiai operatoriai'], ['g8b', 'Loginės operacijos'], ['dm1', 'Aritmetinės ir loginės operacijos']], IL_LOGIC, '&& teisinga tik kai abi sąlygos teisingos, || – kai bent viena. Pvz., amžius >= 12 && amžius <= 18.');
+
+const IL_FOR = iS(660, 220, `${iCodeBox(20, 10, 410, ['for (int i = 1; i <= 5; i++)', '    cout << i << " ";'], { fs: 15 })}
+  ${[['pradžia', 70, 'f-b'], ['sąlyga', 165, 'f-y'], ['žingsnis', 248, 'f-g']].map(([a, x, c], i) => iR(x - 6 + [0, 0, 0][i], 92, [100, 80, 50][i], 6, c, 3) + iT(x + [44, 34, 20][i], 120, a, 'lb')).join('')}
+  ${iT(560, 30, 'Rezultatas:', 'lb')}${iT(560, 56, '1 2 3 4 5', 'mono')}
+  ${[['1. i = 1', 'f-b'], ['2. ar i <= 5? taip → vykdyk', 'f-y'], ['3. i++ (i tampa 2)', 'f-g'], ['4. grįžk į 2 žingsnį; kai ne – baik', 'f-n']].map(([a, c], i) => iC(40, 150 + i * 18 - 4, 5, c) + iT(54, 150 + i * 18, a, 'lb', 'start')).join('')}`, 'Ciklo for sandara');
+ilMany([['g7b', 'Ciklas for'], ['g10a', 'Ciklai'], ['dm1', 'Ciklai ir rezultatų pateikimas']], IL_FOR, 'Antraštėje yra trys dalys: kintamojo pradžia, sąlyga (kol ji teisinga, ciklas sukasi) ir žingsnis po kiekvieno kartojimo.');
+
+const IL_WHILE = iS(560, 290, `${iB(200, 6, 160, 36, 'n = 1234, k = 0', 'f-n', 'mono lb')}${iA(280, 42, 280, 62)}<g transform="translate(200,64)"><polygon points="80,0 160,30 80,60 0,30" class="f-y"/>${iT(80, 35, 'n > 0 ?', 'mono')}</g>
+  ${iA(280, 124, 280, 146)}${iT(292, 140, 'taip', 'lb', 'start')}${iB(190, 148, 180, 52, '', 'f-b')}${iT(280, 170, 'n = n / 10;', 'mono lb')}${iT(280, 190, 'k++;', 'mono lb')}${iP('M190 174 H120 V94 H196', 'ln')}<g class="ar"><line x1="186" y1="94" x2="198" y2="94" marker-end="url(#ah)"/></g>
+  ${iA(362, 94, 440, 94)}${iT(400, 86, 'ne', 'lb')}${iB(444, 76, 106, 36, 'k = 4', 'f-g', 'mono')}${iT(280, 240, 'kartojama, kol sąlyga teisinga;', 'lb')}${iT(280, 258, 'kiek kartų – iš anksto nežinoma', 'lb')}`, 'Ciklas while');
+ilMany([['g7b', 'Ciklas su sąlyga while'], ['i2', 'Ciklų rūšys']], IL_WHILE, 'Ciklas while tinka, kai kartojimų skaičius iš anksto nežinomas: čia skaičiuojama, kiek skaitmenų turi skaičius.');
+
+const IL_TRACE = iS(640, 210, `${iCodeBox(10, 10, 230, ['int s = 0;', 'for (int i = 1; i <= 4; i++)', '    s = s + i;'], { fs: 12 })}
+  ${iGrid(280, 10, [70, 70, 90], 30, [['žingsnis', 'i', 's'], ['pradžia', '–', '0'], ['1', '1', '1'], ['2', '2', '3'], ['3', '3', '6'], ['4', '4', '10']], { head: 1, cls: (r, c) => r === 5 && c === 2 ? 'f-g' : r ? 'f-n' : 'f-b', tc: (r) => r ? 'mono' : 'lb' })}
+  ${iT(522, 100, 'kiekvienoje eilutėje', 'lb', 'start')}${iT(522, 118, 'reikšmės po', 'lb', 'start')}${iT(522, 136, 'žingsnio', 'lb', 'start')}`, 'Ciklo sekimas lentele');
+ilMany([['g7b', 'Ciklo sekimas lentele'], ['i2', 'Išspręstas pavyzdys: kaip sekti']], IL_TRACE, 'Sekimo lentelė padeda nesuklysti: po kiekvieno kartojimo užrašome visų kintamųjų reikšmes.');
+
+const IL_ACC = iS(660, 200, [['Suma', ['s = 0;', 'cikle: s += x;'], 'f-b'], ['Kiekis', ['k = 0;', 'cikle: if (sąlyga) k++;'], 'f-g'], ['Didžiausias', ['mx = pirmas;', 'cikle: if (x > mx) mx = x;'], 'f-y']].map(([a, l, c], i) => iB(10 + i * 216, 10, 204, 36, a, c) + iCodeBox(10 + i * 216, 56, 204, l, { fs: 11.5 })).join('') + iT(330, 160, 'prieš ciklą – pradinė reikšmė, cikle – atnaujinimas,', 'lb') + iT(330, 178, 'po ciklo – rezultatas (vidurkis = s / k)', 'lb'), 'Kaupimo šablonai');
+ilMany([['g9f', 'Kaupimas cikle'], ['g10a', 'Kaupimas cikle'], ['dm2', 'Sumos ir sandaugos'], ['dm2', 'Kiekio ir vidurkio'], ['dm2', 'Didžiausios ir mažiausios'], ['ii5', 'Dažni skaičiavimo šablonai']], IL_ACC, 'Daugumą uždavinių sudaro šie trys šablonai. Svarbiausia – teisinga pradinė reikšmė prieš ciklą.');
+
+const IL_NEST = iS(560, 230, `${iT(130, 20, 'j →', 'lb')}${[1, 2, 3, 4].map(j => iT(130 + j * 70, 20, String(j), 'tt')).join('')}${[1, 2, 3].map(i => iT(80, 52 + (i - 1) * 50, 'i = ' + i, 'lb') + [1, 2, 3, 4].map(j => iB(110 + j * 70 - 30, 30 + (i - 1) * 50, 60, 40, String(i * j), i === 2 ? 'f-y' : 'f-b')).join('')).join('')}
+  ${iT(280, 196, 'išorinis ciklas (i) – eilutės, vidinis (j) – stulpeliai', 'lb')}${iT(280, 216, 'vidinis kartojamas visas kiekvienam i: 3 × 4 = 12 kartų', 'lb')}`, 'Ciklas cikle');
+ilMany([['g8b', 'Ciklas cikle'], ['g9f', 'Ciklas cikle'], ['g10a', 'Ciklas cikle']], IL_NEST, 'Kai išorinis ciklas pereina prie kitos reikšmės, vidinis prasideda iš naujo. Taip sudaroma daugybos lentelė.');
+
+const IL_ARR = iS(640, 170, `${iT(30, 34, 'a', 'tt')}${[7, 3, 9, 1, 5, 8].map((v, i) => iB(60 + i * 80, 14, 76, 44, String(v), i === 2 ? 'f-y' : 'f-b', 'big') + iT(98 + i * 80, 80, '[' + i + ']', 'mono lb')).join('')}
+  ${iT(320, 116, 'int a[6] = {7, 3, 9, 1, 5, 8};', 'mono')}${iT(320, 144, 'a[2] = 9 · indeksai nuo 0 iki n − 1 · elementų n = 6', 'lb')}`, 'Masyvas ir indeksai');
+ilMany([['g8b', 'Masyvai'], ['g10f', 'Masyvo aprašymas'], ['dm3', 'Duomenų rinkinys masyve']], IL_ARR, 'Masyvas – vienodo tipo reikšmių eilė. Į elementą kreipiamasi pagal indeksą, kuris prasideda nuo 0.');
+
+const IL_LIN = iS(640, 190, `${iT(320, 18, 'ieškome 5', 'tt')}${[7, 3, 9, 1, 5, 8].map((v, i) => iB(60 + i * 86, 30, 76, 44, String(v), i < 4 ? 'f-n' : i === 4 ? 'f-g' : 'f-b0', 'big') + iT(98 + i * 86, 94, i < 4 ? '✗' : i === 4 ? '✓ rasta' : '', i < 4 ? 'lb tr' : 'lb')).join('')}
+  ${iA(60, 120, 440, 120)}${iT(250, 144, 'tikriname iš eilės, kol randame arba baigiasi masyvas', 'lb')}${iT(250, 170, 'blogiausiu atveju – n palyginimų', 'lb')}`, 'Tiesinė paieška');
+ilMany([['g10b', 'Tiesinė paieška'], ['ii5', 'Tiesinė paieška'], ['dm2', 'Tiesinė paieška'], ['ii5', 'Pirmas ar paskutinis rastas']], IL_LIN, 'Tiesinė paieška tinka bet kokiam (ir nesurikiuotam) masyvui. Radus elementą, ciklą galima nutraukti (break).');
+
+const IL_BIN = iS(660, 230, `${[[0, 9, 4], [5, 9, 7], [5, 6, 5]].map(([l, r, m], k) => [2, 5, 8, 12, 16, 23, 38, 56, 72, 91].map((v, i) => iB(10 + i * 50, 14 + k * 64, 46, 40, String(v), i === m ? 'f-y' : i >= l && i <= r ? 'f-b' : 'f-n0', i < l || i > r ? 'lb' : '')).join('') + iT(518, 38 + k * 64, ['23 > 16 → dešinėn', '23 < 56 → kairėn', '23 = 23 ✓'][k], 'lb', 'start')).join('')}
+  ${iT(330, 214, 'kiekvieną kartą sritis sumažėja perpus: 1000 elementų – ne daugiau kaip 10 žingsnių', 'lb')}`, 'Dvejetainė paieška');
+ilPut('g10b', 'Dvejetainė paieška', IL_BIN, 'Dvejetainė paieška veikia tik surikiuotame masyve: lyginame su viduriniu elementu ir atmetame pusę.');
+
+const IL_BUB = iS(640, 210, `${[[5, 1, 4, 2, 8], [1, 5, 4, 2, 8], [1, 4, 5, 2, 8], [1, 4, 2, 5, 8]].map((r, k) => r.map((v, i) => iB(40 + i * 56, 10 + k * 46, 50, 38, String(v), (i === k || i === k + 1) && k < 4 ? 'f-y' : k === 3 && i === 4 ? 'f-g' : 'f-b')).join('') + iT(340, 34 + k * 46, ['5 > 1 → sukeisti', '5 > 4 → sukeisti', '5 > 2 → sukeisti', '5 < 8 → palikti'][k], 'lb', 'start')).join('')}
+  ${iT(520, 100, 'po vieno ėjimo', 'lb')}${iT(520, 118, 'didžiausias', 'lb')}${iT(520, 136, '„išplaukia“ į galą', 'lb')}`, 'Burbulo rikiavimas');
+ilPut('g8b', 'Rikiavimas burbuliuku', IL_BUB, 'Lyginami gretimi elementai ir sukeičiami, jei stovi ne ta tvarka. Pakartojus n − 1 kartų, masyvas surikiuotas.');
+
+const IL_BIGO = iS(640, 210, `${iL(60, 180, 600, 180)}${iL(60, 180, 60, 20)}${iT(330, 204, 'duomenų kiekis n →', 'lb')}${iT(30, 100, 'laikas', 'lb')}
+  ${iP('M60 175 L600 150', 'lng')}${iP('M60 178 ' + Array.from({ length: 28 }, (_, i) => `L${60 + i * 20} ${178 - (i * 20 / 540) * (i * 20 / 540) * 170}`).join(' '), 'lnr')}${iP('M60 178 L600 172', 'lnb')}
+  ${iT(600, 144, 'tiesinė (n)', 'lb', 'end')}${iT(420, 70, 'kvadratinė (n²)', 'lb tr')}${iT(600, 166, 'logaritminė (log n)', 'lb', 'end')}`, 'Algoritmų sudėtingumo palyginimas');
+ilPut('g10b', 'Kaip palyginti algoritmus', IL_BIGO, 'Kai n padidėja 10 kartų, tiesinės paieškos laikas išauga 10 kartų, burbulo rikiavimo – 100 kartų, o dvejetainės paieškos – vos keliais žingsniais.');
+
+const IL_REV = iS(640, 210, `${iT(80, 30, 'apvertimas', 'tt')}${[1, 2, 3, 4, 5].map((v, i) => iB(160 + i * 60, 10, 54, 36, String(v), 'f-b')).join('')}${[[0, 4], [1, 3]].map(([a, b], k) => iP(`M${187 + a * 60} 48 Q ${187 + (a + b) * 30} ${80 + k * 14} ${187 + b * 60} 48`, 'ln dash')).join('')}${[5, 4, 3, 2, 1].map((v, i) => iB(160 + i * 60, 92, 54, 36, String(v), 'f-g')).join('')}
+  ${iT(80, 170, 'poslinkis kairėn', 'tt')}${[2, 3, 4, 5, 1].map((v, i) => iB(160 + i * 60, 152, 54, 36, String(v), i === 4 ? 'f-y' : 'f-c')).join('')}${iT(520, 176, 'pirmasis → į galą', 'lb', 'start')}`, 'Masyvo apvertimas ir poslinkis');
+ilMany([['g10f', 'Paieška, apvertimas, poslinkis'], ['g10f', 'Poslinkis ciklu']], IL_REV, 'Apverčiant keičiami vietomis pirmas su paskutiniu, antras su priešpaskutiniu… iki vidurio. Poslinkiui pirmąjį elementą reikia įsiminti atskirai.');
+
+const IL_FREQ = iS(640, 200, `${iT(20, 30, 'duomenys:', 'lb', 'start')}${iT(110, 30, '3 1 3 0 2 3 1', 'mono', 'start')}${iA(230, 50, 230, 80)}
+  ${[1, 2, 1, 3].map((v, i) => iB(120 + i * 80, 86, 70, 44, String(v), 'f-y', 'big') + iT(155 + i * 80, 150, 'kiek[' + i + ']', 'mono lb')).join('')}${iT(470, 112, 'kiek[x]++;', 'mono', 'start')}${iT(320, 186, 'indeksas – reikšmė, elementas – kiek kartų ji pasikartojo', 'lb')}`, 'Dažnių masyvas');
+ilPut('g10f', 'Dažnių masyvas', IL_FREQ, 'Kai reikšmės – nedideli sveikieji skaičiai, jų dažnius patogu skaičiuoti masyve, kurio indeksas yra pati reikšmė.');
+
+const IL_STR = iS(640, 190, `${[...'Labas'].map((c, i) => iB(80 + i * 80, 14, 74, 48, c, 'f-v', 'big') + iT(117 + i * 80, 84, 's[' + i + ']', 'mono lb')).join('')}
+  ${iT(320, 120, 's.length() = 5   ·   s.substr(1, 3) = "aba"   ·   s.find("b") = 2', 'mono lb')}${iT(320, 156, 'string – simbolių eilutė; kaip ir masyve, indeksai nuo 0', 'lb')}`, 'Eilutė string');
+ilMany([['g10f', 'Eilutės (string)'], ['ii3', 'Eilučių funkcijos'], ['i2', 'Eilutės ir failai'], ['ii3', 'Eilučių operacijos, kurių']], IL_STR, 'Eilutės simboliai numeruojami nuo 0. substr(pradžia, ilgis) iškerpa dalį, o find grąžina pirmos rastos vietos indeksą.');
+
+const IL_CHR = iS(640, 170, `${[["'0'…'9'", '48…57', 'isdigit', 'f-b'], ["'A'…'Z'", '65…90', 'isupper', 'f-g'], ["'a'…'z'", '97…122', 'islower', 'f-y'], ["' '", '32', 'isspace', 'f-n']].map(([a, b, c, k], i) => iB(14 + i * 156, 14, 144, 40, a, k, 'mono') + iT(86 + i * 156, 78, 'kodai ' + b, 'lb') + iT(86 + i * 156, 100, c + '(ch)', 'mono lb')).join('')}${iT(320, 146, "skaitmens reikšmė: ch - '0'   ·   mažoji → didžioji: toupper(ch)", 'mono lb')}`, 'Simbolių tikrinimas');
+ilMany([['g10f', 'Simbolių apdorojimas'], ['ii3', 'Simboliai ir jų tikrinimas'], ['ii5', 'Lietuviškos raidės']], IL_CHR, 'Simbolis kompiuteryje – skaičius (kodas). Todėl simbolius galima lyginti ir iš jų atimti, pvz., \'7\' − \'0\' = 7.');
+
+const IL_FILE = iS(660, 160, `${icDoc(20, 40, 'f-y')}${iT(36, 110, 'duomenys.txt', 'lb')}${iA(60, 60, 120, 60, 'ifstream')}${iB(126, 34, 180, 52, 'programa', 'f-v')}${iA(312, 60, 372, 60, 'ofstream')}${icDoc(380, 40, 'f-g')}${iT(396, 110, 'rezultatai.txt', 'lb')}
+  ${iCodeBox(440, 20, 210, ['ifstream fd("duomenys.txt");', 'ofstream fr("rezultatai.txt");', 'fd >> n;  fr << n;'], { fs: 10.5, lh: 18 })}${iT(330, 150, 'skaitoma kaip iš klaviatūros (>>), rašoma kaip į ekraną (<<)', 'lb')}`, 'Darbas su failais');
+ilMany([['g10a', 'Failai'], ['dm3', 'Duomenų skaitymas iš failo'], ['dm3', 'Rezultatų rašymas į failą'], ['g9b', 'Duomenys iš failo'], ['ii3', 'Failų atidarymo būdai']], IL_FILE, 'Failų srautai naudojami taip pat kaip cin ir cout, tik vietoj klaviatūros ir ekrano – failai.');
+
+const IL_CSV = iS(640, 170, `${iB(20, 20, 330, 40, 'Jonas;Petraitis;9;8;10', 'f-n', 'mono')}${iA(186, 64, 186, 92)}${['Jonas', 'Petraitis', '9', '8', '10'].map((v, i) => iB(20 + [0, 90, 200, 250, 300][i], 96, [84, 104, 44, 44, 50][i], 36, v, ['f-b', 'f-b', 'f-g', 'f-g', 'f-g'][i], 'mono lb')).join('')}
+  ${iCodeBox(380, 20, 250, ["getline(fd, vardas, ';');", "getline(fd, pavarde, ';');", 'fd >> a >> sk >> b;'], { fs: 10.5, lh: 18 })}${iT(320, 160, 'skyriklis ; atskiria laukus; tekstą skaitome getline su skyrikliu', 'lb')}`, 'CSV eilutės skaidymas');
+ilMany([['ii3', 'CSV failai'], ['ii3', 'Eilutės dalijimas pagal tarpus'], ['ii3', 'Kiek laukų perskaito getline']], IL_CSV, 'CSV faile kiekvienas įrašas – eilutė, o laukai atskirti skyrikliu (; arba ,).');
+
+const IL_IGN = iS(640, 180, `${iB(20, 20, 200, 36, '5↵', 'f-n', 'mono')}${iB(20, 64, 200, 36, 'Jonas Petraitis↵', 'f-n', 'mono')}
+  ${iT(240, 42, 'cin >> n;  perskaito 5, ↵ lieka', 'lb', 'start')}${iT(240, 86, 'getline be ignore() perskaitytų tuščią liekaną ↵', 'lb tr', 'start')}${iB(240, 110, 380, 36, 'cin.ignore();  getline(cin, vardas);', 'f-g', 'mono lb')}`, 'Kodėl reikia ignore()');
+ilPut('ii3', 'Kodėl reikia ignore()', IL_IGN, 'Operatorius >> palieka eilutės pabaigos simbolį. ignore() jį praleidžia, kad getline perskaitytų tikrą kitą eilutę.');
+
+const IL_FN = iS(640, 190, `${iB(20, 60, 100, 40, 'a = 3', 'f-b', 'mono')}${iB(20, 110, 100, 40, 'b = 4', 'f-b', 'mono')}${iA(124, 80, 200, 100)}${iA(124, 130, 200, 110)}
+  ${iR(206, 50, 220, 110, 'f-v', 16)}${iT(316, 90, 'int suma(int x, int y)', 'mono lb')}${iT(316, 120, 'return x + y;', 'mono lb')}${iA(432, 105, 500, 105)}${iB(506, 84, 110, 42, '7', 'f-g', 'big')}
+  ${iT(316, 30, 'funkcija – mašina: įėjimai → rezultatas', 'lb')}${iT(316, 184, 'int r = suma(3, 4);', 'mono')}`, 'Funkcija');
+ilMany([['g10a', 'Funkcijos'], ['ii4', 'Funkcijos'], ['dm3', 'Funkcijos, grąžinančios'], ['g10a', 'Funkcijos: kodėl ir kaip']], IL_FN, 'Funkcija gauna reikšmes per parametrus ir grąžina rezultatą su return. Vieną kartą parašytą funkciją galima kviesti daug kartų.');
+
+const IL_PARAM = iS(640, 210, `${iCodeBox(10, 10, 300, ['void dvigubinti(int &x) {', '    x = x * 2;', '}', 'int a = 5;  dvigubinti(a);'], { fs: 12 })}
+  ${iT(470, 28, 'reikšme (int x)', 'tt')}${iB(370, 40, 80, 34, 'a = 5', 'f-b', 'mono lb')}${iB(500, 40, 80, 34, 'x = 10', 'f-y', 'mono lb')}${iT(470, 96, 'kopija – a nepasikeičia', 'lb')}
+  ${iT(470, 130, 'nuoroda (int &x)', 'tt')}${iB(400, 142, 140, 34, 'a, x = 10', 'f-g', 'mono lb')}${iT(470, 198, 'ta pati vieta – a pasikeičia', 'lb')}`, 'Formalieji ir faktiniai parametrai');
+ilPut('dm3', 'Formalieji ir faktiniai parametrai', IL_PARAM, 'Funkcijos antraštėje – formalieji parametrai (x), kvietime – faktiniai (a). Su & funkcija dirba su tuo pačiu kintamuoju.');
+
+const IL_STRUCT = iS(640, 200, `${iCodeBox(10, 10, 250, ['struct Mokinys {', '    string vardas;', '    int klase;', '    double vidurkis;', '};'], { fs: 12 })}
+  ${iR(310, 20, 300, 140, 'f-v', 12)}${iT(460, 46, 'Mokinys m', '')}${[['vardas', '"Ona"'], ['klase', '8'], ['vidurkis', '9.2']].map(([a, b], i) => iT(330, 78 + i * 28, 'm.' + a, 'mono lb', 'start') + iB(470, 62 + i * 28, 120, 24, b, 'f-n', 'mono lb')).join('')}
+  ${iT(460, 186, 'vienas kintamasis su keliais laukais', 'lb')}`, 'Struktūra');
+ilMany([['ii4', 'Struktūra'], ['ii4', 'Struktūrų masyvas ir masyvas']], IL_STRUCT, 'Struktūra sujungia susijusius duomenis. Struktūrų masyve kiekvienas elementas – visas įrašas: m[i].vardas, m[i].vidurkis.');
+
+const IL_VEC = iS(640, 170, `${[3, 8, 1].map((v, i) => iB(40 + i * 70, 20, 64, 44, String(v), 'f-b')).join('')}${iB(250, 20, 64, 44, '6', 'f-g')}${iT(282, 86, 'push_back(6)', 'mono lb')}${iR(320, 20, 64, 44, 'f-n0', 8)}${iT(352, 48, '…', 'lb')}
+  ${iT(500, 36, 'v.size() = 4', 'mono', 'start')}${iT(500, 60, 'v[0] = 3', 'mono', 'start')}${iT(320, 130, 'vector<int> v;  dydis keičiasi pagal poreikį', 'mono lb')}${iT(320, 154, 'v.erase(v.begin() + i) – pašalina i-ąjį elementą', 'mono lb')}`, 'Vektorius');
+ilMany([['ii4', 'Vektoriai'], ['g10f', 'Vektoriai'], ['ii5', 'Įterpimas ir šalinimas vektoriuje'], ['ii5', 'vector, map ir sort']], IL_VEC, 'Vektorius – masyvas, kuris pats auga. Nereikia iš anksto žinoti, kiek bus elementų.');
+
+const IL_SCOPE = iS(640, 220, `${iR(20, 10, 300, 200, 'f-n', 10)}${iT(40, 32, 'globalus: int n;', 'mono lb', 'start')}${iR(40, 46, 260, 150, 'f-b', 10)}${iT(56, 68, 'main(): int a;', 'mono lb', 'start')}${iR(60, 84, 220, 96, 'f-y', 10)}${iT(76, 106, 'for: int i;', 'mono lb', 'start')}${iT(170, 148, 'i matomas tik čia', 'lb')}
+  ${iT(470, 26, 'rekursija: fakt(3)', 'tt')}${[['fakt(3) = 3 · fakt(2)', 0], ['fakt(2) = 2 · fakt(1)', 1], ['fakt(1) = 1', 2]].map(([a, i]) => iB(360 + i * 20, 40 + i * 50, 240 - i * 20, 38, a, ['f-v', 'f-c', 'f-g'][i], 'mono lb')).join('')}${iT(470, 206, 'grįžtant: 1 → 2 → 6', 'lb')}`, 'Matomumo sritis ir rekursija');
+ilPut('ii4', 'Matomumo sritis ir rekursija', IL_SCOPE, 'Kintamasis gyvuoja tik tame bloke { }, kuriame aprašytas. Rekursinė funkcija kviečia save, kol pasiekia bazinį atvejį.');
+
+const IL_GROUP = iS(640, 190, `${iGrid(20, 10, [100, 70], 28, [['Miestas', 'Kiekis'], ['Vilnius', '3'], ['Kaunas', '5'], ['Vilnius', '4'], ['Klaipėda', '2'], ['Kaunas', '1']], { head: 1, cls: (r) => r === 0 ? 'f-b' : ['', 'f-y', 'f-c', 'f-y', 'f-v', 'f-c'][r], tc: () => 'lb' })}
+  ${iA(200, 90, 270, 90)}${iGrid(280, 40, [110, 70], 30, [['Vilnius', '7'], ['Kaunas', '6'], ['Klaipėda', '2']], { cls: (r) => ['f-y', 'f-c', 'f-v'][r], tc: () => 'lb' })}${iT(560, 60, 'ieškome, ar', 'lb')}${iT(560, 78, 'grupė jau yra;', 'lb')}${iT(560, 96, 'jei ne – kuriame', 'lb')}`, 'Grupavimas');
+ilMany([['ii5', 'Grupavimas (agregavimas)'], ['ii5', 'Dviejų lygių grupavimas'], ['ii4', 'Išspręstas pavyzdys: grupavimas']], IL_GROUP, 'Grupuojant kiekvienam įrašui surandama jo grupė (pvz., masyve paieška pagal pavadinimą) ir prie jos pridedama reikšmė.');
+
+const IL_MSORT = iS(640, 206, `${iGrid(20, 10, [100, 70, 80], 28, [['Vardas', 'Klasė', 'Taškai'], ['Ona', '8', '90'], ['Rokas', '7', '85'], ['Ieva', '8', '95'], ['Jonas', '7', '85']], { head: 1, tc: () => 'lb' })}${iA(276, 80, 320, 80)}
+  ${iGrid(330, 10, [100, 70, 80], 28, [['Vardas', 'Klasė', 'Taškai'], ['Jonas', '7', '85'], ['Rokas', '7', '85'], ['Ieva', '8', '95'], ['Ona', '8', '90']], { head: 1, cls: (r) => r === 0 ? 'f-b' : r < 3 ? 'f-y' : 'f-c', tc: () => 'lb' })}
+  ${iT(320, 176, '1) pagal klasę didėjančiai, 2) tos pačios klasės – taškai mažėjančiai,', 'lb')}${iT(320, 194, '3) lygūs taškai – vardas pagal abėcėlę', 'lb')}`, 'Rikiavimas pagal kelis kriterijus');
+ilMany([['ii5', 'Rikiavimas pagal kelis kriterijus'], ['ii4', 'Rikiavimas pagal kelis kriterijus']], IL_MSORT, 'Lyginimo funkcija pirmiausia lygina pagal pagrindinį kriterijų, o tik jam sutapus – pagal kitą.');
+
+const IL_EUC = iS(640, 190, `${[['48', '18', '12'], ['18', '12', '6'], ['12', '6', '0']].map(([a, b, r], i) => iB(30, 14 + i * 46, 220, 36, `${a} % ${b} = ${r}`, r === '0' ? 'f-g' : 'f-b', 'mono') + (i < 2 ? iA(256, 32 + i * 46, 286, 54 + i * 46) : '')).join('')}${iB(300, 106, 200, 36, 'DBD(48, 18) = 6', 'f-y', 'mono')}
+  ${iT(320, 176, 'kol liekana ne 0: (a, b) ← (b, a % b)', 'mono lb')}`, 'Euklido algoritmas');
+ilMany([['g10a', 'Euklido algoritmas'], ['dm1', 'Euklido algoritmas']], IL_EUC, 'Didžiausias bendras daliklis lieka tas pats, jei didesnį skaičių pakeičiame liekana. Kai liekana 0, atsakymas – paskutinis daliklis.');
+
+const IL_PRIME = iS(640, 170, `${iT(30, 34, 'ar 37 pirminis?', 'tt', 'start')}${[2, 3, 4, 5, 6].map((d, i) => iB(30 + i * 76, 50, 70, 36, '37 % ' + d, 'f-n', 'mono lb') + iT(65 + i * 76, 106, '≠ 0', 'lb')).join('')}${iT(440, 74, '7 · 7 = 49 > 37 → stop', 'lb', 'start')}
+  ${iB(30, 120, 300, 36, 'daliklių nerasta → pirminis', 'f-g')}${iT(480, 140, 'tikriname tik iki √n: d * d <= n', 'mono lb')}`, 'Ar skaičius pirminis');
+ilPut('g10a', 'Ar skaičius pirminis', IL_PRIME, 'Jei skaičius turi daliklį, didesnį už šaknį, jis turi ir mažesnį. Todėl tikrinti užtenka iki √n.');
+
+const IL_DIG = iS(640, 190, `${[['4705', '5', '470'], ['470', '0', '47'], ['47', '7', '4'], ['4', '4', '0']].map(([n, d, q], i) => iT(40, 38 + i * 38, n, 'mono', 'start') + iT(120, 38 + i * 38, `% 10 = ${d}`, 'mono lb', 'start') + iB(220, 18 + i * 38, 40, 30, d, 'f-y', 'mono') + iT(290, 38 + i * 38, `/ 10 = ${q}`, 'mono lb', 'start')).join('')}
+  ${iT(500, 60, 'suma = 16', 'mono')}${iT(500, 90, 'atvirkščiai: 5074', 'mono')}${iT(320, 182, 'paskutinis skaitmuo – n % 10, jį „nukerpa“ n = n / 10', 'lb')}`, 'Skaičiaus skaitmenys');
+ilPut('g10a', 'Skaičiaus skaitmenys', IL_DIG, 'Kartodami % 10 ir / 10, gauname skaitmenis nuo galo. Ciklas sukasi, kol n > 0.');
+
+const IL_LL = iS(640, 130, `${iB(20, 20, 280, 40, 'int: iki ≈ 2 147 483 647', 'f-y', 'mono lb')}${iB(320, 20, 300, 40, 'long long: iki ≈ 9,2 · 10¹⁸', 'f-g', 'mono lb')}${iT(320, 96, '100 000 · 100 000 = 10¹⁰ netelpa į int – rezultatas sugadinamas (perpildymas)', 'lb')}`, 'Sveikųjų tipų ribos');
+ilMany([['g10a', 'Didelių skaičių tipas'], ['g9f', 'Ciklo žingsnis ir didelės sumos']], IL_LL, 'Jei suma ar sandauga gali viršyti 2 milijardus, naudokite long long.');
+
+const IL_BUGS = iS(660, 170, [['Sintaksės', 'kompiliatorius nesupranta', 'trūksta ; ar }', 'f-r'], ['Vykdymo', 'programa sustoja', 'dalyba iš 0, už masyvo ribų', 'f-y'], ['Loginė', 'veikia, bet blogai', '< vietoj <=, s = 1 vietoj 0', 'f-v']].map(([a, b, c, k], i) => iB(10 + i * 216, 14, 204, 40, a + ' klaida', k) + iT(112 + i * 216, 82, b, '') + iT(112 + i * 216, 106, c, 'mono lb')).join('') + iT(330, 150, 'sunkiausia rasti logines – padeda sekimo lentelė ir testai', 'lb'), 'Klaidų rūšys');
+ilMany([['g7b', 'Klaidų paieška'], ['dm2', 'Sintaksės ir loginės klaidos'], ['dm2', 'Programos derinimas'], ['g9b', 'Dažnos klaidos'], ['ii3', 'Tipinės skaitymo klaidos'], ['ii6', 'Kaip ieškoti klaidų']], IL_BUGS, 'Sintaksės klaidas parodo kompiliatorius. Logines klaidas tenka ieškoti patiems: tarpiniais išvedimais ir sekimo lentele.');
+
+const IL_TEST = iS(660, 150, [['Įprasti', 'n = 5; 3 7 2 9 4', 'f-b'], ['Kraštiniai', 'n = 1; lygūs; 0; < 0', 'f-y'], ['Dideli', 'n = 1000; didelės', 'f-v']].map(([a, b, c], i) => iB(10 + i * 216, 14, 204, 40, a + ' atvejai', c) + iT(112 + i * 216, 82, b, 'mono lb')).join('') + iT(330, 130, 'testas = pradiniai duomenys + laukiamas rezultatas', 'lb'), 'Testavimo atvejai');
+ilMany([['dm3', 'Testavimas įvairiais duomenimis'], ['ii5', 'Kraštiniai atvejai'], ['g6b', 'Testavimas ir klaidos'], ['g6f', 'Testavimas']], IL_TEST, 'Programa, kuri veikia su vienu pavyzdžiu, dar nebūtinai teisinga. Kraštiniai atvejai dažniausiai atskleidžia klaidas.');
+
+const IL_DECOMP = iS(620, 200, `${iB(210, 10, 200, 40, 'Pažymių ataskaita', 'f-v')}${[['nuskaityti', 70], ['apskaičiuoti', 310], ['išvesti', 550]].map(([a, x]) => iL(310, 50, x, 80) + iB(x - 70, 80, 140, 36, a, 'f-b', 'lb')).join('')}
+  ${[['vidurkis', 250], ['geriausias', 370]].map(([a, x]) => iL(310, 116, x, 146) + iB(x - 55, 146, 110, 32, a, 'f-g', 'lb')).join('')}`, 'Uždavinio skaidymas dalimis');
+ilMany([['dm3', 'Skaidymas dalimis'], ['ii4', 'Kaip suplanuoti programą'], ['dm3', 'Uždavinių sprendimo automatizavimas']], IL_DECOMP, 'Didelį uždavinį suskaidžius į mažesnes dalis, kiekvieną galima parašyti ir patikrinti atskirai – dažnai kaip atskirą funkciją.');
+
+const IL_SDLC = iS(660, 240, `${[['Analizė', 'ko reikia?'], ['Projektavimas', 'kaip veiks?'], ['Programavimas', 'kodas'], ['Testavimas', 'ar teisingai?'], ['Diegimas', 'naudotojams'], ['Priežiūra', 'taisymai']].map(([a, b], i) => { const an = -Math.PI / 2 + i * Math.PI / 3, x = 330 + 230 * Math.cos(an), y = 116 + 82 * Math.sin(an); return iB(x - 70, y - 20, 140, 40, a, ['f-b', 'f-v', 'f-g', 'f-y', 'f-c', 'f-n'][i], 'lb') + iT(x, y + 34, b, 'lb'); }).join('')}${iT(330, 124, '🔁', 'big')}`, 'Programinės įrangos kūrimo ciklas');
+ilMany([['g10d', 'Programinio projekto etapai'], ['ii1', 'Programinės įrangos projektavimas'], ['g10d', 'Kūrybinis projektas']], IL_SDLC, 'Programos kūrimas – ciklas: po naudotojų atsiliepimų vėl analizuojama, ką patobulinti.');
+
+const IL_HTML = iS(660, 230, `${iCodeBox(10, 10, 290, ['<html>', '  <head>', '    <title>Mano</title>', '  </head>', '  <body>', '    <h1>Antraštė</h1>', '    <p>Tekstas</p>', '  </body>', '</html>'], { fs: 11, lh: 21 })}
+  ${iB(440, 10, 100, 32, 'html', 'f-v', 'mono')}${iL(490, 42, 400, 70)}${iL(490, 42, 580, 70)}${iB(350, 70, 100, 32, 'head', 'f-b', 'mono')}${iB(530, 70, 100, 32, 'body', 'f-g', 'mono')}${iL(400, 102, 400, 130)}${iB(350, 130, 100, 30, 'title', 'f-b', 'mono lb')}${iL(580, 102, 530, 130)}${iL(580, 102, 630, 130)}${iB(486, 130, 80, 30, 'h1', 'f-g', 'mono lb')}${iB(586, 130, 64, 30, 'p', 'f-g', 'mono lb')}
+  ${iT(500, 196, 'žymės sudaro medį: viena kitos viduje', 'lb')}`, 'HTML puslapio struktūra');
+ilMany([['g10d', 'Tinklalapio struktūra'], ['g10d', 'HTML puslapio struktūra']], IL_HTML, 'head aprašo puslapį (pavadinimas, stiliai), o body – tai, ką mato lankytojas.');
+
+const IL_BOX = iS(560, 230, `${iR(30, 10, 500, 210, 'f-y', 4)}${iT(60, 32, 'margin', 'lb', 'start')}${iR(70, 44, 420, 142, 'f-n', 2)}${iT(96, 64, 'border', 'lb', 'start')}${iR(90, 74, 380, 98, 'f-g', 2)}${iT(110, 94, 'padding', 'lb', 'start')}${iR(150, 104, 260, 52, 'f-b', 2)}${iT(280, 136, 'turinys (width × height)', 'lb')}`, 'CSS dėžutės modelis');
+ilPut('g10d', 'CSS stiliai', IL_BOX, 'Kiekvienas elementas – dėžutė: turinys, vidinis tarpas (padding), rėmelis (border) ir išorinis tarpas (margin).');
+
+// ---------- Scratch blokų pavyzdžiai ----------
+const blkFig = src => typeof blocksHTML === 'function' ? blocksHTML(src) : '';
+const IL_SB = (src) => `<div style="text-align:left;display:inline-block">${blkFig(src)}</div>`;
+ilPut('g6f', 'Kintamieji žaidime', IL_SB('kai paspaudžiama žalia vėliavėlė\nnustatyti taškai į 0\namžinai\n  jei liečia Obuolys? tada\n    pakeisti taškai per 1\n    pereiti į atsitiktinė pozicija'), 'Kintamasis „taškai“ pradžioje nustatomas į 0, o paliečius obuolį padidinamas vienetu.');
+ilPut('g6f', 'Atsitiktiniai skaičiai', IL_SB('kai paspaudžiama žalia vėliavėlė\namžinai\n  eiti į x: (atsitiktinis nuo -200 iki 200) y: 180\n  laukti 1 sek.'), 'Atsitiktinis skaičius kiekvieną kartą kitoks – todėl žaidimas nenuspėjamas.');
+ilPut('g6f', 'Laikmatis', IL_SB('kai paspaudžiama žalia vėliavėlė\nnustatyti laikmatį iš naujo\nlaukti, kol (laikmatis) > 30\nsakyti Laikas baigėsi!\nstabdyti visus'), 'Laikmatis skaičiuoja sekundes nuo paleidimo – juo galima riboti žaidimo trukmę.');
+ilPut('g6f', 'Kopijos (klonai)', IL_SB('kai paspaudžiama žalia vėliavėlė\nslėpti\nkartoti 10\n  sukurti savo kopiją\n  laukti 0.5 sek.'), 'Vienas veikėjas gali sukurti daug savo kopijų – pvz., krentančių žvaigždžių.');
+ilPut('g6b', 'Jutikliai', IL_SB('kai paspaudžiama žalia vėliavėlė\namžinai\n  jei liečia spalvą raudona? tada\n    sakyti Au! 1 sek.\n    eiti į x: 0 y: 0'), 'Jutiklių blokai tikrina, ar veikėjas liečia spalvą, kitą veikėją ar kraštą.');
+ilPut('g6b', 'Kintamieji, klausimai ir atsakymai', IL_SB('kai paspaudžiama žalia vėliavėlė\nklausti Kiek bus 7 × 8? ir laukti\njei (atsakymas) = 56 tada\n  sakyti Teisingai!\nkitaip\n  sakyti Pabandyk dar kartą'), 'Atsakymas į klausimą patenka į bloką „atsakymas“, kurį galima palyginti su teisingu.');
+ilPut('g6b', 'Savi blokai su parametrais', IL_SB('apibrėžti daugiakampis (kraštinių)\nkartoti (kraštinių)\n  eiti 50 žingsnių\n  pasukti ↻ (360 / kraštinių) laipsnių'), 'Savas blokas su parametru leidžia tą pačią programą naudoti skirtingiems skaičiams.');
+ilPut('g5b', 'Išspręstas pavyzdys: daugiakampiai', IL_SB('kai paspaudžiama žalia vėliavėlė\nnuleisti pieštuką\nkartoti 6\n  eiti 80 žingsnių\n  pasukti ↻ 60 laipsnių'), 'Šešiakampis: 6 kraštinės, kiekvieną kartą pasukama 360 : 6 = 60 laipsnių.');
+
+// ===== Teorijos iliustracijos (4): mikrovaldikliai, 3D, modeliavimas, olimpiadų algoritmai ir kita =====
+
+// ---------- Mikrovaldikliai ----------
+const IL_MCU = iS(660, 210, `${iR(220, 30, 220, 150, 'f-c', 10)}${iT(330, 60, 'mikrovaldiklis', '')}${iR(280, 80, 100, 60, 'f-code', 4)}${iT(330, 116, 'CPU + atmintis', 'cdk-t lb')}${Array.from({ length: 8 }, (_, i) => iR(232 + i * 26, 30, 10, 12, 'f-y', 1) + iR(232 + i * 26, 168, 10, 12, 'f-y', 1)).join('')}
+  ${[['mygtukas', 40], ['šviesos jutiklis', 90], ['temperatūros jutiklis', 140]].map(([a, y]) => iB(10, y - 18, 160, 34, a, 'f-b', 'lb') + iA(172, y, 218, y)).join('')}${iT(90, 196, 'įvestis', 'lb')}
+  ${[['šviesos diodas', 40], ['variklis', 90], ['garsiakalbis', 140]].map(([a, y]) => iA(442, y, 488, y) + iB(490, y - 18, 160, 34, a, 'f-g', 'lb')).join('')}${iT(570, 196, 'išvestis', 'lb')}`, 'Mikrovaldiklis su įvestimis ir išvestimis');
+ilMany([['g7f', 'Kas yra mikrovaldiklis'], ['g7f', 'Įvestis ir išvestis'], ['g9m', 'Arduino Uno plokštė']], IL_MCU, 'Mikrovaldiklis – mažas kompiuteris viename luste. Jis skaito jutiklius (įvestis) ir valdo įrenginius (išvestis) pagal įkeltą programą.');
+
+const IL_LOOPF = iS(640, 200, `${iCodeBox(10, 10, 270, ['void setup() {', '  pinMode(13, OUTPUT);', '}', 'void loop() {', '  digitalWrite(13, HIGH);', '  delay(500);', '  digitalWrite(13, LOW);', '  delay(500);', '}'], { fs: 11, lh: 19 })}
+  ${iB(330, 20, 130, 40, 'setup()', 'f-b', 'mono')}${iT(540, 44, 'vieną kartą', 'lb')}${iA(395, 62, 395, 96)}${iB(330, 98, 130, 40, 'loop()', 'f-g', 'mono')}${iT(540, 122, 'kartojama be galo', 'lb')}${iP('M462 118 C 520 160, 330 180, 340 140', 'ln')}<g class="ar"><line x1="342" y1="146" x2="338" y2="140" marker-end="url(#ah)"/></g>`, 'Arduino programos sandara');
+ilMany([['g7f', 'Kaip veikia Arduino programa'], ['g9m', 'Pagrindinės komandos']], IL_LOOPF, 'setup() paruošia kontaktus vieną kartą, o loop() sukasi tol, kol plokštė maitinama – šis pavyzdys mirksi šviesos diodu.');
+
+const IL_LED = iS(640, 210, `${iP('M80 40 H300', 'lnr')}${iP('M380 40 H520 V160 H80 V40', 'ln')}${iR(300, 28, 80, 24, 'f-y', 3)}${iT(340, 18, '220 Ω', 'lb')}<polygon points="500,90 540,90 520,120" class="f-r"/>${iL(500, 120, 540, 120, 'lnr')}${iT(560, 110, 'LED', 'lb', 'start')}
+  ${iB(20, 24, 60, 32, '5 V', 'f-r', 'lb')}${iB(20, 144, 60, 32, 'GND', 'f-n', 'lb')}${iT(320, 196, 'rezistorius riboja srovę, kad diodas nesudegtų: I = U / R', 'lb')}${iA(200, 60, 260, 60)}${iT(230, 80, 'srovė', 'lb')}`, 'Paprasta šviesos diodo grandinė');
+ilPut('g9m', 'Elektros grandinės pagrindai', IL_LED, 'Srovė teka uždara grandine nuo + iki −. Šviesos diodas jungiamas ilgesne kojele į pliusą ir visada su rezistoriumi.');
+
+const IL_PWM = iS(640, 210, `${[[25, '25 % – blanku'], [50, '50 %'], [75, '75 % – ryšku']].map(([d, a], k) => { const y = 20 + k * 62; let p = `M30 ${y + 40}`; for (let i = 0; i < 4; i++) { const x = 30 + i * 100; p += ` V${y} H${x + d} V${y + 40} H${x + 100}`; } return iP(p, 'lnb') + iT(450, y + 26, a, 'lb', 'start'); }).join('')}`, 'PWM signalas');
+ilPut('g9m', 'Analoginiai jutikliai ir PWM', IL_PWM, 'PWM greitai jungia ir išjungia signalą. Kuo ilgiau įjungta per periodą, tuo diodas atrodo ryškesnis. analogWrite(pin, 0…255).');
+
+const IL_PULL = iS(640, 190, `${iB(40, 70, 120, 50, 'kontaktas 2', 'f-c', 'lb')}${iL(160, 95, 300, 95)}${iL(300, 95, 340, 75, 'ln thick')}${iL(340, 95, 440, 95)}${iB(440, 76, 80, 38, 'GND', 'f-n', 'lb')}${iT(320, 60, 'mygtukas', 'lb')}
+  ${iT(320, 150, 'INPUT_PULLUP: nepaspaustas – HIGH, paspaustas – LOW', 'mono lb')}${iT(320, 174, 'if (digitalRead(2) == LOW) – mygtukas paspaustas', 'mono lb')}`, 'Mygtukas su INPUT_PULLUP');
+ilPut('g9m', 'Mygtukas ir INPUT_PULLUP', IL_PULL, 'Vidinis rezistorius „pritraukia“ kontaktą prie HIGH. Paspaudus mygtuką kontaktas sujungiamas su GND ir tampa LOW.');
+
+const IL_SENS = iS(640, 170, `${iB(20, 50, 150, 44, 'jutiklis', 'f-y')}${iA(174, 72, 220, 72)}${iB(224, 50, 160, 44, 'analogRead → 0…1023', 'f-b', 'mono lb')}${iA(388, 72, 434, 72)}${iB(438, 50, 180, 44, 'map → 0…100 %', 'f-g', 'mono lb')}${iT(320, 140, 'vidurkis iš kelių matavimų sumažina triukšmą', 'lb')}`, 'Jutiklio duomenų apdorojimas');
+ilMany([['g7f', 'Jutiklių duomenų apdorojimas'], ['g9m', 'Kiti dažni jutikliai']], IL_SENS, 'Jutiklis grąžina skaičių nuo 0 iki 1023. Jį perskaičiuojame į suprantamus vienetus ir, jei reikia, suvidurkiname.');
+
+// ---------- 3D modeliavimas ----------
+const IL_3D = iS(640, 220, `${iA(120, 170, 260, 170)}${iA(120, 170, 120, 30)}${iA(120, 170, 50, 210)}${iT(272, 176, 'X', '', 'start')}${iT(120, 22, 'Z', '')}${iT(40, 210, 'Y', '')}
+  ${iP('M330 150 L430 150 L470 120 L370 120 Z', 'f-b')}${iP('M330 150 L330 80 L430 80 L430 150 Z', 'f-b')}${iP('M430 150 L470 120 L470 50 L430 80 Z', 'f-b')}${iP('M330 80 L370 50 L470 50 L430 80 Z', 'f-b')}
+  <ellipse cx="400" cy="65" rx="22" ry="8" class="f-n0"/>${iT(540, 70, 'kiaurymė', 'lb', 'start')}${iL(424, 66, 534, 66, 'ln dash')}${iT(400, 200, 'kietoji figūra − kiaurymė = detalė su skyle', 'lb')}`, '3D modelio ašys ir figūros');
+ilMany([['g8t', 'Kas yra 3D modeliavimas'], ['g8t', 'Kietosios figūros ir kiaurymės'], ['g8t', 'Figūrų dydis, padėtis']], IL_3D, 'Kiekvieno taško padėtis aprašoma trimis koordinatėmis: X, Y ir Z. Kiaurymė iš kitos figūros „išpjauna“ tūrį.');
+
+const IL_3DP = iS(640, 200, `${Array.from({ length: 7 }, (_, i) => iR(240 - i * 4, 160 - i * 16, 160 + i * 8 - i * 14, 14, i % 2 ? 'f-y' : 'f-g', 3)).join('')}${iR(290, 20, 60, 30, 'f-n', 4)}${iP('M320 50 L320 60 L316 66 L324 66 L320 60', 'ln')}${iT(380, 40, 'purkštukas', 'lb', 'start')}
+  ${iT(470, 110, 'plastikas išlydomas ir', 'lb', 'start')}${iT(470, 128, 'klojamas sluoksniais', 'lb', 'start')}${iT(470, 146, '(0,1–0,3 mm)', 'lb', 'start')}${iL(160, 176, 480, 176, 'ln thick')}${iT(320, 196, 'stalas', 'lb')}`, '3D spausdinimas sluoksniais');
+ilPut('g8t', '3D spausdinimas', IL_3DP, 'Modelis supjaustomas sluoksniais, o spausdintuvas juos kloja vieną ant kito. Kabančioms dalims reikia atramų.');
+
+// ---------- Modeliavimas ----------
+const IL_MODEL = iS(660, 130, [['Tikrovė', 'f-c'], ['Supaprastinimas', 'f-y'], ['Modelis', 'f-v'], ['Simuliacija', 'f-b'], ['Išvados', 'f-g']].map(([a, c], i) => iB(6 + i * 132, 30, 118, 44, a, c, 'lb') + (i < 4 ? iA(125 + i * 132, 52, 137 + i * 132, 52) : '')).join('') + iT(330, 110, 'išvadas būtina palyginti su tikrove', 'lb'), 'Modeliavimo eiga');
+ilMany([['g8f', 'Kas yra modelis'], ['g8f', 'Modelių rūšys'], ['g8f', 'Modelio ribos']], IL_MODEL, 'Modelis atmeta nesvarbias detales. Todėl jis naudingas, bet niekada nėra tobulas – reikia žinoti jo ribas.');
+
+const IL_POP = iS(640, 210, `${iL(60, 180, 600, 180)}${iL(60, 180, 60, 20)}${iT(330, 204, 'laikas →', 'lb')}${iT(30, 100, 'kiekis', 'lb')}
+  ${iP('M60 172 ' + Array.from({ length: 28 }, (_, i) => `L${60 + i * 20} ${180 - 8 * Math.pow(1.13, i)}`).filter((_, i) => 180 - 8 * Math.pow(1.13, i) > 20).join(' '), 'lnr')}${iP('M60 172 ' + Array.from({ length: 28 }, (_, i) => `L${60 + i * 20} ${180 - 150 / (1 + 18 * Math.exp(-.3 * i))}`).join(' '), 'lng')}
+  ${iL(60, 30, 600, 30, 'ln dash')}${iT(596, 24, 'aplinkos talpa', 'lb', 'end')}${iT(500, 150, 'neribotas augimas', 'lb tr')}${iT(250, 90, 'ribotas (logistinis)', 'lb')}`, 'Populiacijos augimo modeliai');
+ilPut('g8f', 'Populiacijos modelis', IL_POP, 'Be ribų populiacija auga vis greičiau, bet tikrovėje maisto ir vietos ribos sustabdo augimą ties aplinkos talpa.');
+
+const IL_MC = iS(560, 240, `${iR(40, 10, 220, 220, 'f-n', 0)}<path d="M40 230 A220 220 0 0 1 260 10 V230 Z" class="f-b"/>${Array.from({ length: 70 }, (_, i) => { const x = (Math.sin(i * 12.9898) * 43758.5453) % 1, y = (Math.sin(i * 78.233) * 12345.678) % 1, X = Math.abs(x), Y = Math.abs(y); return iC(40 + X * 220, 230 - Y * 220, 3, X * X + Y * Y <= 1 ? 'f-r' : 'f-y'); }).join('')}
+  ${iT(400, 80, 'atsitiktiniai taškai', 'lb')}${iT(400, 110, 'π ≈ 4 · (taškai viduje) / (visi)', 'mono lb')}${iC(330, 196, 5, 'f-r')}${iT(342, 200, 'viduje', 'lb', 'start')}${iC(410, 196, 5, 'f-y')}${iT(422, 200, 'išorėje', 'lb', 'start')}${iT(400, 150, 'kuo daugiau taškų,', 'lb')}${iT(400, 168, 'tuo tiksliau', 'lb')}`, 'Simuliacija su atsitiktiniais skaičiais');
+ilMany([['g8f', 'Simuliacija su atsitiktinumu'], ['g8f', 'Simuliacijos C++ kalba']], IL_MC, 'Monte Karlo metodas: atsitiktinai mėtydami taškus ir skaičiuodami, kiek pataikė į ketvirtį skritulio, galime apytiksliai rasti π.');
+
+const IL_WHATIF = iS(640, 180, `${iGrid(20, 14, [160, 90], 30, [['Kintamasis', 'Reikšmė'], ['Kaina', '2,50'], ['Kiekis', '120'], ['Pajamos', '=B2*B3']], { head: 1, cls: (r) => r === 0 ? 'f-b' : r === 3 ? 'f-g' : 'f-y', tc: (r, c) => c && r === 3 ? 'mono lb' : 'lb' })}
+  ${iT(440, 46, 'pakeiskite kainą ar kiekį –', 'lb')}${iT(440, 64, 'pajamos persiskaičiuos pačios', 'lb')}${iT(440, 110, 'Kaina 3,00 → Pajamos 360', 'mono')}`, 'Skaičiuoklės modelis „kas būtų, jei“');
+ilPut('g8f', 'Skaičiuoklės modelis', IL_WHATIF, 'Įvesties langeliai (geltoni) keičiami, o formulės (žalios) parodo, kaip pasikeistų rezultatas.');
+
+// ---------- Olimpiadų algoritmai ----------
+const IL_PREF = iS(640, 190, `${iT(30, 36, 'a', 'mono', 'start')}${[3, 1, 4, 1, 5, 9].map((v, i) => iB(70 + i * 70, 14, 62, 36, String(v), i >= 2 && i <= 4 ? 'f-y' : 'f-b')).join('')}
+  ${iT(30, 96, 'p', 'mono', 'start')}${[0, 3, 4, 8, 9, 14, 23].map((v, i) => iB(36 + i * 70, 74, 62, 36, String(v), i === 2 || i === 5 ? 'f-g' : 'f-n')).join('')}
+  ${iT(320, 146, 'suma a[2..4] = p[5] − p[2] = 14 − 4 = 10', 'mono')}${iT(320, 174, 'p[i+1] = p[i] + a[i] – paruošiama vieną kartą', 'mono lb')}`, 'Prefiksų sumos');
+ilPut('ol910', 'Prefiksų sumos', IL_PREF, 'Iš anksto apskaičiavus prefiksų sumas, bet kurios atkarpos sumą randame vienu atėmimu.');
+
+const IL_SIEVE = iS(640, 210, Array.from({ length: 30 }, (_, i) => { const n = i + 1, pr = n > 1 && ![2, 3, 5].some(p => n !== p && n % p === 0); return iB(20 + (i % 10) * 60, 14 + Math.floor(i / 10) * 52, 54, 42, String(n), n === 1 ? 'f-n0' : pr ? 'f-g' : 'f-n', pr ? '' : 'lb'); }).join('') + iT(320, 196, 'išbraukiami 2, 3, 5… kartotiniai; likę – pirminiai', 'lb'), 'Eratosteno rėtis');
+ilPut('ol910', 'Eratosteno rėtis', IL_SIEVE, 'Pradedant nuo 2, išbraukiami visi kiekvieno dar neišbraukto skaičiaus kartotiniai. Žali – pirminiai skaičiai iki 30.');
+
+const IL_BFS = iS(560, 260, (() => { const G = ['S...#', '.##..', '...#.', '#.#..', '...#T'], D = {}; const q = [[0, 0]]; D['0,0'] = 0; while (q.length) { const [r, c] = q.shift(); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dr, dc]) => { const R = r + dr, C = c + dc; if (R >= 0 && R < 5 && C >= 0 && C < 5 && G[R][C] !== '#' && D[R + ',' + C] === undefined) { D[R + ',' + C] = D[r + ',' + c] + 1; q.push([R, C]); } }); } return G.map((row, r) => [...row].map((ch, c) => { const d = D[r + ',' + c]; return iB(120 + c * 64, 6 + r * 48, 60, 44, ch === '#' ? '' : ch === 'S' ? 'S' : ch === 'T' ? 'T ' + (d ?? '✗') : d === undefined ? '' : String(d), ch === '#' ? 'f-ink' : ch === 'S' ? 'f-b' : ch === 'T' ? 'f-g' : 'f-y', 'lb'); }).join('')).join(''); })(), 'Paieška į plotį tinklelyje');
+ilPut('ol910', 'Paieška į plotį', IL_BFS, 'BFS apeina langelius bangomis: pirmiausia visus per 1 žingsnį, tada per 2… Skaičius – trumpiausias atstumas nuo S.');
+
+const IL_2PTR = iS(640, 170, `${[1, 3, 4, 6, 8, 11].map((v, i) => iB(70 + i * 80, 40, 70, 44, String(v), i === 1 || i === 5 ? 'f-y' : 'f-b', 'big')).join('')}${iA(185, 120, 185, 90)}${iT(185, 136, 'L', 'tt')}${iA(505, 120, 505, 90)}${iT(505, 136, 'R', 'tt')}
+  ${iT(320, 24, 'ieškome poros, kurios suma 14', 'lb')}${iT(320, 160, 'suma per maža → L++, per didelė → R−−', 'mono lb')}`, 'Dviejų rodyklių metodas');
+ilPut('ol910', 'Dvi rodyklės', IL_2PTR, 'Surikiuotame masyve dvi rodyklės juda viena link kitos, todėl visos poros patikrinamos per n žingsnių, o ne n².');
+
+const IL_KNAP = iS(640, 220, `${iT(320, 18, 'daiktai: (svoris 1, vertė 1), (3, 4), (4, 5); talpa 0…7', 'lb')}${iGrid(20, 30, [110, ...Array(8).fill(62)], 30, [['daiktai \\ talpa', '0', '1', '2', '3', '4', '5', '6', '7'], ['—', '0', '0', '0', '0', '0', '0', '0', '0'], ['1', '0', '1', '1', '1', '1', '1', '1', '1'], ['1, 2', '0', '1', '1', '4', '5', '5', '5', '5'], ['1, 2, 3', '0', '1', '1', '4', '5', '6', '6', '9']], { head: 1, cls: (r, c) => r === 4 && c === 8 ? 'f-g' : r && c ? 'f-n' : 'f-b', tc: () => 'lb' })}
+  ${iT(320, 204, 'dp[i][w] = max(be daikto, su daiktu: vertė + dp[i−1][w − svoris])', 'mono lb')}`, 'Kuprinės uždavinys');
+ilPut('ol910', 'Dinaminis programavimas: kuprinė', IL_KNAP, 'Lentelė pildoma eilutė po eilutės: kiekvienam daiktui ir talpai renkamės geriau – imti jį ar ne. Atsakymas – apatiniame dešiniajame langelyje.');
+
+const IL_LIS = iS(640, 170, `${[3, 1, 8, 2, 5, 4, 9].map((v, i) => iB(40 + i * 82, 20, 72, 44, String(v), [1, 3, 5, 6].includes(i) ? 'f-g' : 'f-n', 'big') + iT(76 + i * 82, 86, 'ilgis ' + [1, 1, 2, 2, 3, 3, 4][i], 'lb')).join('')}
+  ${iT(320, 124, 'ilgiausia didėjanti posekė: 1, 2, 4, 9 (ilgis 4)', 'mono')}${iT(320, 150, 'kiekvienam elementui – geriausias ilgis, besibaigiantis juo', 'lb')}`, 'Ilgiausia didėjanti posekė');
+ilPut('ol1112', 'Ilgiausia didėjanti posekė', IL_LIS, 'Posekės elementai nebūtinai gretimi, bet tvarka išlaikoma. Dinaminis programavimas randa ilgį per n² arba n log n.');
+
+const IL_DIJ = iS(640, 230, (() => { const N = { A: [70, 110], B: [230, 40], C: [230, 180], D: [420, 40], E: [420, 180], F: [570, 110] }, E = [['A', 'B', 4], ['A', 'C', 2], ['C', 'B', 1], ['B', 'D', 5], ['C', 'E', 8], ['D', 'E', 2], ['D', 'F', 6], ['E', 'F', 3]], dist = { A: 0, B: 3, C: 2, D: 8, E: 10, F: 13 }, best = ['A-C', 'C-B', 'B-D', 'D-E', 'E-F']; let g = ''; E.forEach(([a, b, w]) => { const [x1, y1] = N[a], [x2, y2] = N[b]; g += iL(x1, y1, x2, y2, best.includes(a + '-' + b) ? 'lng' : 'ln') + iT((x1 + x2) / 2 + (x1 === x2 ? 14 : 0), (y1 + y2) / 2 - (x1 === x2 ? -4 : 8), String(w), 'lb'); }); Object.entries(N).forEach(([k, [x, y]]) => { g += iC(x, y, 22, k === 'A' ? 'f-b' : 'f-y') + iT(x, y + 5, k) + iT(x, y < 100 ? y - 30 : y + 40, 'd=' + dist[k], 'mono lb'); }); return g; })(), 'Dijkstros algoritmas');
+ilPut('ol1112', 'Dijkstros algoritmas', IL_DIJ, 'Kiekvieną kartą imama arčiausia dar neapdorota viršūnė ir pagerinami jos kaimynų atstumai. Žalia – trumpiausių kelių medis nuo A.');
+
+const IL_COMPS = iS(640, 200, `${[[[60, 60], [140, 40], [120, 130], [40, 150]], [[300, 50], [380, 100], [290, 150]], [[520, 70], [580, 140]]].map((pts, k) => pts.map((a, i) => i ? iL(pts[0][0], pts[0][1], a[0], a[1], 'ln') + (i > 1 ? iL(pts[i - 1][0], pts[i - 1][1], a[0], a[1], 'ln') : '') : '').join('') + pts.map(([x, y]) => iC(x, y, 16, ['f-b', 'f-g', 'f-y'][k])).join('')).join('')}${iT(320, 190, '3 komponentės: grupės, kuriose iš bet kurios viršūnės pasiekiama kita', 'lb')}`, 'Grafo komponentės');
+ilPut('ol1112', 'Grafo komponentės', IL_COMPS, 'Paleidžiame paiešką (DFS arba BFS) iš kiekvienos dar neaplankytos viršūnės – kiek kartų paleidome, tiek komponenčių.');
+
+const IL_COINS = iS(640, 190, `${iT(320, 18, 'monetos 1, 3, 4; suma 6', 'lb')}${iGrid(30, 30, [110, 70, 70, 70, 70, 70, 70, 70], 34, [['suma', '0', '1', '2', '3', '4', '5', '6'], ['min. monetų', '0', '1', '2', '1', '1', '2', '2']], { cls: (r, c) => r === 0 || c === 0 ? 'f-b' : c === 7 ? 'f-g' : 'f-n', tc: () => 'lb' })}
+  ${iT(320, 128, 'godus būdas: 4 + 1 + 1 = 3 monetos ✗', 'mono tr')}${iT(320, 154, 'dinaminis: 3 + 3 = 2 monetos ✓', 'mono')}${iT(320, 180, 'dp[s] = 1 + min(dp[s − m]) per visas monetas m', 'mono lb')}`, 'Monetų grąža');
+ilMany([['ol1112', 'Dinaminis programavimas: monetų'], ['g9b', 'Grąža monetomis']], IL_COINS, 'Imant didžiausią tinkančią monetą ne visada gaunamas geriausias atsakymas. Dinaminis programavimas patikrina visus variantus.');
+
+const IL_BSANS = iS(640, 150, `${iL(40, 70, 600, 70, 'ln thick')}${Array.from({ length: 11 }, (_, i) => iC(40 + i * 56, 70, 12, i < 6 ? 'f-r' : 'f-g') + iT(40 + i * 56, 104, String(i * 10), 'lb')).join('')}${iT(190, 36, 'netinka', 'lb tr')}${iT(490, 36, 'tinka', 'lb')}
+  ${iT(320, 138, 'ieškome pirmo tinkamo – dvejetainė paieška per atsakymų sritį', 'lb')}`, 'Dvejetainė paieška atsakymo');
+ilPut('ol1112', 'Dvejetainė paieška atsakymo', IL_BSANS, 'Jei atsakymas „tinka“ nuo kažkurios ribos ir toliau, tą ribą randame dvejetaine paieška, kiekvieną kartą tikrindami vidurinę reikšmę.');
+
+const IL_LCS = iS(600, 220, `${iGrid(40, 10, 56, 32, [['', '', 'K', 'A', 'T', 'Ė'], ['', '0', '0', '0', '0', '0'], ['K', '0', '1', '1', '1', '1'], ['A', '0', '1', '2', '2', '2'], ['R', '0', '1', '2', '2', '2'], ['T', '0', '1', '2', '3', '3']], { cls: (r, c) => r === 0 || c === 0 ? 'f-b' : r === 5 && c === 4 ? 'f-g' : (r === 2 && c === 2) || (r === 3 && c === 3) ? 'f-y' : 'f-n', tc: () => 'mono lb' })}
+  ${iT(470, 80, 'bendra posekė', 'lb')}${iT(470, 100, '„KAT“ – ilgis 3', 'mono')}${iT(470, 140, 'raidės sutampa:', 'lb')}${iT(470, 158, 'įstrižai + 1', 'lb')}`, 'Ilgiausia bendra posekė');
+ilPut('ol1112', 'Dinaminis programavimas su eilutėmis', IL_LCS, 'Kiekviename langelyje – ilgiausios bendros posekės ilgis atitinkamoms eilučių pradžioms. Jei raidės sutampa, imame įstrižą + 1, kitaip – didesnį iš kaimynų.');
+
+const IL_SQ = iS(560, 230, `${[0, 1, 2, 3].map(i => iL(140 + i * 60, 20, 140 + i * 60, 200) + iL(140, 20 + i * 60, 320, 20 + i * 60)).join('')}${iR(140, 20, 120, 120, 'f-y', 0)}${iR(200, 80, 120, 120, 'f-g', 0)}${iR(140, 20, 180, 180, 'f-n0', 0)}
+  ${iT(440, 60, '1×1: 9', 'mono')}${iT(440, 90, '2×2: 4', 'mono')}${iT(440, 120, '3×3: 1', 'mono')}${iT(440, 156, 'iš viso 14', 'mono tb')}`, 'Kvadratų skaičiavimas lentoje');
+ilPut('ol78', 'Kvadratų skaičiavimas', IL_SQ, '3×3 lentoje: devyni 1×1, keturi 2×2 ir vienas 3×3 – iš viso 14 kvadratų. n×n lentoje k×k kvadratų yra (n − k + 1)².');
+
+// ---------- Kita ----------
+const IL_TIME = iS(640, 170, `${iB(20, 30, 160, 44, '3725 s', 'f-n', 'mono big')}${iA(184, 52, 224, 52)}${[['h = 3725 / 3600', '1'], ['min = 3725 % 3600 / 60', '2'], ['s = 3725 % 60', '5']].map(([a, b], i) => iT(234, 26 + i * 28, a, 'mono lb', 'start') + iT(470, 26 + i * 28, '= ' + b, 'mono lb', 'start')).join('')}${iB(520, 30, 110, 44, '01:02:05', 'f-g', 'mono')}
+  ${iT(320, 140, 'priekiniai nuliai: cout << setw(2) << setfill(\'0\') << h', 'mono lb')}`, 'Laiko vertimas į hh:mm:ss');
+ilMany([['g9b', 'Laiko užrašymas'], ['ii5', 'Užduoties šablonas: laikas']], IL_TIME, 'Viską patogiausia skaičiuoti sekundėmis, o išvedant paversti valandomis, minutėmis ir sekundėmis.');
+
+const IL_PCT = iS(640, 150, `${iR(40, 30, 560, 40, 'f-n', 6)}${iR(40, 30, 560 * .35, 40, 'f-b', 6)}${iT(138, 56, '35 %', '')}${iT(320, 104, 'dalis / visuma · 100 = 7 / 20 · 100 = 35 %', 'mono')}${iT(320, 132, 'pokytis % = (nauja − sena) / sena · 100', 'mono lb')}`, 'Procentai');
+ilMany([['ii5', 'Procentai'], ['g9g', 'Skaičiavimai diagramai'], ['g9b', 'Procentai ir mažiausia kaina']], IL_PCT, 'Procentas – šimtoji dalis. Skaičiuojant pokytį dalijama iš senos (pradinės) reikšmės.');
+
+const IL_ROUND = iS(640, 160, `${iL(40, 70, 600, 70)}${[['2,3', 40], ['2,35', 320], ['2,4', 600]].map(([v, x]) => iL(x, 60, x, 80) + iT(x, 100, v, 'lb')).join('')}${iC(432, 70, 7, 'f-r')}${iT(432, 50, '2,37', 'lb')}${iA(442, 70, 592, 70)}${iT(520, 50, 'arčiau 2,4', 'lb')}
+  ${iT(320, 136, 'round(2.37 * 10) / 10 = 2.4   ·   fixed << setprecision(1)', 'mono lb')}`, 'Skaičių apvalinimas');
+ilPut('ii5', 'Skaičių apvalinimas', IL_ROUND, 'Apvalinant iki dešimtųjų, skaičius padauginamas iš 10, suapvalinamas iki sveiko ir padalijamas atgal. Išvedant – setprecision.');
+
+const IL_PROJ = iS(660, 130, [['Klausimas', 'f-b'], ['Duomenys', 'f-c'], ['Skaičiuoklė', 'f-g'], ['C++ programa', 'f-v'], ['Pristatymas', 'f-y']].map(([a, c], i) => iB(6 + i * 132, 30, 118, 44, a, c, 'lb') + (i < 4 ? iA(125 + i * 132, 52, 137 + i * 132, 52) : '')).join(''), 'Baigiamojo projekto eiga');
+ilMany([['dm10', 'Analizė skaičiuoklėje'], ['dm10', 'Pristatymas ir įsivertinimas']], IL_PROJ, 'Projektas jungia viską, ko išmokote: nuo tyrimo klausimo iki programos ir pristatymo.');
+
+const IL_HIST = iS(660, 190, [['abakas', '~3000 m. pr. Kr.'], ['mechaninė skaičiuoklė', '1642 m.'], ['ENIAC', '1945 m.'], ['asmeninis kompiuteris', '1981 m.'], ['išmanusis telefonas', '2007 m.']].map(([a, b], i) => iC(70 + i * 130, 60, 26, ['f-y', 'f-c', 'f-v', 'f-b', 'f-g'][i]) + iT(70 + i * 130, 66, String(i + 1)) + iT(70 + i * 130, 112, a.split(' ')[0], 'lb') + iT(70 + i * 130, 128, a.split(' ').slice(1).join(' '), 'lb') + iT(70 + i * 130, 150, b, 'mono lb') + (i < 4 ? iL(96 + i * 130, 60, 174 + i * 130, 60, 'ln dash') : '')).join(''), 'Kompiuterių raida');
+ilPut('dm1', 'Kompiuterių raida ir algoritmai', IL_HIST, 'Per kelis tūkstančius metų skaičiavimo priemonės virto kišeniniais kompiuteriais, milijardus kartų galingesniais už pirmuosius.');
+
+const IL_ETQ = iS(640, 160, [['🎤', 'išjunk mikrofoną, kai nekalbi'], ['📷', 'kamera įjungta, jei prašoma'], ['✋', 'norėdamas kalbėti – pakelk ranką'], ['💬', 'pokalbyje rašyk mandagiai ir trumpai']].map(([e, a], i) => iC(40 + (i % 2) * 310, 40 + Math.floor(i / 2) * 64, 22, 'f-b') + iT(40 + (i % 2) * 310, 48 + Math.floor(i / 2) * 64, e) + iT(72 + (i % 2) * 310, 46 + Math.floor(i / 2) * 64, a, 'lb', 'start')).join(''), 'Vaizdo susitikimo etiketas');
+ilMany([['i5', 'Etiketas vaizdo susitikimuose'], ['g8d', 'Bendravimo taisyklės grupėje'], ['dm8', 'Etiškas ir saugus bendravimas']], IL_ETQ, 'Paprastos taisyklės padeda, kad nuotolinė pamoka ar susitikimas vyktų sklandžiai ir visi būtų išgirsti.');
+
+const IL_BULLY = iS(640, 150, [['Neatsakyk', 'f-y'], ['Išsaugok įrodymus', 'f-b'], ['Užblokuok', 'f-v'], ['Pasakyk suaugusiajam', 'f-g']].map(([a, c], i) => iB(10 + i * 158, 40, 146, 44, a, c, 'lb') + (i < 3 ? iA(158 + i * 158, 62, 166 + i * 158, 62) : '') + iT(83 + i * 158, 110, String(i + 1), 'lb')).join(''), 'Ką daryti patyrus patyčias internete');
+ilMany([['g5d', 'Kur kreiptis pagalbos'], ['i5', 'Patyčios internete']], IL_BULLY, 'Įrodymai (ekrano kopijos) padeda suaugusiesiems ir platformai sustabdyti patyčias. Pagalbos galima kreiptis ir į Vaikų liniją 116 111.');
+
+const IL_SCRN = iS(640, 120, [['Win + Shift + S', 'Windows: dalis ekrano'], ['PrtSc', 'visas ekranas'], ['Cmd + Shift + 4', 'macOS: dalis ekrano']].map(([a, b], i) => iB(14 + i * 210, 20, 196, 40, a, 'f-n', 'mono lb') + iT(112 + i * 210, 86, b, 'lb')).join(''), 'Ekrano kopijos klavišai');
+ilPut('g5a', 'Ekrano kopija', IL_SCRN, 'Ekrano kopija išsaugoma iškarpinėje arba aplanke – ją galima įklijuoti į dokumentą ar laišką.');
+
+const IL_OPS = iS(640, 150, [['Kopijuoti', 'Ctrl + C'], ['Įklijuoti', 'Ctrl + V'], ['Iškirpti', 'Ctrl + X'], ['Atšaukti', 'Ctrl + Z'], ['Pervadinti', 'F2']].map(([a, b], i) => iB(10 + i * 126, 30, 116, 40, b, 'f-b', 'mono lb') + iT(68 + i * 126, 96, a, 'lb')).join(''), 'Veiksmai su failais');
+ilPut('g5a', 'Veiksmai su failais', IL_OPS, 'Iškirptas failas perkeliamas į naują vietą, o nukopijuotas lieka ir senoje.');
+
+const IL_TSK = iS(640, 190, `${iGrid(20, 14, [200, 90, 110, 90], 30, [['Programa', 'CPU', 'Atmintis', 'Diskas'], ['Naršyklė', '12 %', '1,2 GB', '0 %'], ['Žaidimas', '48 %', '2,6 GB', '3 %'], ['Teksto redaktorius', '1 %', '180 MB', '0 %']], { head: 1, cls: (r, c) => r === 2 && c > 0 && c < 3 ? 'f-y' : r ? 'f-n' : 'f-b', tc: () => 'lb' })}${iT(320, 160, 'pakibusią programą galima uždaryti: „Baigti užduotį“', 'lb')}`, 'Užduočių tvarkytuvė');
+ilPut('g9c', 'Užduočių tvarkytuvė', IL_TSK, 'Užduočių tvarkytuvė (Ctrl + Shift + Esc) parodo, kurios programos labiausiai apkrauna kompiuterį.');
+
+const IL_PICK = iS(640, 150, [['Procesorius', 'greitis'], ['RAM', '≥ 8 GB'], ['Diskas', 'SSD'], ['Ekranas', 'raiška'], ['Baterija', 'valandos']].map(([a, b], i) => iC(66 + i * 126, 50, 34, ['f-v', 'f-b', 'f-g', 'f-c', 'f-y'][i]) + iT(66 + i * 126, 56, a.slice(0, 3)) + iT(66 + i * 126, 106, a, '') + iT(66 + i * 126, 126, b, 'lb')).join(''), 'Ką lyginti renkantis kompiuterį');
+ilPut('g9c', 'Kaip pasirinkti kompiuterį', IL_PICK, 'Pirmiausia nuspręskite, kam kompiuteris reikalingas, ir tik tada lyginkite parametrus bei kainą.');
+
+const IL_COLLAB = iS(660, 120, [['Planas', 'f-b'], ['Pasiskirstymas', 'f-y'], ['Darbas kartu', 'f-g'], ['Peržiūra', 'f-v'], ['Pristatymas', 'f-c']].map(([a, c], i) => iB(6 + i * 132, 30, 118, 44, a, c, 'lb') + (i < 4 ? iA(125 + i * 132, 52, 137 + i * 132, 52) : '')).join(''), 'Bendradarbiavimo etapai');
+ilMany([['i5', 'Bendradarbiavimo etapai'], ['g9d', 'Komandinis projektas'], ['dm8', 'Tinklinis bendradarbiavimas'], ['i5', 'Komunikacija ir bendradarbiavimas']], IL_COLLAB, 'Aiškus planas ir pareigų pasiskirstymas padeda, kad grupėje kiekvienas žinotų savo dalį ir terminus.');
+
+const IL_SELF = iS(640, 150, [['Ką jau moku?', 'f-g'], ['Ko trūksta?', 'f-y'], ['Planas ir šaltiniai', 'f-b'], ['Mokausi ir tikrinu', 'f-v']].map(([a, c], i) => iB(10 + i * 158, 40, 146, 44, a, c, 'lb') + (i < 3 ? iA(158 + i * 158, 62, 166 + i * 158, 62) : '')).join('') + iT(320, 124, 'ciklas kartojamas – mokomasi visą gyvenimą', 'lb'), 'Savarankiško mokymosi ciklas');
+ilMany([['dm7', 'Skaitmeninių gebėjimų spragos'], ['g9c', 'Savo skaitmeninių gebėjimų'], ['g6a', 'Kaip įsivertinti savo darbą']], IL_SELF, 'Įsivertinus, ką jau mokate, lengviau pasirinkti, ko ir iš kur mokytis toliau.');
+
+const IL_IDTHEFT = iS(640, 170, `${icPer(30, 50)}${iA(66, 70, 136, 70)}${iB(140, 46, 160, 48, 'nutekinti duomenys', 'f-r', 'lb')}${iA(304, 70, 370, 70)}${icPer(380, 50, 'f-r')}${iT(394, 112, 'sukčius', 'lb')}${iA(414, 70, 470, 70)}${iB(474, 46, 160, 48, 'paskolos, pirkiniai jūsų vardu', 'f-y', 'lb')}${iT(320, 150, 'saugokite asmens kodą, dokumentų nuotraukas ir prisijungimus', 'lb')}`, 'Tapatybės vagystė');
+ilMany([['dm7', 'Tapatybės duomenų rizikos'], ['dm9', 'Saugus darbas virtualioje']], IL_IDTHEFT, 'Turėdamas jūsų duomenis, sukčius gali apsimesti jumis. Niekada nesiųskite dokumentų nuotraukų nepatikrintiems gavėjams.');
+
+// ---------- Papildomai: Scratch scena, duomenų bazės, skaičiuoklės funkcijos, kita ----------
+const IL_STAGE = iS(560, 270, `${iR(40, 10, 480, 240, 'f-c', 4)}${iL(40, 130, 520, 130, 'ln dash')}${iL(280, 10, 280, 250, 'ln dash')}${iC(280, 130, 5, 'f-r')}${iT(296, 148, '(0, 0)', 'mono lb', 'start')}
+  ${iT(510, 122, 'x = 240', 'mono lb', 'end')}${iT(50, 122, 'x = −240', 'mono lb', 'start')}${iT(288, 26, 'y = 180', 'mono lb', 'start')}${iT(288, 244, 'y = −180', 'mono lb', 'start')}${iC(400, 70, 14, 'f-y')}${iT(400, 50, '(120, 60)', 'mono lb')}`, 'Scratch scenos koordinatės');
+ilMany([['g5f', 'Koordinatės'], ['g5f', 'Scena ir veikėjai']], IL_STAGE, 'Scena – 480 × 360 taškų. Centras (0, 0); x didėja į dešinę, y – į viršų.');
+ilPut('g5f', 'Įvykiai', IL_SB('kai paspaudžiama žalia vėliavėlė\nsakyti Labas! 2 sek.\nkai spustelimas šis veikėjas\nsuktis ↻ 15 laipsnių'), 'Įvykio blokas („kepurė“) nurodo, kada pradedama vykdyti po juo esanti programa.');
+ilPut('g5f', 'Animacija kostiumais', IL_SB('kai paspaudžiama žalia vėliavėlė\namžinai\n  kitas kostiumas\n  eiti 10 žingsnių\n  laukti 0.2 sek.'), 'Greitai keičiant kostiumus atrodo, kad veikėjas eina. Pauzė reguliuoja animacijos greitį.');
+ilPut('g5f', 'Pranešimai', IL_SB('kai paspaudžiama žalia vėliavėlė\nsakyti Pradedam! 1 sek.\ntransliuoti start'), 'Vienas veikėjas transliuoja pranešimą, o kiti, gavę jį (blokas „kai gaunu start“), pradeda veikti.');
+ilPut('g6f', 'Žaidimo pradžia, pabaiga', IL_SB('kai paspaudžiama žalia vėliavėlė\nnustatyti gyvybės į 3\nlaukti, kol (gyvybės) = 0\nsakyti Žaidimas baigtas!\nstabdyti visus'), 'Žaidimas baigiasi, kai įvykdoma pabaigos sąlyga – pvz., nebelieka gyvybių.');
+
+const IL_DB = iS(640, 210, `${iT(320, 18, 'lentelė „Mokiniai“', 'tt')}${iGrid(60, 30, [60, 150, 80, 130], 30, [['ID', 'Vardas', 'Klasė', 'Gimimo data'], ['1', 'Ona', '9A', '2011-03-14'], ['2', 'Jonas', '9B', '2011-07-02'], ['3', 'Ieva', '9A', '2010-12-20']], { head: 1, cls: (r, c) => r === 2 ? 'f-y' : r ? 'f-n' : 'f-b', tc: () => 'lb' })}
+  ${iT(560, 105, '← įrašas', 'lb', 'start')}${iA(195, 180, 195, 152)}${iT(195, 198, 'laukas (stulpelis)', 'lb')}${iT(90, 198, 'raktas', 'lb')}`, 'Duomenų bazės lentelė');
+ilPut('g9e', 'Duomenų bazė', IL_DB, 'Kiekviena eilutė – vienas įrašas, kiekvienas stulpelis – laukas su savo tipu. Raktas (ID) unikaliai nurodo įrašą.');
+const IL_SQL = iS(660, 200, `${iCodeBox(10, 14, 300, ['SELECT Vardas, Klasė', 'FROM Mokiniai', "WHERE Klasė = '9A'", 'ORDER BY Vardas;'], { fs: 13 })}${iA(318, 70, 366, 70)}${iGrid(376, 30, [130, 90], 30, [['Vardas', 'Klasė'], ['Ieva', '9A'], ['Ona', '9A']], { head: 1, cls: (r) => r ? 'f-g' : 'f-b', tc: () => 'lb' })}
+  ${iT(330, 180, 'SELECT – kurie laukai, FROM – iš kur, WHERE – sąlyga, ORDER BY – tvarka', 'lb')}`, 'SQL užklausa');
+ilMany([['g9e', 'Užklausos'], ['g9e', 'SQL užklausų']], IL_SQL, 'Užklausa aprašo, KĄ norime gauti, o duomenų bazė pati suranda atitinkančius įrašus.');
+ilPut('g9e', 'Tinklų rūšys', IL_NETT, 'Tinklai skirstomi pagal aprėptį: asmeninis (PAN), vietinis (LAN) ir platusis (WAN).');
+const IL_PKT = iS(640, 190, `${icMon(20, 60)}${iT(48, 130, 'siuntėjas', 'lb')}${[['1', 170, 40], ['2', 290, 110], ['3', 410, 50], ['4', 330, 128]].map(([n, x, y]) => iB(x, y, 40, 28, n, 'f-y', 'lb')).join('')}
+  ${iP('M84 80 C 150 40, 220 40, 260 60 S 420 70, 560 80', 'ln dash')}${iP('M84 90 C 180 140, 280 160, 380 150 S 520 100, 560 90', 'ln dash')}${icMon(566, 60)}${iT(594, 130, 'gavėjas', 'lb')}
+  ${iT(320, 182, 'duomenys skaidomi į paketus, jie keliauja skirtingais keliais ir sudedami iš naujo', 'lb')}`, 'Duomenų paketai internete');
+ilMany([['g9e', 'Kaip veikia internetas'], ['g6g', 'Kas yra internetas']], IL_PKT, 'Jei vienas paketas pasimeta, persiunčiamas tik jis, o ne visas failas.');
+
+const IL_REF = iS(640, 190, `${[['A1', 'santykinė', 'kopijuojant keičiasi abu', 'f-b'], ['$A$1', 'absoliuti', 'niekada nesikeičia', 'f-r'], ['$A1', 'mišri', 'stulpelis užrakintas', 'f-y'], ['A$1', 'mišri', 'eilutė užrakinta', 'f-y']].map(([a, b, c, k], i) => iB(10 + i * 158, 20, 146, 46, a, k, 'mono big') + iT(83 + i * 158, 92, b, '') + iT(83 + i * 158, 112, c, 'lb')).join('')}${iT(320, 160, '$ „užrakina“ tą adreso dalį, prieš kurią parašytas (F4 – perjungia)', 'lb')}`, 'Santykinės, absoliučios ir mišrios nuorodos');
+ilMany([['dm5', 'Absoliučiosios ir mišriosios'], ['ii2', 'Nuorodos'], ['i3', 'Nuorodų kopijavimas']], IL_REF, 'Kopijuojant formulę žemyn keičiasi eilutės numeris, į šoną – stulpelio raidė, nebent prieš juos parašytas $.');
+
+const IL_IFX = iS(660, 190, `${iB(20, 14, 620, 44, '=IF(B2>=5; "išlaikė"; "neišlaikė")', 'f-n', 'mono')}${[['sąlyga', 135, 'f-y'], ['jei TAIP', 290, 'f-g'], ['jei NE', 440, 'f-r']].map(([a, x, c]) => iL(x, 58, x, 80) + iB(x - 60, 80, 120, 32, a, c, 'lb')).join('')}
+  ${iT(330, 146, '=COUNTIF(C:C; "9A")  ·  =SUMIF(C:C; "9A"; D:D)  ·  =IFS(…)', 'mono lb')}${iT(330, 172, 'skyriklis lietuviškame Excel – kabliataškis ;', 'lb')}`, 'Sąlyginės funkcijos');
+ilMany([['ii2', 'Sąlygos funkcijose'], ['ii2', 'Kelių sąlygų funkcijos'], ['g8e', 'Sąlyginės funkcijos']], IL_IFX, 'IF grąžina vieną iš dviejų reikšmių pagal sąlygą. COUNTIF ir SUMIF skaičiuoja tik tas eilutes, kurios atitinka sąlygą.');
+
+const IL_CF = iS(560, 190, `${iGrid(60, 14, [120, 80], 30, [['Mokinys', 'Balas'], ['Ona', '92'], ['Jonas', '48'], ['Ieva', '75'], ['Rokas', '35']], { head: 1, cls: (r, c) => c === 1 && r ? ({ 1: 'f-g', 2: 'f-r', 3: 'f-y', 4: 'f-r' })[r] : r ? 'f-n' : 'f-b', tc: () => 'lb' })}
+  ${[['≥ 85', 'f-g'], ['50–84', 'f-y'], ['< 50', 'f-r']].map(([a, c], i) => iR(320, 34 + i * 40, 26, 24, c, 4) + iT(356, 52 + i * 40, a, 'lb', 'start')).join('')}`, 'Sąlyginis formatavimas');
+ilMany([['g8e', 'Sąlyginis formatavimas']], IL_CF, 'Langelio spalva parenkama automatiškai pagal reikšmę, todėl iškart matyti, kur geri ir kur prasti rezultatai.');
+ilMany([['g8e', 'Rikiavimas'], ['g8e', 'Filtrai'], ['g5g', 'Rikiavimas']], IL_FILT, 'Filtras paslepia netinkamas eilutes, o rikiavimas sudėlioja jas pagal pasirinktą stulpelį.');
+ilPut('g8e', 'Modeliavimas', IL_WHATIF, 'Pakeitus įvesties langelius, formulės iškart parodo naują rezultatą.');
+
+const IL_TXTF = iS(640, 180, `${[...'LT-2026-07'].map((c, i) => iB(80 + i * 46, 14, 42, 40, c, i < 2 ? 'f-b' : i >= 3 && i < 7 ? 'f-g' : i > 7 ? 'f-y' : 'f-n', 'mono')).join('')}
+  ${iT(320, 90, '=LEFT(A2; 2) → "LT"   ·   =MID(A2; 4; 4) → "2026"   ·   =RIGHT(A2; 2) → "07"', 'mono lb')}${iT(320, 122, '=LEN(A2) → 10   ·   =FIND("-"; A2) → 3   ·   =TRIM(" Ona ") → "Ona"', 'mono lb')}${iT(320, 162, 'simboliai numeruojami nuo 1', 'lb')}`, 'Teksto funkcijos skaičiuoklėje');
+ilMany([['ii2', 'Teksto funkcijos'], ['ii2', 'Teksto kodas → data']], IL_TXTF, 'Teksto funkcijomis galima iškirpti kodo dalis, pvz., metus ar mėnesį, ir paversti juos skaičiais ar data.');
+
+const IL_DATE = iS(640, 150, `${iB(20, 30, 150, 44, '2026-09-01', 'f-b', 'mono')}${iT(95, 96, '= 46266', 'mono lb')}${iT(198, 58, '−', 'big')}${iB(226, 30, 150, 44, '2026-06-01', 'f-b', 'mono')}${iT(301, 96, '= 46174', 'mono lb')}${iT(404, 58, '=', 'big')}${iB(430, 30, 150, 44, '92 dienos', 'f-g')}
+  ${iT(320, 134, 'data viduje – dienų skaičius, todėl datas galima atimti; =DATEDIF, =YEAR, =MONTH', 'lb')}`, 'Skaičiavimai su datomis');
+ilPut('ii2', 'Skaičiavimai su datomis', IL_DATE, 'Skaičiuoklė datą laiko kaip dienų skaičių nuo 1900 m. pradžios, todėl skirtumas tarp datų – dienų skaičius.');
+
+const IL_LOOKUP = iS(660, 200, `${iB(20, 20, 140, 36, 'ieškoma: K-3', 'f-y', 'mono lb')}${iA(164, 38, 214, 70)}${iGrid(220, 20, [90, 160, 90], 30, [['Kodas', 'Prekė', 'Kaina'], ['K-1', 'Sąsiuvinis', '1,20'], ['K-3', 'Trintukas', '0,40'], ['K-7', 'Liniuotė', '0,90']], { head: 1, cls: (r, c) => r === 2 ? (c === 2 ? 'f-g' : 'f-y') : r ? 'f-n' : 'f-b', tc: () => 'lb' })}
+  ${iT(330, 166, '=XLOOKUP("K-3"; A:A; C:C) → 0,40', 'mono')}${iT(330, 188, '=VLOOKUP("K-3"; A:C; 3; FALSE) → 0,40', 'mono lb')}`, 'Paieška lentelėje');
+ilPut('ii2', 'Paieška', IL_LOOKUP, 'Paieškos funkcija suranda eilutę pagal raktą (kodą) ir grąžina reikšmę iš nurodyto stulpelio.');
+
+const IL_LOOPS = iS(660, 170, iGrid(10, 10, [130, 240, 270], 34, [['Ciklas', 'Kada naudoti', 'Pavyzdys'], ['for', 'žinomas kartojimų skaičius', 'for (i = 0; i < n; i++)'], ['while', 'kartojama, kol sąlyga teisinga', 'while (n > 0)'], ['do…while', 'bent vienas kartas', 'do { cin >> x; } while (x < 0);']], { head: 1, tc: (r, c) => r && c !== 1 ? 'mono lb' : 'lb' }), 'Kuris ciklas kada');
+ilPut('g10a', 'Kuris ciklas kada', IL_LOOPS, 'Visus uždavinius galima išspręsti bet kuriuo ciklu, bet tinkamai parinktas ciklas daro programą aiškesnę.');
+
+const IL_SEL = iS(640, 200, `${[[29, 10, 14, 37, 13], [10, 29, 14, 37, 13], [10, 13, 14, 37, 29], [10, 13, 14, 29, 37]].map((r, k) => r.map((v, i) => iB(40 + i * 60, 10 + k * 46, 54, 38, String(v), i < k ? 'f-g' : i === k ? 'f-y' : 'f-b')).join('') + iT(360, 34 + k * 46, ['randame mažiausią: 10', 'sukeičiame su pirmuoju', 'kitas mažiausias – į 2 vietą', '…kol surikiuota'][k], 'lb', 'start')).join('')}`, 'Išrinkimo rikiavimas');
+ilMany([['g10b', 'Rikiavimas'], ['g5g', 'Lentelė']].slice(0, 1), IL_SEL, 'Kiekviename žingsnyje surandamas mažiausias likusios dalies elementas ir sukeičiamas su pirmuoju nesurikiuotu.');
+const IL_SORT = iS(640, 150, `${iCodeBox(10, 14, 360, ['sort(a, a + n);', 'sort(v.begin(), v.end());', 'sort(v.begin(), v.end(), greater<int>());'], { fs: 12 })}${iT(500, 40, 'masyvas didėjančiai', 'lb')}${iT(500, 62, 'vektorius didėjančiai', 'lb')}${iT(500, 84, 'mažėjančiai', 'lb')}${iT(320, 134, 'reikia #include <algorithm>', 'mono lb')}`, 'Rikiavimas su sort');
+ilPut('g10b', 'Rikiavimas su sort', IL_SORT, 'Standartinė funkcija sort surikiuoja greitai (n log n). Savo tvarkai galima nurodyti lyginimo funkciją.');
+
+const IL_A11Y = iS(660, 160, [['🖼', 'alt tekstas paveikslams'], ['🎨', 'pakankamas kontrastas'], ['⌨', 'veikia su klaviatūra'], ['🏷', 'aiškios antraštės ir etiketės']].map(([e, a], i) => iC(82 + i * 164, 52, 32, ['f-b', 'f-y', 'f-g', 'f-v'][i]) + iT(82 + i * 164, 62, e, 'big') + iT(82 + i * 164, 114, a.split(' ').slice(0, 2).join(' '), 'lb') + iT(82 + i * 164, 132, a.split(' ').slice(2).join(' '), 'lb')).join(''), 'Prieinamo tinklalapio požymiai');
+ilPut('g10d', 'Prieinamumas', IL_A11Y, 'Prieinama svetaine gali naudotis ir silpnai matantys, ir dirbantys tik su klaviatūra ar ekrano skaitytuvu.');
+
+const IL_DOCS = iS(640, 190, `${iCodeBox(10, 14, 330, ['// Apskaičiuoja n skaičių vidurkį', '// a – skaičių masyvas, n – kiekis', 'double vidurkis(int a[], int n) {', '    …', '}'], { fs: 12 })}${iR(370, 14, 260, 120, 'f-n', 8)}${iT(500, 40, 'README', 'tt')}${['ką daro programa', 'kaip paleisti', 'duomenų formatas', 'autorius, versija'].map((a, i) => iT(388, 64 + i * 18, '• ' + a, 'lb', 'start')).join('')}${iT(320, 176, 'komentarai – programuotojams, README – naudotojams', 'lb')}`, 'Programos dokumentavimas');
+ilMany([['g10d', 'Programos dokumentavimas'], ['dm3', 'Programos išbaigtumas']], IL_DOCS, 'Geri komentarai paaiškina, KODĖL taip daroma, o ne kartoja kodą. Po mėnesio jie padės ir pačiam autoriui.');
+
+const IL_FMTS = iS(660, 160, iGrid(10, 10, [90, 190, 200, 160], 34, [['Formatas', 'Glaudinimas', 'Tinka', 'Skaidrumas'], ['JPG', 'su nuostoliais', 'nuotraukoms', 'ne'], ['PNG', 'be nuostolių', 'piešiniams, ekrano kopijoms', 'taip'], ['GIF', 'be nuost., 256 spalvos', 'paprastoms animacijoms', 'taip']], { head: 1, tc: (r, c) => r && !c ? 'mono' : 'lb' }), 'Taškinių paveikslų formatai');
+ilMany([['i1', 'Taškinių failų formatai'], ['g9a', 'Formatai']], IL_FMTS, 'Nuotraukai tinka JPG, logotipui ar ekrano kopijai – PNG. Vektoriniams piešiniams naudojamas SVG.');
+
+const IL_PROT = iS(640, 170, [['🔄', 'atnaujinimai'], ['🛡', 'antivirusinė'], ['🧱', 'ugniasienė'], ['🔑', 'stiprūs slaptažodžiai'], ['💾', 'atsarginės kopijos']].map(([e, a], i) => iC(66 + i * 126, 56, 34, ['f-b', 'f-g', 'f-r', 'f-y', 'f-v'][i]) + iT(66 + i * 126, 66, e, 'big') + iT(66 + i * 126, 116, a.split(' ')[0], 'lb') + iT(66 + i * 126, 132, a.split(' ').slice(1).join(' '), 'lb')).join(''), 'Apsaugos sluoksniai');
+ilMany([['g7d', 'Apsauga'], ['g10d', 'Saugumas virtualiose']], IL_PROT, 'Nė viena priemonė neapsaugo visiškai, todėl jos naudojamos kartu – kaip keli užraktai.');
+
+const IL_OPEN = iS(660, 130, [['Atviri duomenys', 'f-b'], ['Atsisiuntimas (CSV)', 'f-c'], ['Valymas', 'f-y'], ['Analizė', 'f-v'], ['Išvados', 'f-g']].map(([a, c], i) => iB(6 + i * 132, 30, 118, 44, a, c, 'lb') + (i < 4 ? iA(125 + i * 132, 52, 137 + i * 132, 52) : '')).join('') + iT(330, 110, 'pvz., data.gov.lt, Lietuvos statistikos departamentas', 'lb'), 'Atvirųjų duomenų naudojimas');
+ilMany([['g10e', 'Atvirieji duomenys'], ['g10e', 'Atvirųjų duomenų analizė']], IL_OPEN, 'Atvirieji duomenys skelbiami viešai ir nemokamai – juos galima atsisiųsti ir tyrinėti skaičiuoklėje.');
+ilPut('g10e', 'Autorių teisės ir licencijos', IL_CC, 'Creative Commons licencija nurodo, kokiomis sąlygomis kūrinį galima naudoti.');
+ilPut('g10e', 'Asmens duomenų apsauga', IL_PD, 'Asmens duomenys – bet kokia informacija, pagal kurią galima atpažinti žmogų. Juos saugo BDAR.');
+ilPut('g10e', 'E. valdžia ir e. parašas', IL_ESRV, 'Patvirtinus tapatybę, daug valstybės paslaugų galima gauti internetu.');
+ilPut('g10e', 'Technologijos ir aplinka', IL_EWASTE, 'Ilgiau naudodami įrenginius ir juos perdirbdami, mažiname taršą.');
+const IL_JOBS = iS(660, 170, [['💻', 'programuotojas'], ['📊', 'duomenų analitikas'], ['🛡', 'kibernetinio saugumo specialistas'], ['🎨', 'UX dizaineris'], ['🤖', 'DI inžinierius'], ['🖧', 'tinklų administratorius']].map(([e, a], i) => { const x = 60 + (i % 3) * 210, y = 40 + Math.floor(i / 3) * 80; return iC(x, y, 26, ['f-b', 'f-g', 'f-r', 'f-y', 'f-v', 'f-c'][i]) + iT(x, y + 8, e) + iT(x + 36, y + 5, a.split(' ')[0], 'lb', 'start') + iT(x + 36, y + 21, a.split(' ').slice(1).join(' '), 'lb', 'start'); }).join(''), 'IT profesijos');
+ilPut('g10e', 'IT profesijos', IL_JOBS, 'Informatikos žinių reikia ne tik programuotojams – beveik kiekvienoje profesijoje dirbama su duomenimis ir technologijomis.');
+ilPut('dm4', 'Didelių duomenų perdavimas', IL_SPEED, 'Perdavimo laikui apskaičiuoti failo dydį ir spartą reikia išreikšti tais pačiais vienetais.');
+const IL_PLAN = iS(660, 120, [['Idėja', 'f-b'], ['Veikėjai ir scena', 'f-y'], ['Taisyklės', 'f-v'], ['Programavimas', 'f-g'], ['Testavimas', 'f-c']].map(([a, c], i) => iB(6 + i * 132, 30, 118, 44, a, c, 'lb') + (i < 4 ? iA(125 + i * 132, 52, 137 + i * 132, 52) : '')).join(''), 'Žaidimo kūrimo planas');
+ilMany([['g5f', 'Paprasto žaidimo planas'], ['g6f', 'Lygiai ir sunkumas']], IL_PLAN, 'Prieš programuojant verta užsirašyti, kas yra žaidimo tikslas, kokie veikėjai ir kaip laimima ar pralaimima.');
+
 // ===== „Rask klaidą“ – klaidų paieškos klausimai programavimo temose =====
 // Eilutės numeruojamos nuo 1 (kodas klausime rodomas su eilučių numeriais).
 const BUG = (mid, arr) => { const m = MODS.find(x => x.id === mid); if (m) arr.forEach(q => m.qs.push(Object.assign({ bug: 1 }, q, { q: '🔍 Rask klaidą. ' + q.q }))); };
@@ -19657,20 +20605,20 @@ function reviewPage() {
   main.innerHTML = `${window.worksTabs ? window.worksTabs('code') : ''}<section class="thead"><p class="kicker">Programavimo užduotys</p><h1>Pateikti darbą vertinti</h1>
   <p class="lede">Įkelk savo C++ programą. Svetainė patikrins rezultatus, įvertins kodą pagal egzamino kriterijus ir parašys komentarus, ką pataisyti.</p></section>
   <div class="steps2">
-  <div class="st"><h3><span>1</span> Pasirink užduotį</h3><select id="rvT">${MODS.filter(m => mTasks(m).length).map(m => `<optgroup label="${esc(m.short)}">${mTasks(m).map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${x.id}. ${esc(x.title)}</option>`).join('')}</optgroup>`).join('')}</select>
+  <div class="st"><h3><span>1</span> Pasirink užduotį</h3><select id="rvT" aria-label="Užduotis">${MODS.filter(m => mTasks(m).length).map(m => `<optgroup label="${esc(m.short)}">${mTasks(m).map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${x.id}. ${esc(x.title)}</option>`).join('')}</optgroup>`).join('')}</select>
    <details><summary>Rodyti sąlygą</summary><div class="prose">${t.text}</div></details></div>
   <div class="st"><h3><span>2</span> Programos kodas</h3>
    <p class="muted small">Įklijuok kodą arba įkelk .cpp failą.</p>
-   <textarea id="rvCode" rows="12" spellcheck="false" placeholder="#include <iostream>…">${esc(REV.code || '')}</textarea>
+   <textarea id="rvCode" aria-label="Programos kodas" rows="12" spellcheck="false" placeholder="#include <iostream>…">${esc(REV.code || '')}</textarea>
    <label class="drop sm" id="rvDrop"><input type="file" id="rvF" accept=".cpp,.cc,.cxx,.txt"><b id="rvFn">${REV.name ? esc(REV.name) + ' įkeltas' : '…arba pasirink .cpp failą'}</b></label></div>
   <div class="st"><h3><span>3</span> Duomenys ir rezultatai</h3>
    <div class="crseg rvseg" role="group" aria-label="Kaip programa gauna duomenis"><button type="button" data-rvm="file" class="${RM === 'file' ? 'on' : ''}">📄 Su failais</button><button type="button" data-rvm="con" class="${RM === 'con' ? 'on' : ''}">⌨ Be failų (klaviatūra ir ekranas)</button></div>
    <p class="muted small">${RM === 'file' ? `Programa skaito <code>${t.inFile}</code> ir rašo <code>${t.outFile}</code>. Failų įkelti nebūtina – užtenka įklijuoti jų turinį.` : 'Programa skaito duomenis klaviatūra (cin) ir išveda į ekraną (cout).'}</p>
    <label class="crl">${RM === 'file' ? `${t.inFile} turinys` : 'Įvestis klaviatūra'}</label>
-   <textarea id="rvIn" rows="5" spellcheck="false">${esc(REV.test)}</textarea>
+   <textarea id="rvIn" aria-label="Testo pradiniai duomenys" rows="5" spellcheck="false">${esc(REV.test)}</textarea>
    <div class="row rvbar"><button type="button" id="rvNew" class="sm">Kitas testas</button><button type="button" id="rvS" class="sm">Pavyzdys</button>${RM === 'file' ? '<label class="drop sm inl"><input type="file" id="rvIF" accept=".txt"><b>📎 Įkelti duomenų failą</b></label>' : ''}</div>
    <label class="crl">${RM === 'file' ? `${t.outFile} turinys` : 'Ką programa išvedė ekrane'}</label>
-   <textarea id="rvOut" rows="6" spellcheck="false" placeholder="Įklijuok čia arba paspausk „Paleisti naršyklėje“">${esc(REV.out)}</textarea>
+   <textarea id="rvOut" aria-label="Programos rezultatas" rows="6" spellcheck="false" placeholder="Įklijuok čia arba paspausk „Paleisti naršyklėje“">${esc(REV.out)}</textarea>
    <div class="row rvbar">${typeof cppRun === 'function' ? '<button type="button" class="btn crbtn" id="rvRun">▶ Paleisti naršyklėje ir užpildyti</button>' : ''}${RM === 'file' ? `<label class="drop sm inl"><input type="file" id="rvO" accept=".txt"><b id="rvOn">📎 Įkelti ${t.outFile}</b></label>` : ''}<span id="rvRunSt" class="muted small"></span></div><div id="rvDiag"></div>
    <p class="muted small">Be rezultatų bus įvertintas tik kodas.</p></div>
   </div>
@@ -20723,7 +21671,7 @@ async function bankPage() {
    <label>Tipas<select id="bk"><option value="mc">Pasirinkti vieną variantą</option><option value="in">Įrašyti atsakymą</option></select></label></div>
    <label>Klausimas<textarea id="bq" rows="3" style="font-family:inherit;font-size:16px" maxlength="2000"></textarea></label>
    <label>C++ kodas (nebūtina)<textarea id="bc" rows="4" maxlength="4000" placeholder="int a = 5;&#10;cout << a / 2;"></textarea></label>
-   <div id="bmc"><p class="muted" style="margin:10px 0 4px">Atsakymų variantai – pažymėkite teisingą.</p>${[0, 1, 2, 3].map(i => `<div class="row bopt"><input type="radio" name="bcor" value="${i}" ${i ? '' : 'checked'} aria-label="Teisingas ${i + 1} variantas"><input data-o="${i}" maxlength="300" placeholder="${i + 1} variantas${i > 1 ? ' (nebūtina)' : ''}"></div>`).join('')}</div>
+   <div id="bmc"><p class="muted" style="margin:10px 0 4px">Atsakymų variantai – pažymėkite teisingą.</p>${[0, 1, 2, 3].map(i => `<div class="row bopt"><input type="radio" name="bcor" value="${i}" ${i ? '' : 'checked'} aria-label="Teisingas ${i + 1} variantas"><input data-o="${i}" maxlength="300" aria-label="${i + 1} atsakymo variantas" placeholder="${i + 1} variantas${i > 1 ? ' (nebūtina)' : ''}"></div>`).join('')}</div>
    <div id="bin" hidden><label>Teisingi atsakymai (kiekvieną rašykite naujoje eilutėje)<textarea id="ba" rows="3" style="font-family:inherit;font-size:16px" placeholder="256&#10;256 spalvos"></textarea></label><p class="note">Didžiosios ir mažosios raidės, tarpai pradžioje ir pabaigoje bei kablelis vietoj taško nesvarbūs.</p></div>
    <div class="row"><button class="pri" id="bsave">Pridėti klausimą</button></div><p id="bmsg" aria-live="polite"></p></form>
   <h2>Mano klausimai (${list.length})</h2>
@@ -22975,6 +23923,30 @@ function tourMaybe() {
 
 // ---------- Pagalba: kaip naudotis svetaine ----------
 
+// ===== Prieinamumas: pereiti prie turinio, puslapio keitimo pranešimas, antraščių lygiai, schemų pavadinimai =====
+(() => {
+  const sk = document.getElementById('skiplink');
+  if (sk) sk.addEventListener('click', e => { e.preventDefault(); const m = document.getElementById('main'); if (!m) return; m.tabIndex = -1; (m.querySelector('h1') || m).focus?.(); m.focus(); });
+  const live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.id = 'pglive'; document.body.appendChild(live);
+  let lastH = location.hash;
+  const fixHeadings = () => {
+    const mn = document.getElementById('main'); if (!mn) return;
+    let lv = 1;
+    mn.querySelectorAll('h1,h2,h3,h4,h5').forEach(h => {
+      if (h.closest('[hidden],[aria-hidden=true]')) return;
+      const l = +h.tagName[1];
+      if (h.dataset.lvfix) h.removeAttribute('aria-level');
+      if (l > lv + 1) { h.setAttribute('aria-level', lv + 1); h.dataset.lvfix = 1; lv = lv + 1; } else lv = l;
+    });
+    mn.querySelectorAll('figure svg:not([role]):not([aria-hidden])').forEach(s => { const c = s.closest('figure').querySelector('figcaption'); s.setAttribute('role', 'img'); if (c) { if (!c.id) c.id = 'fc' + Math.random().toString(36).slice(2, 8); s.setAttribute('aria-labelledby', c.id); } });
+  };
+  let t = 0;
+  new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => {
+    fixHeadings();
+    if (location.hash !== lastH) { lastH = location.hash; const h1 = document.querySelector('#main h1'); live.textContent = ''; setTimeout(() => { live.textContent = (h1 ? h1.textContent.trim() : document.title) + ' – puslapis atidarytas'; }, 60); }
+  }, 250); }).observe(document.getElementById('main'), { childList: true, subtree: true });
+})();
+
 // ===== Instrukcijos mokiniams ir mokytojams (#pagalba, #pagalba-mokiniams, #pagalba-mokytojams) =====
 const HLP = (() => {
   const L = (h, t) => `<a class="hgo" href="#${h}">${t} →</a>`;
@@ -23049,6 +24021,11 @@ const HLP = (() => {
           'Pamokos pabaigoje mokytojas gali paleisti refleksiją – ji atsidarys tavo ekrane pati.',
           'Pasirink veiduką, kaip supratai temą, ir, jei nori, parašyk, kas liko neaišku.',
           'Tavo atsakymą mato tik mokytojas – kiti mokiniai jo nemato.'
+        ]),
+        T('rep', '⚑', 'Pranešti apie klaidą svetainėje', [
+          'Pastebėjai klaidą klausime, neteisingą atsakymą ar neaiškų tekstą? Spausk <b>⚑ Pranešti apie klaidą</b> – mygtukas yra po kiekvienu klausimu ir puslapio apačioje.',
+          'Pasirink, kas negerai, ir parašyk vieną sakinį. Pranešimą mato tik tavo mokytojas.',
+          'Taip padedi pataisyti svetainę visiems.'
         ]),
         T('bug', '🔍', '„Rask klaidą“ klausimai', [
           'Tarp temos klausimų yra klausimų, prasidedančių „🔍 Rask klaidą“.',
@@ -23182,6 +24159,12 @@ const HLP = (() => {
           'Nurodykite pradžią – etapų terminai sudedami po savaitę, juos galima pakeisti.',
           'Lentelėje matote, kas kurį etapą pateikė. Paspaudę ✓ atidarysite darbą ir įvertinsite.'
         ], '', L('projektai', 'Projektai')),
+        T('trep', '⚑', 'Pranešimai apie klaidas', [
+          'Mokiniai gali pažymėti netikslumą: po kiekvienu klausimu ir puslapio apačioje yra mygtukas <b>⚑ Pranešti apie klaidą</b>.',
+          'Sąrašą rasite skydelio greituose veiksmuose → <b>⚑ Pranešimai apie klaidas</b> (skaičius rodo naujus).',
+          'Prie kiekvieno pranešimo matyti: kas, kada, koks klausimas ar skyrius ir ką mokinys parašė. <b>Atidaryti vietą</b> nuveda tiesiai ten.',
+          'Ištaisę spauskite <b>Sutvarkyta</b>. Pastebėtą klaidą galite pranešti ir patys – ji pateks į tą patį sąrašą.'
+        ], '', L('pranesimai', 'Pranešimai apie klaidas')),
         T('trefl', '🪞', 'Pamokos refleksija', [
           'Pamokos pabaigoje: skydelio greiti veiksmai → <b>🪞 Pamokos refleksija</b>.',
           'Tema įrašoma automatiškai iš klasės plano. Paspauskite <b>Paleisti visai klasei</b> – refleksija atsidarys mokinių ekranuose.',
@@ -23728,6 +24711,7 @@ const BOT_EXTRA = [
   { r: 'all', ic: '🗓', t: 'Dienos iššūkis', k: 'dienos iššūkis klausimas kasdien šiandien', b: '<p>Pradžios puslapyje kasdien rodomas vienas naujas klausimas iš tavo klasės temų. Atsakyk ir pasitikrink!</p>', l: [['pradzia', 'Į pradžią']] },
   { r: 'mkt', ic: '📣', t: '„Visi čia“ – puslapis visai klasei', k: 'visi čia nukreipti mokinius atidaryti puslapį visai klasei sekti follow', b: '<p>Atsidarykite mokiniams skirtą puslapį ir apačioje dešinėje paspauskite <b>📣 Visi čia</b>. Pasirinkite klasę ir visus mokinius arba vieną – jų ekranuose puslapis atsidarys per kelias sekundes. Kontrolinio metu niekas per jėgą neatidaroma.</p>' },
   { r: 'all', ic: '🧭', t: 'Projektai', k: 'projektas projektai etapai etapas terminas ilgas darbas scratch arduino tinkercad', b: '<p>Projektai – kelių savaičių darbai su etapais ir terminais. Mokytojas juos skiria skydelyje (<b>🧭 Projektai</b>), o mokinys kiekvieną etapą pateikia puslapyje <a href="#projektai">Projektai</a> – failus arba nuorodą.</p>' },
+  { r: 'all', ic: '⚑', t: 'Pranešti apie klaidą', k: 'pranešti klaida klaidą klausime atsakymas neteisingas netikslumas neaiški formuluotė', b: '<p>Po kiekvienu klausimu ir puslapio apačioje yra mygtukas <b>⚑ Pranešti apie klaidą</b>. Pasirinkite, kas negerai, ir parašykite vieną sakinį. Mokinių pranešimus mato jų mokytojas – skydelyje <b>⚑ Pranešimai apie klaidas</b>.</p>' },
   { r: 'all', ic: '🪞', t: 'Pamokos refleksija', k: 'refleksija pamokos pabaiga supratau neaišku įsivertinimas', b: '<p>Pamokos pabaigoje mokytojas paleidžia refleksiją (<b>🪞 Pamokos refleksija</b>) – ji atsidaro visų mokinių ekranuose. Mokinys pasirenka, kaip suprato temą, ir parašo, kas liko neaišku. Atsakymus mato tik mokytojas.</p>' },
   { r: 'all', ic: '⌨️', t: 'Klaviatūros treniruoklis ir lenktynės', k: 'klaviatūra rašymas aklai dešimt pirštų greitis tikslumas lenktynės', b: '<p>Meniu <b>Mokytis → ⌨️ Klaviatūros treniruoklis</b>: 9 lygiai nuo pagrindinės eilės iki C++ kodo. Skiltyje <b>🏁 Lenktynės</b> mokytojas paleidžia klasės lenktynes – visi rašo tą patį tekstą vienu metu.</p>' },
   { r: 'all', ic: '🧩', t: '11–12 kl. modulis', k: 'modulis duomenų tyryba programavimas saugus elgesys 11 12 iii iv gimnazijos', b: '<p>Meniu <b>Mokytis → 🧩 11–12 kl. modulis</b>: „Duomenų tyrybos, programavimo ir saugaus elgesio pradmenys“ – 70 pamokų, suskirstytų III ir IV gimnazijos klasėms.</p>' },
@@ -23737,7 +24721,7 @@ const BOT_STOP = new Set('kaip kur ar yra man as aš kas ka ką galiu noriu reik
 const botFold = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const botToks = s => botFold(String(s).replace(/<[^>]+>/g, ' ')).split(/[^a-z0-9+]+/).filter(w => w.length > 1 && !BOT_STOP.has(w));
 const botStem = w => w.length >= 5 ? w.slice(0, 4) : w;
-const BOT_KEYS = { proj: 'projektas projektai etapas etapai terminas pateikti etapą', tproj: 'projektas projektai skirti projektą etapai terminai', kbd: 'klaviatūra rašymas greitis pirštai lenktynės treniruoklis', tkbd: 'klaviatūra lenktynės treniruoklis rašymo greitis', refl: 'refleksija pamokos pabaiga supratau neaišku', trefl: 'refleksija pamokos pabaiga paleisti supratimas', bug: 'rask klaidą klaida derinti scratch blokai spalvos', net: 'internetas ryšys dingo nutrūko išsaugoti', fol: 'visi čia nukreipti atidaryti puslapį visai klasei', tplan: 'planas atostogos kontroliniai pusmetis netelpa sutraukti', tdm: 'modulis 11 12 duomenų tyryba saugus elgesys', path: 'kelias temos įveikta savaitės santrauka', selfc: 'savitikra prieš kontrolinį bandomasis pasitikrinti', folio: 'aplankas portfelis geriausi darbai egzamino planas data', read: 'skaityti balsu sąlyga šriftas spalvos tamsi tema ekskursija', attn: 'dėmesio atsilieka nesijungė pažymiai suvestinė excel', kont2: 'kontrolinis peržiūrėti peržiūra savitikra klaidų analizė pakartoti', tools: 'įrankiai laikmatis grupės grupiniai darbai darbalapis pradžios klausimas mokymosi planas', cls: 'sukurti nauja klase klasės kodas kodą prisijungimo mokinių sąrašas', les: 'pamoka pamokos vesti rodyti pristatymas ekranas', prep: 'planas planai metų pasiruošti pamokai teminis', tasg: 'skirti paskirti užduotį namų darbai kontrolinis terminas', twk: 'vertinti darbai įkelti mokinių darbus komentuoti', tprog: 'pažanga rezultatai silpnos vietos statistika mokinių', sen: 'specialieji poreikiai sutrikimas disleksija pritaikymas', tacc: 'sąranka nustatymai tema', learn: 'mokytis tema teorija klausimai', asg: 'užduotys mokytojo paskirtos pateikti', works: 'įkelti pateikti darbą mokytojui failas', prog: 'pažanga klaidos kartoti kartojimas', vbe: 'egzaminas vbe pasiruošti', acc: 'įgarsinimas skaityti balsas garsas patogumas', acct: 'paskyra slaptažodis privatumas duomenys' };
+const BOT_KEYS = { rep: 'pranešti klaida klaidą netikslumas neteisingas atsakymas blogai suformuluota vėliavėlė', trep: 'pranešimai apie klaidas mokiniai pranešė klaida klausime sutvarkyta', proj: 'projektas projektai etapas etapai terminas pateikti etapą', tproj: 'projektas projektai skirti projektą etapai terminai', kbd: 'klaviatūra rašymas greitis pirštai lenktynės treniruoklis', tkbd: 'klaviatūra lenktynės treniruoklis rašymo greitis', refl: 'refleksija pamokos pabaiga supratau neaišku', trefl: 'refleksija pamokos pabaiga paleisti supratimas', bug: 'rask klaidą klaida derinti scratch blokai spalvos', net: 'internetas ryšys dingo nutrūko išsaugoti', fol: 'visi čia nukreipti atidaryti puslapį visai klasei', tplan: 'planas atostogos kontroliniai pusmetis netelpa sutraukti', tdm: 'modulis 11 12 duomenų tyryba saugus elgesys', path: 'kelias temos įveikta savaitės santrauka', selfc: 'savitikra prieš kontrolinį bandomasis pasitikrinti', folio: 'aplankas portfelis geriausi darbai egzamino planas data', read: 'skaityti balsu sąlyga šriftas spalvos tamsi tema ekskursija', attn: 'dėmesio atsilieka nesijungė pažymiai suvestinė excel', kont2: 'kontrolinis peržiūrėti peržiūra savitikra klaidų analizė pakartoti', tools: 'įrankiai laikmatis grupės grupiniai darbai darbalapis pradžios klausimas mokymosi planas', cls: 'sukurti nauja klase klasės kodas kodą prisijungimo mokinių sąrašas', les: 'pamoka pamokos vesti rodyti pristatymas ekranas', prep: 'planas planai metų pasiruošti pamokai teminis', tasg: 'skirti paskirti užduotį namų darbai kontrolinis terminas', twk: 'vertinti darbai įkelti mokinių darbus komentuoti', tprog: 'pažanga rezultatai silpnos vietos statistika mokinių', sen: 'specialieji poreikiai sutrikimas disleksija pritaikymas', tacc: 'sąranka nustatymai tema', learn: 'mokytis tema teorija klausimai', asg: 'užduotys mokytojo paskirtos pateikti', works: 'įkelti pateikti darbą mokytojui failas', prog: 'pažanga klaidos kartoti kartojimas', vbe: 'egzaminas vbe pasiruošti', acc: 'įgarsinimas skaityti balsas garsas patogumas', acct: 'paskyra slaptažodis privatumas duomenys' };
 let BOT_KB = null;
 function botKB() {
   if (BOT_KB) return BOT_KB;
@@ -26727,6 +27711,115 @@ new MutationObserver(() => {
     const { data, error } = await SB.rpc('join_class', { code: c }); if (error) { document.getElementById('nccm').textContent = ERRLT(error.message); return; }
     MYCLASS = data; const { data: pr } = await SB.from('profiles').select('*').eq('id', ME.id).single(); if (pr) PROF = pr; topUser(); route(); };
 }).observe(main, { childList: true });
+
+// ===== „Pranešti apie klaidą“: mokinys pažymi netikslumą klausime, užduotyje ar teorijoje – mokytojas mato sąrašą =====
+const RP_KINDS = [['ans', 'Neteisingas atsakymas'], ['unclear', 'Neaiški formuluotė'], ['theory', 'Klaida tekste ar teorijoje'], ['broken', 'Kažkas neveikia'], ['other', 'Kita']];
+const RP_ERR = e => /content_reports/.test(e?.message || '') ? 'Supabase dar nėra pranešimų lentelės – mokytojas turi paleisti atnaujinimas15.sql.' : ERRLT(e?.message || 'Klaida');
+const RP_NOPAGE = /^(|pradzia|sveiki|prisijungti|privatumas|mokytojas.*|paskyra|pazanga|ikelti.*|viktorina|refleksija|irankiai|darbalapis|pranesimai|klaviatura|paieska|pagalba|duk|mano-.*|aplankas|projektai|klausimai|uzduotys|uzduotis.*|darbai.*|zenkliukai|olimpiados)$/;
+
+const RP = {
+  // Atidaro pranešimo langelį; ctx = { ref, snippet }
+  open(ctx = {}, btn) {
+    document.getElementById('rppop')?.remove();
+    if (!ME) { location.hash = 'prisijungti'; return; }
+    const h = location.hash.slice(1) || 'pradzia';
+    const sec = () => { let best = null; main.querySelectorAll('h2,h3').forEach(x => { const t = x.getBoundingClientRect().top; if (t < innerHeight * .5 && x.offsetParent) best = x; }); const t1 = main.querySelector('h1')?.textContent || h; return best && !best.closest('.rppop,.qcard') ? t1 + ' · ' + best.textContent : t1; };
+    const sn = (ctx.snippet || sec()).replace(/\s+/g, ' ').trim().slice(0, 200);
+    document.body.insertAdjacentHTML('beforeend', `<div id="rppop" class="rppop" role="dialog" aria-modal="false" aria-labelledby="rph">
+      <h3 id="rph">⚑ Pranešti apie klaidą</h3>
+      <p class="muted small rpsn">${esc(sn)}</p>
+      <fieldset class="rpk"><legend>Kas negerai?</legend>${RP_KINDS.map(([k, l], i) => `<label class="ck"><input type="radio" name="rpk" value="${k}" ${i === (ctx.ref ? 0 : 2) ? 'checked' : ''}> ${l}</label>`).join('')}</fieldset>
+      <label class="rpn"><span>Trumpai parašyk, ką pastebėjai</span><textarea id="rpnote" rows="3" maxlength="500" placeholder="Pvz., teisingas atsakymas turėtų būti 12, nes ciklas kartojasi 4 kartus"></textarea></label>
+      <p class="muted small">${PROF?.role === 'teacher' ? 'Pranešimas bus jūsų sąraše „Pranešimai apie klaidas“.' : 'Pranešimą matys tavo mokytojas. Ačiū, kad padedi taisyti svetainę!'}</p>
+      <div class="row"><button type="button" class="pri" id="rpsend">Siųsti</button><button type="button" id="rpx">Atšaukti</button><span id="rpm" aria-live="polite"></span></div></div>`);
+    const pop = document.getElementById('rppop'), $ = id => document.getElementById(id);
+    const close = () => { pop.remove(); btn?.focus(); };
+    $('rpx').onclick = close;
+    pop.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    $('rpnote').focus();
+    $('rpsend').onclick = async () => {
+      const note = $('rpnote').value.trim(), m = $('rpm');
+      if (note.length < 3) { m.className = 'badt'; m.textContent = 'Parašyk bent kelis žodžius.'; return; }
+      $('rpsend').disabled = true;
+      const row = { reporter_id: ME.id, class_id: PROF?.role === 'student' ? (PROF.class_id || null) : null, name: (PROF?.display_name || 'Naudotojas').slice(0, 80), role: PROF?.role === 'teacher' ? 'teacher' : 'student',
+        hash: h.slice(0, 200), ref: (ctx.ref || '').slice(0, 80) || null, snippet: sn || null, kind: pop.querySelector('[name=rpk]:checked').value, note: note.slice(0, 500), status: 'new', created_at: new Date().toISOString() };
+      const { error } = await SB.from('content_reports').insert(row);
+      if (error) { $('rpsend').disabled = false; m.className = 'badt'; m.textContent = RP_ERR(error); return; }
+      pop.innerHTML = `<h3>✅ Ačiū!</h3><p>${row.role === 'teacher' ? 'Pranešimas išsaugotas.' : row.class_id ? 'Pranešimas nusiųstas mokytojui.' : 'Pranešimas išsaugotas. Mokytojas jį matys, kai prisijungsi prie klasės.'}</p><div class="row"><button type="button" id="rpok">Gerai</button></div>`;
+      document.getElementById('rpok').onclick = close; document.getElementById('rpok').focus();
+      setTimeout(() => { if (document.getElementById('rpok')) close(); }, 4000);
+    };
+  },
+  btn(ref, small) { return `<button type="button" class="rpbtn${small ? ' sm' : ''} noic" data-rp="${esc(ref || '')}" title="Pranešti apie klaidą" aria-label="Pranešti apie klaidą">⚑ <span>Pranešti apie klaidą</span></button>`; },
+  async count() {
+    if (!ME || PROF?.role !== 'teacher') return 0;
+    const { data, error } = await SB.from('content_reports').select('id').eq('status', 'new');
+    return error ? 0 : (data || []).length;
+  }
+};
+
+// Mygtukas prie kiekvieno klausimo (išskyrus egzaminą ir kontrolinį)
+{ const _rq = renderQ; renderQ = function (box, q, num, opt) {
+  const r = _rq.apply(this, arguments);
+  try {
+    if (opt && opt.mode === 'practice' && box && !box.querySelector(':scope > .rpbtn') && !document.body.classList.contains('qzfs')) {
+      const ref = q.qid || q.id || '';
+      box.insertAdjacentHTML('beforeend', RP.btn(ref, true));
+      const b = box.querySelector(':scope > .rpbtn');
+      b.onclick = () => RP.open({ ref: ref || ('q' + (num || '')), snippet: (q.q || '').replace(/<[^>]+>/g, '') }, b);
+    }
+  } catch (e) {}
+  return r;
+}; }
+
+// Puslapio apačioje – teorijai, užduotims ir kitam mokymosi turiniui
+new MutationObserver(() => {
+  const h = location.hash.slice(1);
+  if (!ME || RP_NOPAGE.test(h) || document.body.classList.contains('gated') || main.querySelector(':scope > .rppage')) return;
+  if (!main.querySelector('h1')) return;
+  main.insertAdjacentHTML('beforeend', `<div class="rppage"><span>Pastebėjai klaidą ar neaiškumą šiame puslapyje?</span>${RP.btn('', false)}</div>`);
+  const b = main.querySelector(':scope > .rppage .rpbtn'); b.onclick = () => RP.open({}, b);
+}).observe(main, { childList: true });
+
+// ---------- Mokytojo sąrašas ----------
+const RP_ST = { f: 'new' };
+async function reportsPage() {
+  if (typeof needCloud === 'function' && needCloud()) return;
+  if (!ME) { location.hash = 'prisijungti'; return; }
+  if (PROF?.role !== 'teacher') { main.innerHTML = '<section class="thead"><h1>⚑ Pranešimai apie klaidas</h1><p class="lede">Šis sąrašas skirtas mokytojui. Klaidą pranešti gali mygtuku „⚑ Pranešti apie klaidą“ prie klausimo arba puslapio apačioje.</p><p><a class="btn" href="#pradzia">Į pradžią</a></p></section>'; return; }
+  main.innerHTML = '<section class="thead"><p class="kicker"><a href="#mokytojas">Mokytojo skydelis</a></p><h1>⚑ Pranešimai apie klaidas</h1><p class="lede">Kraunama…</p></section>';
+  const { data, error } = await SB.from('content_reports').select('*').order('created_at', { ascending: false }).limit(300);
+  const L = data || [], nNew = L.filter(r => r.status === 'new').length, nDone = L.length - nNew;
+  const cls = Object.fromEntries((TV.classes || []).map(c => [c.id, c.name]));
+  const show = L.filter(r => RP_ST.f === 'all' || r.status === RP_ST.f);
+  const kind = k => (RP_KINDS.find(x => x[0] === k) || RP_KINDS[4])[1];
+  const when = d => new Date(d).toLocaleString('lt-LT', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  main.innerHTML = `<section class="thead"><p class="kicker"><a href="#mokytojas">Mokytojo skydelis</a></p><h1>⚑ Pranešimai apie klaidas</h1>
+    <p class="lede">Mokiniai gali pažymėti netikslumą prie bet kurio klausimo ar puslapio apačioje. Čia matote, kur ir ką jie pastebėjo. Pranešimus mato tik jūs.</p></section>
+    ${error ? `<p class="badt">${esc(RP_ERR(error))}</p>` : ''}
+    <div class="rptabs" role="group" aria-label="Rodyti">${[['new', `Nauji (${nNew})`], ['done', `Sutvarkyti (${nDone})`], ['all', `Visi (${L.length})`]].map(([k, l]) => `<button type="button" class="sm${RP_ST.f === k ? ' on' : ''}" aria-pressed="${RP_ST.f === k}" data-rpf="${k}">${l}</button>`).join('')}</div>
+    ${show.length ? `<ul class="rplist">${show.map(r => `<li class="rpi${r.status === 'done' ? ' done' : ''}">
+      <div class="rph"><span class="rpkind k-${esc(r.kind)}">${esc(kind(r.kind))}</span><b>${esc(r.name)}</b><span class="muted small">${r.role === 'teacher' ? 'jūs' : esc(cls[r.class_id] || '')} · ${when(r.created_at)}</span></div>
+      ${r.snippet ? `<p class="rpsn">${esc(r.snippet)}</p>` : ''}
+      <p class="rpnote">„${esc(r.note)}“</p>
+      <div class="row"><a class="btn sm" href="#${esc(r.hash)}">Atidaryti vietą →</a>${r.status === 'new' ? `<button type="button" class="sm" data-rpdone="${r.id}">✓ Sutvarkyta</button>` : `<button type="button" class="sm" data-rpnew="${r.id}">Grąžinti į naujus</button>`}<button type="button" class="sm" data-rpdel="${r.id}">Ištrinti</button></div></li>`).join('')}</ul>`
+    : `<p class="muted">${RP_ST.f === 'new' ? 'Naujų pranešimų nėra. 👍' : 'Pranešimų nėra.'}</p>`}`;
+  main.querySelectorAll('[data-rpf]').forEach(b => b.onclick = () => { RP_ST.f = b.dataset.rpf; reportsPage(); });
+  const upd = async (id, st) => { const { error } = await SB.from('content_reports').update({ status: st }).eq('id', id); if (error) alert(RP_ERR(error)); reportsPage(); };
+  main.querySelectorAll('[data-rpdone]').forEach(b => b.onclick = () => upd(b.dataset.rpdone, 'done'));
+  main.querySelectorAll('[data-rpnew]').forEach(b => b.onclick = () => upd(b.dataset.rpnew, 'new'));
+  main.querySelectorAll('[data-rpdel]').forEach(b => b.onclick = async () => { if (!confirm('Ištrinti šį pranešimą?')) return; const { error } = await SB.from('content_reports').delete().eq('id', b.dataset.rpdel); if (error) alert(RP_ERR(error)); reportsPage(); });
+}
+T2R.pranesimai = reportsPage;
+{ const _r = route; route = function () { if (location.hash.slice(1) === 'pranesimai') document.title = 'Pranešimai apie klaidas – Bitų mokykla'; return _r.apply(this, arguments); }; }
+
+// Nuoroda mokytojo skydelio greituose veiksmuose (su naujų pranešimų skaičiumi)
+new MutationObserver(() => {
+  const qa = main.querySelector('[data-tp="home"] .qact');
+  if (!qa || qa.querySelector('[href="#pranesimai"]')) return;
+  qa.insertAdjacentHTML('beforeend', '<a href="#pranesimai"><span>⚑</span><b>Pranešimai apie klaidas<small>Ką mokiniai pastebėjo klausimuose ir teorijoje</small></b></a>');
+  RP.count().then(n => { const a = qa.querySelector('[href="#pranesimai"] b'); if (a && n) a.insertAdjacentHTML('beforeend', ` <span class="abadge">${n}</span>`); });
+}).observe(main, { childList: true, subtree: true });
 
 function route() {
   main.classList.remove('tdwide', 'idemain'); document.body.classList.remove('idepage');
