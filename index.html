@@ -2562,6 +2562,9 @@ main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s
 ::selection{background:transparent;background:color-mix(in srgb,#8b5cf6 30%,transparent)}
 @media (prefers-reduced-motion:reduce){#fxbg i,main>*,.lvchip,.hero .grad{animation:none!important}}
 @media print{#fxbg,.fxburst{display:none!important}}
+
+/* Įvadiniame lange tema nieko nekeičia – jungiklis nerodomas */
+body.gated:has(.ghero) #themebtn{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -21200,15 +21203,15 @@ function studentDetail(r, cp) {
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dt]'); if (!b) return; const d = b.closest('.det'); d.querySelectorAll('[data-dt]').forEach(x => x.setAttribute('aria-selected', x === b)); d.querySelectorAll('[data-dp]').forEach(x => x.hidden = x.dataset.dp !== b.dataset.dt); });
 // ---------- Privatumo pranešimas ----------
 function privacyPage() {
-  const school = CFG?.schoolName || 'mokykla', contact = CFG?.contactEmail || '';
+  const school = CFG?.schoolName || 'mokykla', contact = 'lukas.putinas@gmail.com', mail = `<a href="mailto:${esc(contact)}">${esc(contact)}</a>`;
   main.innerHTML = `<section class="thead"><h1>Privatumo pranešimas</h1><p class="lede">Kokie duomenys renkami, kai naudojatės prisijungimu šioje svetainėje.</p></section><article class="prose">
-  <h3>Kas tvarko duomenis</h3><p>Duomenų valdytojas – ${esc(school)}. Svetainę administruoja informatikos mokytojas${contact ? `, kontaktas: <b>${esc(contact)}</b>` : ''}.</p>
+  <h3>Kas tvarko duomenis</h3><p>Duomenų valdytojas – ${esc(school)}. Svetainę administruoja informatikos mokytojas.</p><p><b>Kontaktinis el. paštas:</b> ${mail}</p>
   <h3>Kokie duomenys renkami</h3><ul><li><b>El. pašto adresas ir slaptažodis</b> – prisijungimui. Slaptažodis saugomas tik užšifruotas (maišos pavidalu), jo nemato niekas, net mokytojas.</li><li><b>Rodomas vardas</b> – kad mokytojas atpažintų mokinį. Rekomenduojama naudoti vardą ir pavardės pirmąją raidę.</li><li><b>Klasė</b> – prie kurios mokinys prisijungė su kodu.</li><li><b>Mokymosi pažanga</b> – atsakymai į klausimus, išspręstos užduotys, bandomųjų egzaminų rezultatai, pateiktų darbų įvertinimai.</li><li><b>Mokytojo skirtų darbų sprendimai</b> – atsakymai, pradžios ir pateikimo laikas, įvertinimas.</li></ul>
   <p>Nerenkami asmens kodai, gimimo datos, adresai ar telefono numeriai. Įkeltų programų tekstas į serverį nesiunčiamas.</p>
   <h3>Kam naudojami</h3><p>Tik pasiruošimui informatikos egzaminui: kad pažanga išliktų tarp įrenginių ir mokytojas galėtų matyti, kurias temas reikia pakartoti. Duomenys nenaudojami reklamai ir neperduodami kitiems.</p>
   <h3>Kas mato</h3><p>Mokinys mato tik savo duomenis. Mokytojas mato tik savo klasių mokinių vardus ir pažangą. Tai užtikrina duomenų bazės prieigos taisyklės serveryje.</p>
   <h3>Kur saugoma ir kiek laiko</h3><p>Duomenys saugomi Supabase paslaugos serveryje${CFG?.region ? ' (' + esc(CFG.region) + ')' : ''}. Pažanga ištrinama mokslo metų pabaigoje arba anksčiau – mokiniui paprašius.</p>
-  <h3>Jūsų teisės</h3><p>Galite susipažinti su savo duomenimis, juos ištaisyti (pakeisti vardą paskyros puslapyje), ištrinti savo pažangą (paskyros puslapyje) arba paprašyti mokytojo ištrinti visą paskyrą. Kilus klausimų, kreipkitės į mokytoją arba mokyklos duomenų apsaugos pareigūną.</p></article>`;
+  <h3>Jūsų teisės</h3><p>Galite susipažinti su savo duomenimis, juos ištaisyti (pakeisti vardą paskyros puslapyje), ištrinti savo pažangą (paskyros puslapyje) arba paprašyti mokytojo ištrinti visą paskyrą. Kilus klausimų, rašykite mokytojui ${mail} arba kreipkitės į mokyklos duomenų apsaugos pareigūną.</p></article>`;
 }
 
 // ===== Mokytojo skiriami darbai: klasės darbai, namų darbai, kontroliniai =====
