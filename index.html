@@ -26820,8 +26820,12 @@ const CPX = {
   EXP: { grade: 'Taip – tęsia pagal šios klasės programą', scr: 'Ne – pradėti nuo Scratch pagrindų', cpp: 'Ne – pradėti nuo C++ pagrindų', s2c: 'Mokėsi su Scratch – pereiti į C++', own: 'Temas pasirinksiu savo nuožiūra' },
   pre: { grade: [], scr: ['g5b', 'g5f', 'g6b', 'g6f'], cpp: ['g7b', 'g8b'], s2c: ['g7b'] },
   // programavimo (B) temos iš 5–10 klasių, kurių nėra šios klasės programoje
-  pool: part => MODS.filter(m => /^g\d+$/.test(String(m.part)) && String(m.part) !== String(part) && (PM[m.id] || {}).area === 'B'),
-  preset: (k, part) => (CPX.pre[k] || []).filter(id => CPX.pool(part).some(m => m.id === id)),
+  // Scratch – tik 5–6 klasėms, nuo 7 klasės – tik C++
+  low: part => ['g5', 'g6'].includes(String(part)),
+  gn: p => /^g\d+$/.test(String(p)) ? +String(p).slice(1) : 99,
+  exps: part => CPX.low(part) ? ['grade', 'scr', 'own'] : ['grade', 'cpp', 's2c', 'own'],
+  pool: part => MODS.filter(m => /^g\d+$/.test(String(m.part)) && String(m.part) !== String(part) && (PM[m.id] || {}).area === 'B' && CPX.SCR.includes(m.id) === CPX.low(part)),
+  preset: (k, part) => CPX.exps(part).includes(k) ? (CPX.pre[k] || []).filter(id => CPX.pool(part).some(m => m.id === id && CPX.gn(m.part) < CPX.gn(part))) : [],
   gr: m => String(m.part).replace('g', '') + ' kl.',
   SUBJ: { mat: 'Matematika', lt: 'Lietuvių kalba', en: 'Užsienio kalba', gam: 'Gamtos mokslai', ist: 'Istorija ir geografija', men: 'Dailė ir muzika', tech: 'Technologijos' },
   IDEA: {
@@ -26877,7 +26881,7 @@ const CP = {
     const c = CP.get(cid); if (!c) return null;
     const W = CP.weeks(c, part), per = Math.max(1, +c.per || 1), N = W.filter(w => !w.brk).length * per;
     const own = planMods(part).filter(m => c.areas.includes((PM[m.id] || {}).area) && !(c.skipB && (PM[m.id] || {}).area === 'B'));
-    const ex = MODS.filter(m => (c.extra || []).includes(m.id) && !own.includes(m)).sort((a, b) => (parseInt(String(a.part).slice(1)) - parseInt(String(b.part).slice(1))) || (MODS.indexOf(a) - MODS.indexOf(b))), fb = own.findIndex(m => (PM[m.id] || {}).area === 'B');
+    const pl = CPX.pool(part), ex = MODS.filter(m => (c.extra || []).includes(m.id) && !own.includes(m) && pl.includes(m)).sort((a, b) => (parseInt(String(a.part).slice(1)) - parseInt(String(b.part).slice(1))) || (MODS.indexOf(a) - MODS.indexOf(b))), fb = own.findIndex(m => (PM[m.id] || {}).area === 'B');
     const ms = ex.length ? (fb < 0 ? [...ex, ...own] : [...own.slice(0, fb), ...ex, ...own.slice(fb)]) : own;
     const base = ms.map(m => Math.max(1, planLessons(m).filter(l => !l.review).length));
     let n = base.slice(), kont = ms.map(() => 1);
@@ -26946,12 +26950,12 @@ function cpPane(cur, box) {
   if (c) { $('cpout').insertAdjacentHTML('beforebegin', '<h3 class="cpsh"><span>4</span> Peržiūrėkite planą</h3>'); cpTable(cur, part, $('cpout')); cpShareUI(cur, part, box); }
 }
 function cpExpHTML(c, part) {
-  const exp = c?.exp || 'grade', ex = c?.extra || [], pool = CPX.pool(part), integ = c?.integ || [];
+  const ex = c?.extra || [], exp = CPX.exps(part).includes(c?.exp) ? c.exp : (ex.length ? 'own' : 'grade'), pool = CPX.pool(part), integ = c?.integ || [];
   const grp = (t, L) => L.length ? `<div class="cpxg"><b>${t}</b>${L.map(m => `<label class="ck"><input type="checkbox" value="${m.id}" ${ex.includes(m.id) ? 'checked' : ''}><span>${esc(CPX.gr(m))} · ${esc(m.short || m.title)} <small class="muted">${planLessons(m).length} pam.</small></span></label>`).join('')}</div>` : '';
   return `<h3 class="cpsh"><span>2</span> Kas yra jūsų mokiniai?</h3>
-   <div class="cpexp"><label>Ar mokiniai jau programavo?<select id="cpexp">${Object.entries(CPX.EXP).map(([k, n]) => `<option value="${k}" ${exp === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+   <div class="cpexp"><label>Ar mokiniai jau programavo?<select id="cpexp">${Object.entries(CPX.EXP).filter(([k]) => CPX.exps(part).includes(k)).map(([k, n]) => `<option value="${k}" ${exp === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
     <p class="muted" id="cpexph">Pasirinkus, žemiau pažymimos pagrindų temos iš žemesnių klasių. Jos įterpiamos prieš šios klasės programavimo temas, o mokiniai jas matys kortelėje „Šią savaitę klasėje“ ir galės atsiversti teoriją bei užduotis. Sąrašą galite keisti. Jei temų per daug, pažymėkite „Nedėti šios klasės programavimo temų“ arba nuimkite dalį sričių.</p>
-    <fieldset class="cpextra"><legend>Pagrindų temos iš kitų klasių</legend>${grp('Scratch (blokai)', pool.filter(m => CPX.SCR.includes(m.id)))}${grp('C++', pool.filter(m => !CPX.SCR.includes(m.id)))}</fieldset>
+    <fieldset class="cpextra"><legend>Pagrindų temos iš kitų klasių ${CPX.low(part) ? '(5–6 kl. – Scratch)' : '(nuo 7 kl. – C++)'}</legend>${grp('Scratch (blokai)', pool.filter(m => CPX.SCR.includes(m.id)))}${grp('C++', pool.filter(m => !CPX.SCR.includes(m.id)))}</fieldset>
     <label class="ck"><input type="checkbox" id="cpskipb" ${c?.skipB ? 'checked' : ''}><span>Nedėti šios klasės programavimo temų – šį laikotarpį mokytis tik pagrindų</span></label></div>
    <fieldset class="cpareas cpinteg"><legend>Integracija su kitais dalykais (nebūtina)</legend>${Object.entries(CPX.SUBJ).map(([k, n]) => `<label class="ck"><input type="checkbox" value="${k}" ${integ.includes(k) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}<p class="muted" style="grid-column:1/-1;margin:2px 0 0">Prie kiekvienos temos pirmos pamokos plane atsiras idėja, kaip ją susieti su pasirinktu dalyku. Dalykai kaitaliojami tema po temos.</p></fieldset>`;
 }
